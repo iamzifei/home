@@ -1350,7 +1350,7 @@ a { color: inherit; }
   }
   /* One token for every generated asset. Without it the browser keeps serving
      the file it cached under the same name after a re-shoot. */
-  var V = '?v=21';
+  var V = '?v=22';
   var CN = ['', 'I', 'II', 'III', 'IV', 'V', 'VI'];
   function pn(n) { return ('0' + n).slice(-2); }
 
@@ -1397,8 +1397,10 @@ a { color: inherit; }
     return (it.repo && typeof it.stars === 'number') ? '0 ★' : '—';
   }
   function spec(it, kind) {
-    var rows = [[T('p.spec.kind'), kind, null],
-                [T('p.spec.stars'), starText(it), null]];
+    /* No repository (the iPhone app) means no stars to count: drop the row
+       instead of showing a lone dash. */
+    var rows = [[T('p.spec.kind'), kind, null]];
+    if (it.repo) rows.push([T('p.spec.stars'), starText(it), null]);
     if (it.repo) rows.push([T('p.spec.repo'), 'iamzifei/' + it.repo,
                             'https://github.com/iamzifei/' + it.repo]);
     if (it.site) rows.push([T('p.spec.site'), host(it.site), it.site]);
@@ -1555,11 +1557,11 @@ a { color: inherit; }
           + '<a class="e-fig fig" href="' + page(it) + '" aria-label="' + esc(t(it.name)) + '">'
           +   fig(it) + '</a>'
           + '<div class="e-txt">'
-          +   '<p class="runhead label">' + esc(kind) + ' · ' + pn(i + 2) + '</p>'
+          +   '<p class="runhead label">' + esc(it.kind ? t(it.kind) : kind) + ' · ' + pn(i + 2) + '</p>'
           +   '<h3><a href="' + page(it) + '" style="text-decoration:none">' + esc(t(it.name)) + '</a></h3>'
           +   '<p class="standfirst">' + esc(t(it.tagline)) + '</p>'
           +   '<p class="desc">' + esc(t(it.desc)) + '</p>'
-          +   spec(it, kind)
+          +   spec(it, it.kind ? t(it.kind) : kind)
           + '</div></article>');
       });
       return body.join('') + '</section>';

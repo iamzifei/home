@@ -58,6 +58,26 @@ const CATEGORIES = [
         },
       },
       {
+        /* iPhone app, not on GitHub: no `repo`, so the card links straight to
+           `site` and the spec block shows no source row. `kind` overrides the
+           category title ("macOS Apps") in this card's label and spec. */
+        site: "https://jamesai.dev/starfold/",
+        name: { zh: "星穹 Starfold", "zh-Hant": "星穹 Starfold", en: "Starfold" },
+        kind: { zh: "iPhone 应用", "zh-Hant": "iPhone App", en: "iPhone App" },
+        shot: "assets/shot-starfold.webp",
+        /* Cut from the landing-page hero (Blender render of iPhone Duo with a
+           real simulator capture on its screens), cropped to 16:10. */
+        motion: true,
+        tagline: {
+          zh: "此刻真实的太阳系，为 iPhone Duo 而生", "zh-Hant": "此刻真實的太陽系，為 iPhone Duo 而生",
+          en: "The solar system right now, made for iPhone Duo",
+        },
+        desc: {
+          zh: "地球按真实时间自转，昼夜分界和你所在的城市都在上面；每颗行星都在它今天真正的位置，4K 贴图，手指一转就动。配乐在手机上实时生成。在 iPhone Duo 上，合上、半开像笔记本、像书一样立着、完全展开，各是一种画面。正在 App Store 审核。", "zh-Hant": "地球按真實時間自轉，晝夜分界和你所在的城市都在上面；每顆行星都在它今天真正的位置，4K 貼圖，手指一轉就動。配樂在手機上即時生成。在 iPhone Duo 上，闔上、半開像筆電、像書一樣立著、完全展開，各是一種畫面。正在 App Store 審核。",
+          en: "Earth turns in real time with real day and night and your city on it; every planet sits where it truly is today, in 4K, and spins under your finger. The soundtrack is generated live on the phone. On iPhone Duo, closed, half open like a laptop, standing like a book and fully open each get their own view. In App Store review now.",
+        },
+      },
+      {
         repo: "Candela",
         site: "https://getcandela.app",
         /* Homebrew cask in iamzifei/tap; product.html shows `brew install --cask <brew>`. */
