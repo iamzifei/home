@@ -1,0 +1,243 @@
+<!doctype html>
+<html lang="zh-Hans">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>撸猫 Purr — 一只会回应你的真猫 | iPhone &amp; iPhone Duo</title>
+<meta name="description" content="撸猫 Purr：手机里一只会回应你的真猫。顺着毛摸它，它会眯眼、呼噜、拱你的手；挠下巴仰头，撸背弓腰，乱撸会咬你。8 只赛级品种猫，各有脾气。为折叠屏 iPhone Duo 而做。">
+<meta name="keywords" content="撸猫, Purr, 云撸猫, 虚拟猫, 养猫 App, 真猫视频, iPhone Duo, 折叠屏 App, virtual cat, pet a cat app, cat purring app">
+<meta name="author" content="James">
+<meta name="color-scheme" content="light">
+<meta name="theme-color" content="#f8f1e7">
+<link rel="icon" type="image/png" href="assets/icon.png">
+<link rel="apple-touch-icon" href="assets/icon.png">
+<link rel="canonical" href="https://jamesai.dev/purr/">
+<link rel="alternate" hreflang="zh-Hans" href="https://jamesai.dev/purr/?lang=zh-Hans">
+<link rel="alternate" hreflang="en" href="https://jamesai.dev/purr/?lang=en">
+<link rel="alternate" hreflang="x-default" href="https://jamesai.dev/purr/">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="撸猫 Purr">
+<meta property="og:title" content="撸猫 Purr — 一只会回应你的真猫">
+<meta property="og:description" content="顺着毛摸它，它会眯眼、呼噜、拱你的手。为折叠屏 iPhone Duo 而做。">
+<meta property="og:url" content="https://jamesai.dev/purr/">
+<meta property="og:image" content="https://jamesai.dev/purr/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@JamesAI">
+<meta name="twitter:image" content="https://jamesai.dev/purr/assets/og.jpg">
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@type": "MobileApplication",
+  "name": "撸猫 Purr",
+  "alternateName": "Purr: Pet a Real Cat",
+  "description": "A real cat in your phone that responds to your touch: stroke it and it purrs, narrows its eyes and pushes into your hand; scratch its chin, stroke its back, and it reacts to each spot. Eight show-quality breeds with their own personalities. Two-camera layout when the iPhone Duo is folded into an L.",
+  "url": "https://jamesai.dev/purr/",
+  "image": "https://jamesai.dev/purr/assets/og.jpg",
+  "applicationCategory": "EntertainmentApplication",
+  "operatingSystem": "iOS 27.1 or later",
+  "inLanguage": ["zh-Hans", "en"],
+  "author": { "@type": "Person", "name": "James", "url": "https://jamesai.dev/", "sameAs": ["https://x.com/JamesAI"] }
+}
+</script>
+<style>
+:root{
+  --bg:#f8f1e7; --card:#fffaf3; --ink:#33261c; --dim:rgba(51,38,28,.66); --faint:rgba(51,38,28,.5);
+  --line:rgba(51,38,28,.12); --amber:#b8692a;
+  --round:ui-rounded,"SF Pro Rounded",-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB",sans-serif;
+  --sans:-apple-system,BlinkMacSystemFont,"PingFang SC","Hiragino Sans GB","Helvetica Neue",sans-serif;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{background:var(--bg);color:var(--ink);-webkit-font-smoothing:antialiased;text-autospace:normal}
+body{font:400 17px/1.6 var(--sans);background:var(--bg);overflow-x:hidden}
+:lang(zh-Hans) body{line-height:1.75}
+a{color:inherit}
+img,video{display:block;max-width:100%}
+.wrap{width:min(1180px,100% - 32px);margin-inline:auto}
+nav{position:fixed;inset:0 0 auto;z-index:10;display:flex;justify-content:space-between;align-items:center;
+  padding:12px max(16px,calc((100vw - 1180px)/2));background:linear-gradient(#f8f1e7f2,#f8f1e700)}
+.brand{display:flex;gap:10px;align-items:center;font:600 16px var(--round);text-decoration:none}
+.brand img{width:30px;height:30px;border-radius:8px}
+.langs{display:flex;gap:4px}
+.langs button{background:none;border:0;color:var(--faint);font:500 13px var(--sans);padding:6px 10px;border-radius:999px;cursor:pointer}
+.langs button[aria-pressed=true]{color:var(--ink);background:rgba(51,38,28,.08)}
+.hero{text-align:center;padding:104px 0 32px}
+.hero h1{font:700 clamp(52px,10vw,124px)/1 var(--round);letter-spacing:-.01em}
+.hero .claim{margin-top:14px;font:500 clamp(20px,2.8vw,30px)/1.35 var(--round);color:var(--dim)}
+.hero-media{margin:36px auto 0;width:min(1100px,100%);aspect-ratio:4/3;border-radius:28px;overflow:hidden;background:#5d5c5d;
+  box-shadow:0 30px 80px -40px rgba(51,38,28,.45)}
+.hero-media video{width:100%;height:100%;object-fit:cover}
+.cta{margin-top:30px;display:flex;gap:14px;justify-content:center;flex-wrap:wrap;align-items:center}
+.store{display:inline-flex;align-items:center;gap:10px;padding:13px 24px;border-radius:999px;background:var(--ink);color:#fff8ee;
+  text-decoration:none;font:600 16px var(--sans)}
+.store svg{width:20px;height:20px}
+.store[aria-disabled=true]{background:rgba(51,38,28,.1);color:var(--dim);pointer-events:none}
+.fine{font-size:14px;color:var(--faint)}
+section{padding:clamp(64px,10vw,128px) 0}
+.kicker{font:600 13px var(--sans);letter-spacing:.2em;text-transform:uppercase;color:var(--amber)}
+h2{margin-top:12px;font:700 clamp(32px,5vw,58px)/1.12 var(--round);max-width:18ch}
+:lang(zh-Hans) h2{max-width:20ch}
+.postures{margin-top:44px;display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.posture{border-radius:22px;overflow:hidden;background:var(--card);border:1px solid var(--line)}
+.posture .m{aspect-ratio:4/3;background:#5d5c5d}
+.posture .m video{width:100%;height:100%;object-fit:cover}
+.posture .t{padding:16px 20px 20px}
+.posture b{display:block;font:700 21px var(--round)}
+.posture span{color:var(--dim);font-size:15px}
+.cats{margin-top:44px;display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
+.cats figure{border-radius:22px;overflow:hidden;border:1px solid var(--line);background:var(--card)}
+.cats img{aspect-ratio:900/1280;object-fit:cover;width:100%}
+.cats figcaption{padding:10px 14px 14px}
+.cats b{font:700 18px var(--round)}
+.cats span{display:block;color:var(--dim);font-size:14px}
+.trio{margin-top:56px;display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.trio div{border-top:2px solid var(--line);padding-top:16px}
+.trio b{font:700 21px var(--round);display:block}
+.trio p{margin-top:6px;color:var(--dim);font-size:15px}
+.end{text-align:center}
+.end h2{margin-inline:auto}
+footer{padding:44px 0 60px;border-top:1px solid var(--line);color:var(--faint);font-size:13px}
+footer .row{display:flex;flex-wrap:wrap;gap:18px;justify-content:space-between}
+footer a{color:var(--dim)}
+/* Content is visible by default; only when the script runs (html.js) do sections fade in on scroll. */
+.js .reveal{opacity:0;transform:translateY(18px);transition:opacity .9s ease,transform .9s ease}
+.js .reveal.in{opacity:1;transform:none}
+@media (max-width:820px){
+  .postures{grid-template-columns:1fr}
+  .cats{grid-template-columns:repeat(2,1fr)}
+  .trio{grid-template-columns:1fr}
+  .hero-media{border-radius:18px}
+}
+@media (prefers-reduced-motion:reduce){.js .reveal{opacity:1;transform:none;transition:none}}
+</style>
+</head>
+<body>
+<nav>
+  <a class="brand" href="./"><img src="assets/icon.png" alt="" width="30" height="30"><span data-i18n="brand">撸猫 Purr</span></a>
+  <div class="langs" role="group" aria-label="Language">
+    <button data-lang="zh-Hans">中文</button><button data-lang="en">EN</button>
+  </div>
+</nav>
+
+<header class="hero">
+  <div class="wrap">
+    <h1 data-i18n="h1">撸猫</h1>
+    <p class="claim" data-i18n="claim">一只会回应你的真猫，随时摸。</p>
+    <div class="cta">
+      <a class="store" id="store" href="#" aria-disabled="true">
+        <svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true"><path d="M16.4 12.7c0-2.4 2-3.6 2.1-3.7-1.1-1.7-2.9-1.9-3.5-1.9-1.5-.2-2.9.9-3.7.9-.8 0-1.9-.9-3.2-.8-1.6 0-3.1 1-4 2.4-1.7 3-.4 7.4 1.2 9.8.8 1.2 1.8 2.5 3 2.4 1.2 0 1.7-.8 3.1-.8 1.5 0 1.9.8 3.2.8 1.3 0 2.1-1.2 2.9-2.4.9-1.3 1.3-2.6 1.3-2.7-.1 0-2.4-.9-2.4-4zM14 5.6c.7-.8 1.1-1.9 1-3-1 0-2.1.7-2.8 1.5-.6.7-1.2 1.8-1 2.9 1.1.1 2.1-.6 2.8-1.4z"/></svg>
+        <span data-i18n="store">即将登陆 App Store</span>
+      </a>
+    </div>
+    <p class="fine" data-i18n="fine" style="margin-top:12px">iPhone 与 iPhone Duo · 无需账号 · 不收集任何数据</p>
+    <div class="hero-media reveal">
+      <video autoplay muted loop playsinline preload="metadata" poster="assets/hero.webp"
+             aria-label="iPhone Duo fully open on a desk; an orange cat on screen rolls over and stretches as a hand strokes it">
+        <source src="assets/hero.mp4" type="video/mp4">
+      </video>
+    </div>
+  </div>
+</header>
+
+<section id="duo">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="p.kicker">为 iPhone Duo 而做</p>
+    <h2 class="reveal" data-i18n="p.h2">折一折，换个角度看它。</h2>
+    <div class="postures">
+      <article class="posture reveal"><div class="m"><video autoplay muted loop playsinline preload="metadata" poster="assets/posture-laptop.webp" aria-label="Duo folded into an L: the cat's face on the upright half, its body on the flat half"><source src="assets/posture-laptop.mp4" type="video/mp4"></video></div>
+        <div class="t"><b data-i18n="p.laptop">折成 L 形，双机位</b><span data-i18n="p.laptop.s">上半屏看脸，下半屏摸身子，两个镜头同步。</span></div></article>
+      <article class="posture reveal"><div class="m"><video autoplay muted loop playsinline preload="metadata" poster="assets/posture-book.webp" aria-label="Duo standing sideways like a book, showing the whole Ragdoll cat"><source src="assets/posture-book.mp4" type="video/mp4"></video></div>
+        <div class="t"><b data-i18n="p.book">横过来，看全身</b><span data-i18n="p.book.s">伸懒腰、翻肚皮，从头到尾巴一个不落。</span></div></article>
+      <article class="posture reveal"><div class="m"><video autoplay muted loop playsinline preload="metadata" poster="assets/posture-closed.webp" aria-label="Duo closed, the cat on the cover screen"><source src="assets/posture-closed.mp4" type="video/mp4"></video></div>
+        <div class="t"><b data-i18n="p.closed">合上也能摸</b><span data-i18n="p.closed.s">外屏上的它照样醒着，随时陪你。</span></div></article>
+    </div>
+  </div>
+</section>
+
+<section id="cats">
+  <div class="wrap">
+    <p class="kicker reveal" data-i18n="c.kicker">8 只赛级品种猫</p>
+    <h2 class="reveal" data-i18n="c.h2">每只猫，脾气都不一样。</h2>
+    <div class="cats">
+      <figure class="reveal"><img src="assets/cat-orange.webp" alt="Orange tabby cat" loading="lazy"><figcaption><b data-i18n="n.orange">大橘 · 橘猫</b><span data-i18n="s.orange">好脾气，哪儿都让摸</span></figcaption></figure>
+      <figure class="reveal"><img src="assets/cat-ragdoll.webp" alt="Seal bicolor Ragdoll cat" loading="lazy"><figcaption><b data-i18n="n.ragdoll">糯米 · 布偶</b><span data-i18n="s.ragdoll">超黏人，爱被摸肚子</span></figcaption></figure>
+      <figure class="reveal"><img src="assets/cat-blue.webp" alt="Blue British Shorthair cat" loading="lazy"><figcaption><b data-i18n="n.blue">蓝胖 · 英短蓝猫</b><span data-i18n="s.blue">安静，不爱翻肚皮</span></figcaption></figure>
+      <figure class="reveal"><img src="assets/cat-lihua.webp" alt="Li Hua (Dragon Li) tabby cat" loading="lazy"><figcaption><b data-i18n="n.lihua">大哥 · 狸花</b><span data-i18n="s.lihua">高冷，只让挠下巴</span></figcaption></figure>
+      <figure class="reveal"><img src="assets/cat-black.webp" alt="Black cat with amber eyes" loading="lazy"><figcaption><b data-i18n="n.black">煤球 · 黑猫</b><span data-i18n="s.black">慢热，熟了特别黏</span></figcaption></figure>
+      <figure class="reveal"><img src="assets/cat-tuxedo.webp" alt="Tuxedo cat" loading="lazy"><figcaption><b data-i18n="n.tuxedo">警长 · 奶牛猫</b><span data-i18n="s.tuxedo">精力旺，爱撸屁股</span></figcaption></figure>
+      <figure class="reveal"><img src="assets/cat-calico.webp" alt="Calico cat" loading="lazy"><figcaption><b data-i18n="n.calico">花花 · 三花</b><span data-i18n="s.calico">有脾气，摸久了会咬</span></figcaption></figure>
+      <figure class="reveal"><img src="assets/cat-siamese.webp" alt="Siamese cat with blue eyes" loading="lazy"><figcaption><b data-i18n="n.siamese">小暹 · 暹罗</b><span data-i18n="s.siamese">话痨，一停手就喊</span></figcaption></figure>
+    </div>
+    <div class="trio">
+      <div class="reveal"><b data-i18n="t1">摸哪里，回应哪里</b><p data-i18n="t1.s">挠下巴会仰头，撸背会弓腰，摸尾巴根会翘屁屁。</p></div>
+      <div class="reveal"><b data-i18n="t2">它有自己的脾气</b><p data-i18n="t2.s">逆毛乱撸会甩尾巴，还不停手，它真的会咬你。</p></div>
+      <div class="reveal"><b data-i18n="t3">越陪越亲</b><p data-i18n="t3.s">先蹭你，再翻肚皮、踩奶，最后对你慢慢眨眼。</p></div>
+    </div>
+  </div>
+</section>
+
+<section class="end">
+  <div class="wrap">
+    <h2 class="reveal" data-i18n="e.h2">伸出手指，它就在那里。</h2>
+    <div class="cta"><a class="store" id="store2" href="#" aria-disabled="true"><span data-i18n="store">即将登陆 App Store</span></a></div>
+  </div>
+</section>
+
+<footer>
+  <div class="wrap row">
+    <span>© 2026 <span data-i18n="brand">撸猫 Purr</span> · <a href="https://jamesai.dev/">James</a></span>
+    <span><a href="privacy.html" data-i18n="f.privacy">隐私</a> · <a href="https://x.com/JamesAI" data-i18n="f.contact">联系</a></span>
+  </div>
+</footer>
+
+<script>
+(function(){
+  document.documentElement.classList.add("js");
+  // App Store link: filled in once the app is live (empty = "coming soon").
+  var STORE_URL = "";
+  // zh-Hans is the page's own text (the HTML above); en is swapped in.
+  var EN = {"brand":"Purr","h1":"Purr","claim":"A real cat that purrs back.","store":"Download on the App Store","soon":"Coming soon to the App Store",
+    "fine":"iPhone and iPhone Duo · No account · Collects no data","p.kicker":"Made for iPhone Duo","p.h2":"Fold it, and see your cat another way.",
+    "p.laptop":"Fold it into an L: two cameras","p.laptop.s":"Its face on the top half, the body you stroke below, in sync.",
+    "p.book":"Turn it sideways: the whole cat","p.book.s":"Every stretch and belly-up, head to tail.",
+    "p.closed":"Closed, still there","p.closed.s":"On the cover screen it stays awake, ready when you are.",
+    "c.kicker":"Eight show-quality breeds","c.h2":"Every cat has its own mind.",
+    "n.orange":"Orange tabby","s.orange":"Easy-going, pet it anywhere","n.ragdoll":"Ragdoll","s.ragdoll":"A cuddle bug who loves belly rubs",
+    "n.blue":"British Shorthair","s.blue":"Quiet, not one for belly-up","n.lihua":"Li Hua","s.lihua":"Aloof: chin scratches only",
+    "n.black":"Black cat","s.black":"Slow to warm up, then very clingy","n.tuxedo":"Tuxedo","s.tuxedo":"High energy, loves a rump rub",
+    "n.calico":"Calico","s.calico":"Has a temper: pet too long and it bites","n.siamese":"Siamese","s.siamese":"A chatterbox who calls when you stop",
+    "t1":"Every spot feels different","t1.s":"Scratch the chin and it looks up; stroke the back and it arches; rub the tail base and up goes the rear.",
+    "t2":"It has a mind of its own","t2.s":"Rub against the fur and it flicks its tail. Keep going and it really will bite.",
+    "t3":"The longer you stay, the closer you get","t3.s":"A head-bump, then belly-up and kneading, and finally the slow blink.",
+    "e.h2":"Reach out a finger. It's right there.","f.privacy":"Privacy","f.contact":"Contact"};
+  var ZH = {};
+  document.querySelectorAll("[data-i18n]").forEach(function(el){ ZH[el.getAttribute("data-i18n")] = el.textContent; });
+  ZH.store = "在 App Store 下载"; ZH.soon = "即将登陆 App Store";
+  function pick(){
+    var q = new URLSearchParams(location.search).get("lang");
+    if (q === "en" || q === "zh-Hans") return q;
+    try { var s = localStorage.getItem("purr-lang"); if (s === "en" || s === "zh-Hans") return s; } catch(e) {}
+    var langs = navigator.languages || [navigator.language || "en"];
+    for (var i = 0; i < langs.length; i++) { if (/^zh/i.test(langs[i])) return "zh-Hans"; if (/^en/i.test(langs[i])) return "en"; }
+    return "en";
+  }
+  function apply(lang){
+    var d = lang === "en" ? EN : ZH; document.documentElement.lang = lang;
+    document.querySelectorAll("[data-i18n]").forEach(function(el){
+      var k = el.getAttribute("data-i18n");
+      if (k === "store") k = STORE_URL ? "store" : "soon";
+      if (d[k]) el.textContent = d[k];
+    });
+    document.querySelectorAll(".langs button").forEach(function(b){ b.setAttribute("aria-pressed", b.dataset.lang === lang); });
+    try { localStorage.setItem("purr-lang", lang); } catch(e) {}
+  }
+  document.querySelectorAll(".langs button").forEach(function(b){ b.addEventListener("click", function(){ apply(b.dataset.lang); }); });
+  if (STORE_URL) ["store","store2"].forEach(function(id){ var a = document.getElementById(id); a.href = STORE_URL; a.removeAttribute("aria-disabled"); });
+  apply(pick());
+  var io = new IntersectionObserver(function(es){ es.forEach(function(e){ if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); } }); }, {rootMargin:"0px 0px -8% 0px"});
+  document.querySelectorAll(".reveal").forEach(function(el){ io.observe(el); });
+})();
+</script>
+</body>
+</html>
