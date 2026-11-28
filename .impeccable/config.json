@@ -101,6 +101,15 @@
         ],
         "createdAt": "2026-11-26T23:45:50.202Z",
         "reason": "Claude: product pages use jamesai.dev's documented paper token #F5F1E8 (same as index.html / mac pages)"
+      },
+      {
+        "rule": "cream-palette",
+        "value": "*",
+        "files": [
+          "purr/privacy.html"
+        ],
+        "createdAt": "2026-11-28T23:13:55.993Z",
+        "reason": "Claude: Purr's pages use the warm sunlit tones of the app's own cat videos (wood, window light); deliberate brand palette, matches index.html"
       }
     ]
   }
