@@ -78,6 +78,25 @@ const CATEGORIES = [
         },
       },
       {
+        /* iPhone app, not on GitHub: same convention as Starfold — no `repo`, the card links to
+           `site`, and `kind` replaces the category title in this card's label and spec.
+           Film: the real app on the "Purr Duo" simulator composited onto an HD iPhone Duo render
+           (purr/Tools/duo3d/composite.py): a hand strokes the cat and it rolls over. */
+        site: "https://jamesai.dev/purr/",
+        name: { zh: "撸猫 Purr", "zh-Hant": "擼貓 Purr", en: "Purr" },
+        kind: { zh: "iPhone 应用", "zh-Hant": "iPhone App", en: "iPhone App" },
+        shot: "assets/shot-purr.webp",
+        motion: true,
+        tagline: {
+          zh: "一只会回应你的真猫，随时摸", "zh-Hant": "一隻會回應你的真貓，隨時摸",
+          en: "A real cat that purrs back",
+        },
+        desc: {
+          zh: "手机里一只写实的猫：顺着毛摸它会眯眼、呼噜、拱你的手，挠下巴仰头、撸背弓腰，乱撸会咬你，陪得越久越亲。8 只赛级品种猫，各有脾气。为 iPhone Duo 而做：折成 L 形是双机位，横过来看全身。正在 App Store 审核。", "zh-Hant": "手機裡一隻寫實的貓：順著毛摸牠會瞇眼、呼嚕、拱你的手，撓下巴仰頭、擼背弓腰，亂擼會咬你，陪得越久越親。8 隻賽級品種貓，各有脾氣。為 iPhone Duo 而做：折成 L 形是雙機位，橫過來看全身。正在 App Store 審核。",
+          en: "A photo-real cat in your phone: stroke it and it narrows its eyes, purrs and pushes into your hand; scratch its chin, stroke its back, rub against the fur and it bites. The longer you stay, the closer it gets. Eight show-quality breeds, each with its own temper. Made for iPhone Duo: two cameras when folded into an L, the whole cat when held sideways. In App Store review now.",
+        },
+      },
+      {
         repo: "Candela",
         site: "https://getcandela.app",
         /* Homebrew cask in iamzifei/tap; product.html shows `brew install --cask <brew>`. */
