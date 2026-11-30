@@ -73,8 +73,8 @@ const CATEGORIES = [
           en: "The solar system right now, made for iPhone Duo",
         },
         desc: {
-          zh: "地球按真实时间自转，昼夜分界和你所在的城市都在上面；每颗行星都在它今天真正的位置，4K 贴图，手指一转就动。配乐在手机上实时生成。在 iPhone Duo 上，合上、半开像笔记本、像书一样立着、完全展开，各是一种画面。正在 App Store 审核。", "zh-Hant": "地球按真實時間自轉，晝夜分界和你所在的城市都在上面；每顆行星都在它今天真正的位置，4K 貼圖，手指一轉就動。配樂在手機上即時生成。在 iPhone Duo 上，闔上、半開像筆電、像書一樣立著、完全展開，各是一種畫面。正在 App Store 審核。",
-          en: "Earth turns in real time with real day and night and your city on it; every planet sits where it truly is today, in 4K, and spins under your finger. The soundtrack is generated live on the phone. On iPhone Duo, closed, half open like a laptop, standing like a book and fully open each get their own view. In App Store review now.",
+          zh: "地球按真实时间自转，昼夜分界和你所在的城市都在上面；每颗行星都在它今天真正的位置，4K 贴图，手指一转就动。配乐在手机上实时生成。在 iPhone Duo 上，合上、半开像笔记本、像书一样立着、完全展开，各是一种画面。已在 App Store 上架。", "zh-Hant": "地球按真實時間自轉，晝夜分界和你所在的城市都在上面；每顆行星都在它今天真正的位置，4K 貼圖，手指一轉就動。配樂在手機上即時生成。在 iPhone Duo 上，闔上、半開像筆電、像書一樣立著、完全展開，各是一種畫面。已在 App Store 上架。",
+          en: "Earth turns in real time with real day and night and your city on it; every planet sits where it truly is today, in 4K, and spins under your finger. The soundtrack is generated live on the phone. On iPhone Duo, closed, half open like a laptop, standing like a book and fully open each get their own view. Now on the App Store.",
         },
       },
       {
@@ -94,6 +94,25 @@ const CATEGORIES = [
         desc: {
           zh: "手机里一只写实的猫：顺着毛摸它会眯眼、呼噜、拱你的手，挠下巴仰头、撸背弓腰，乱撸会咬你，陪得越久越亲。8 只赛级品种猫，各有脾气。为 iPhone Duo 而做：折成 L 形是双机位，横过来看全身。已在 App Store 上架。", "zh-Hant": "手機裡一隻寫實的貓：順著毛摸牠會瞇眼、呼嚕、拱你的手，撓下巴仰頭、擼背弓腰，亂擼會咬你，陪得越久越親。8 隻賽級品種貓，各有脾氣。為 iPhone Duo 而做：折成 L 形是雙機位，橫過來看全身。已在 App Store 上架。",
           en: "A photo-real cat in your phone: stroke it and it narrows its eyes, purrs and pushes into your hand; scratch its chin, stroke its back, rub against the fur and it bites. The longer you stay, the closer it gets. Eight show-quality breeds, each with its own temper. Made for iPhone Duo: two cameras when folded into an L, the whole cat when held sideways. Now on the App Store.",
+        },
+      },
+      {
+        /* iPhone app, not on GitHub: same convention as Starfold. Own site at popupcards.app.
+           Film: the real-device clip from popupcards.app (unfold-card/site/media/real-en-1280.mp4,
+           a hand opens an iPhone Duo and the card pops up), portrait, centred on a blurred copy
+           of itself to fill 16:10. */
+        site: "https://popupcards.app",
+        name: { zh: "立体贺卡 PopUp Cards", "zh-Hant": "立體賀卡 PopUp Cards", en: "PopUp Cards" },
+        kind: { zh: "iPhone 应用", "zh-Hant": "iPhone App", en: "iPhone App" },
+        shot: "assets/shot-popupcards.webp",
+        motion: true,
+        tagline: {
+          zh: "打开手机，圣诞贺卡就立起来", "zh-Hant": "打開手機，聖誕賀卡就立起來",
+          en: "Open the phone and the Christmas card pops up",
+        },
+        desc: {
+          zh: "像真的一样会立起来的 3D 圣诞贺卡：信封封着火漆，打开后激光镂空的纸雕一层层立起来，雪花飘落、八音盒响起。8 个场景、5 种配色，两下就做好。发个链接就能送，对方不用装 App，在浏览器里就能打开。在 iPhone Duo 上，合着时信封在外屏等你，翻开手机贺卡就跟着转轴展开。已在 App Store 上架。", "zh-Hant": "像真的一樣會立起來的 3D 聖誕賀卡：信封封著火漆，打開後雷射鏤空的紙雕一層層立起來，雪花飄落、八音盒響起。8 個場景、5 種配色，兩下就做好。發個連結就能送，對方不用裝 App，在瀏覽器裡就能打開。在 iPhone Duo 上，闔著時信封在外螢幕等你，翻開手機賀卡就跟著轉軸展開。已在 App Store 上架。",
+          en: "A 3D Christmas card that stands up like the real thing: a wax-sealed envelope, then laser-cut paper scenes rising layer by layer as snow falls and a music box plays. Eight scenes, five colourways, made in two taps. Send it as a link and it opens in any browser, no app needed. On iPhone Duo the envelope waits on the cover screen and the card unfolds with the hinge as you open the phone. Now on the App Store.",
         },
       },
       {
