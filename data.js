@@ -92,8 +92,8 @@ const CATEGORIES = [
           en: "A real cat that purrs back",
         },
         desc: {
-          zh: "手机里一只写实的猫：顺着毛摸它会眯眼、呼噜、拱你的手，挠下巴仰头、撸背弓腰，乱撸会咬你，陪得越久越亲。8 只赛级品种猫，各有脾气。为 iPhone Duo 而做：折成 L 形是双机位，横过来看全身。正在 App Store 审核。", "zh-Hant": "手機裡一隻寫實的貓：順著毛摸牠會瞇眼、呼嚕、拱你的手，撓下巴仰頭、擼背弓腰，亂擼會咬你，陪得越久越親。8 隻賽級品種貓，各有脾氣。為 iPhone Duo 而做：折成 L 形是雙機位，橫過來看全身。正在 App Store 審核。",
-          en: "A photo-real cat in your phone: stroke it and it narrows its eyes, purrs and pushes into your hand; scratch its chin, stroke its back, rub against the fur and it bites. The longer you stay, the closer it gets. Eight show-quality breeds, each with its own temper. Made for iPhone Duo: two cameras when folded into an L, the whole cat when held sideways. In App Store review now.",
+          zh: "手机里一只写实的猫：顺着毛摸它会眯眼、呼噜、拱你的手，挠下巴仰头、撸背弓腰，乱撸会咬你，陪得越久越亲。8 只赛级品种猫，各有脾气。为 iPhone Duo 而做：折成 L 形是双机位，横过来看全身。已在 App Store 上架。", "zh-Hant": "手機裡一隻寫實的貓：順著毛摸牠會瞇眼、呼嚕、拱你的手，撓下巴仰頭、擼背弓腰，亂擼會咬你，陪得越久越親。8 隻賽級品種貓，各有脾氣。為 iPhone Duo 而做：折成 L 形是雙機位，橫過來看全身。已在 App Store 上架。",
+          en: "A photo-real cat in your phone: stroke it and it narrows its eyes, purrs and pushes into your hand; scratch its chin, stroke its back, rub against the fur and it bites. The longer you stay, the closer it gets. Eight show-quality breeds, each with its own temper. Made for iPhone Duo: two cameras when folded into an L, the whole cat when held sideways. Now on the App Store.",
         },
       },
       {
