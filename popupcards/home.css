@@ -1,0 +1,57 @@
+/* PopUp Cards home page: ivory paper, dark ink, gold; the iPhone Duo renders are the pictures. */
+:root{--paper:#faf6ec;--ink:#1c1814;--muted:#6b6256;--gold:#b0812f;--line:#e8dfcc;--night:#0d1120}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){--paper:#faf6ec;--ink:#1c1814}}
+*{box-sizing:border-box}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--paper);color:var(--ink);font:18px/1.6 -apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif}
+a{color:inherit}
+.wrap{max-width:1120px;margin:0 auto;padding:0 16px}
+h1,h2{font-family:"Iowan Old Style","Palatino",Georgia,serif;font-weight:600;letter-spacing:-.02em;line-height:1.08;margin:0}
+h1{font-size:clamp(40px,7.4vw,84px)}
+h2{font-size:clamp(30px,5vw,56px)}
+p{margin:0}
+.lead{color:var(--muted);font-size:clamp(18px,2.2vw,22px);max-width:640px;margin:18px auto 0}
+nav{display:flex;justify-content:space-between;align-items:center;padding:18px 0}
+nav .brand{display:flex;align-items:center;gap:10px;font-weight:600;text-decoration:none}
+nav img{width:32px;height:32px;border-radius:8px}
+nav .links a{margin-left:18px;color:var(--muted);text-decoration:none;font-size:15px}
+.hero{text-align:center;padding:48px 0 0}
+.store{display:inline-flex;align-items:center;gap:10px;margin-top:28px;padding:14px 26px;border-radius:999px;background:var(--ink);color:#fff;text-decoration:none;font-weight:600}
+.store small{display:block;font-weight:400;font-size:12px;opacity:.75;line-height:1}
+.stage{margin:28px auto 0;max-width:1120px}
+video,.stage img,.grid img{width:100%;max-width:100%;height:auto;display:block;border-radius:24px}
+section{padding:96px 0 0;text-align:center}
+.grid{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:20px;margin-top:40px}
+.grid figure{margin:0;min-width:0}
+.grid figcaption{margin-top:10px;color:var(--muted);font-size:16px}
+.steps{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:24px;margin-top:40px;text-align:left}
+.steps div{border-top:1px solid var(--line);padding-top:18px}
+.steps b{display:block;font-family:Georgia,serif;font-size:22px;margin-bottom:6px}
+.steps span{color:var(--muted);font-size:17px}
+.night{background:var(--night);color:#f3eee3;border-radius:28px;padding:64px 24px;margin-top:96px}
+.night .lead{color:#b9b3a6}
+.night a.try{display:inline-block;margin-top:24px;color:#e8c677}
+.faq{max-width:760px;margin:40px auto 0;text-align:left}
+.faq h3{font-size:19px;margin:28px 0 6px}
+.faq p{color:var(--muted)}
+footer{padding:96px 0 48px;text-align:center;color:var(--muted);font-size:15px}
+footer a{margin:0 10px}
+.rise{opacity:0;transform:translateY(24px);transition:opacity .9s ease,transform .9s ease}
+.rise.in{opacity:1;transform:none}
+@media (prefers-reduced-motion: reduce){.rise{opacity:1;transform:none;transition:none}}
+@media (max-width:720px){.grid,.steps{grid-template-columns:minmax(0,1fr)}nav .links a.hide-s{display:none}section{padding-top:72px}video,.stage img{border-radius:16px}}
+
+.real{max-width:360px;margin:40px auto 0}.real video{border-radius:28px}
+/* Language menu (nav): a native <details> drop-down */
+.lang{position:relative;display:inline-block;margin-left:18px;font-size:15px}
+.lang summary{list-style:none;cursor:pointer;display:flex;align-items:center;gap:6px;color:var(--muted);padding:6px 10px;border:1px solid rgba(0,0,0,.12);border-radius:999px}
+.lang summary::-webkit-details-marker{display:none}
+.lang summary::after{content:"";width:6px;height:6px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg) translateY(-2px);margin-left:2px}
+.lang[open] summary{color:inherit}
+.lang ul{position:absolute;right:0;top:calc(100% + 8px);z-index:20;list-style:none;margin:0;padding:6px;min-width:190px;background:#fffdf8;border:1px solid rgba(0,0,0,.08);border-radius:14px;box-shadow:0 12px 32px rgba(0,0,0,.14)}
+.lang li a{display:block;margin:0;padding:9px 12px;border-radius:9px;color:inherit;text-decoration:none;white-space:nowrap}
+.lang li a:hover{background:rgba(0,0,0,.05)}
+.lang li a[aria-current]{font-weight:600}
+nav .links{display:flex;align-items:center}
+footer .langs{margin-top:18px;line-height:2}
+footer .langs a{margin:0 8px;white-space:nowrap}

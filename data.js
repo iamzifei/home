@@ -97,11 +97,11 @@ const CATEGORIES = [
         },
       },
       {
-        /* iPhone app, not on GitHub: same convention as Starfold. Own site at popupcards.app.
+        /* iPhone app, not on GitHub: same convention as Starfold. Own site at popupcards.app, mirrored at /popupcards/ (unfold-card/scripts/publish-to-home.py).
            Film: the real-device clip from popupcards.app (unfold-card/site/media/real-en-1280.mp4,
            a hand opens an iPhone Duo and the card pops up), portrait, centred on a blurred copy
            of itself to fill 16:10. */
-        site: "https://popupcards.app",
+        site: "https://jamesai.dev/popupcards/",
         name: { zh: "立体贺卡 PopUp Cards", "zh-Hant": "立體賀卡 PopUp Cards", en: "PopUp Cards" },
         kind: { zh: "iPhone 应用", "zh-Hant": "iPhone App", en: "iPhone App" },
         shot: "assets/shot-popupcards.webp",
