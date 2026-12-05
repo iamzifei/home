@@ -29,6 +29,7 @@ The site is available in Simplified Chinese, Traditional Chinese and English. Ea
 ## Links
 
 - Homepage: https://jamesai.dev/
+- Book 30 minutes with James (online, Tue 14:00–16:00 and Wed 14:00–17:00 Sydney time): https://jamesai.dev/meet/ (booking: https://cal.com/jamesgong/work-together; withjames.app redirects here)
 - Veil homepage: https://jamesai.dev/veil/
 - Tapper homepage: https://jamesai.dev/tapper/
 - App detail pages: https://jamesai.dev/product.html?p=clipstack, https://jamesai.dev/product.html?p=Candela, https://jamesai.dev/product.html?p=audioswitch, https://jamesai.dev/product.html?p=veil, https://jamesai.dev/product.html?p=tapper, https://jamesai.dev/product.html?p=inkstone
