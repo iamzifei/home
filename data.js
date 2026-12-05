@@ -136,6 +136,26 @@ const CATEGORIES = [
         },
       },
       {
+        /* iPhone app, not on GitHub: same convention as Starfold. Own site at visafolio.vercel.app
+           (built from wanderpass/site, deployed to Vercel orris/visafolio), so the card links there.
+           Film: real simulator takes in Apple's iPhone Duo bezels (wanderpass/scripts/frame-film.py) —
+           the folded cover screen cycling covers, then the phone unfolded to the open booklet and a
+           page turning across the spine; holder is fictional (AI portrait); 16:10 on ink. */
+        site: "https://visafolio.vercel.app",
+        name: { zh: "护照 Visafolio", "zh-Hant": "護照 Visafolio", en: "Visafolio" },
+        kind: { zh: "iPhone 应用", "zh-Hant": "iPhone App", en: "iPhone App" },
+        shot: "assets/shot-visafolio.webp",
+        motion: true,
+        tagline: {
+          zh: "合上是护照封面，打开就是一本护照", "zh-Hant": "闔上是護照封面，打開就是一本護照",
+          en: "Folded it is the cover; unfold it and the passport opens",
+        },
+        desc: {
+          zh: "把 iPhone Duo 变成一本护照：合上时外屏是烫金皮革封面，打开就是内页——资料页、原创铜版雕刻的签证页、真实的卷页翻书，点一下盖一枚入境章，开紫外灯能看到隐藏的荧光印刷。197 个国家的封面任选。也是一本游民护照：到一个城市签到就盖一枚真实的章，帮你数各国停留天数、申根 90/180 和最晚离境日。纪念品，不是旅行证件。即将上架 App Store。", "zh-Hant": "把 iPhone Duo 變成一本護照：闔上時外螢幕是燙金皮革封面，打開就是內頁——資料頁、原創銅版雕刻的簽證頁、真實的捲頁翻書，點一下蓋一枚入境章，開紫外燈能看到隱藏的螢光印刷。197 個國家的封面任選。也是一本遊牧護照：到一個城市簽到就蓋一枚真實的章，幫你數各國停留天數、申根 90/180 和最晚離境日。紀念品，不是旅行證件。即將上架 App Store。",
+          en: "Turns iPhone Duo into a passport: folded, the cover screen is a foil-stamped leather cover; unfold it and the book opens — a data page, original intaglio-engraved visa pages, real page turns, a tap to press an entry stamp, and a UV lamp that brings out hidden fluorescent print. Covers for 197 nations. It is also a nomad's passport: check in at each city for a real stamp, and it counts your days per country, your Schengen 90/180 and the last day you can stay. A keepsake, not a travel document. Coming soon to the App Store.",
+        },
+      },
+      {
         repo: "Candela",
         site: "https://getcandela.app",
         /* Homebrew cask in iamzifei/tap; product.html shows `brew install --cask <brew>`. */
