@@ -116,6 +116,26 @@ const CATEGORIES = [
         },
       },
       {
+        /* iPhone app, not on GitHub: same convention as Starfold. Own site at cadran.watch
+           (built from dessau/site, deployed to Vercel orris/cadran), so the card links there.
+           Film: the landing page's two studio renders — Apple's iPhone Duo 3D model in Blender with
+           the real app composited onto its screens (dessau/Tools/duo3d) — the guilloché dial
+           winding up on cobalt, then the folded phone cycling classic dials on red; cropped to 16:10. */
+        site: "https://cadran.watch",
+        name: { zh: "表盘 Cadran", "zh-Hant": "錶盤 Cadran", en: "Cadran" },
+        kind: { zh: "iPhone 应用", "zh-Hant": "iPhone App", en: "iPhone App" },
+        shot: "assets/shot-cadran.webp",
+        motion: true,
+        tagline: {
+          zh: "三十七枚经典表盘，放在你的书桌上", "zh-Hant": "三十七枚經典錶盤，放在你的書桌上",
+          en: "Thirty-seven classic watch dials for your desk",
+        },
+        desc: {
+          zh: "一只拿来摆着看的时钟：包豪斯、瑞士、德式、日式和经典老表五大传统，37 枚原创表盘，不带任何品牌名。每一枚都按它对应的机芯走时，21600 振、28800 振、36000 高振频、无级滑动、独立跳秒各有各的节拍；月相按真实月龄转动，GMT 针跟着你设的第二座城市。工坊里可以用放大镜细看每一处工艺，读每款表盘对应的真实名表、九篇制表文化专栏，还有一台校表仪。为 iPhone Duo 而做：合上是台钟，像书一样立起来一边表盘一边日历，完全展开显示两地时间。即将上架 App Store。", "zh-Hant": "一隻拿來擺著看的時鐘：包豪斯、瑞士、德式、日式和經典老錶五大傳統，37 枚原創錶盤，不帶任何品牌名。每一枚都按它對應的機芯走時，21600 振、28800 振、36000 高振頻、無級滑動、獨立跳秒各有各的節拍；月相按真實月齡轉動，GMT 針跟著你設的第二座城市。工坊裡可以用放大鏡細看每一處工藝，讀每款錶盤對應的真實名錶、九篇製表文化專欄，還有一臺校表儀。為 iPhone Duo 而做：闔上是檯鐘，像書一樣立起來一邊錶盤一邊日曆，完全展開顯示兩地時間。即將上架 App Store。",
+          en: "A clock made to be looked at: 37 original dials from five traditions — Bauhaus, Swiss, German, Japanese and the heritage classics — with no maker's name on any of them. Each runs the movement it was drawn for: 21,600, 28,800 and 36,000 vph, a seamless glide, deadbeat seconds. The moonphase follows the real lunar age and the GMT hand follows your second city. In the Atelier, a loupe walks you over every point of craft, alongside the real watches each design descends from, nine essays on watch culture and a timegrapher. Made for iPhone Duo: closed it is a desk clock, standing like a book it is a dial beside a calendar, fully open it shows two cities. Coming soon to the App Store.",
+        },
+      },
+      {
         repo: "Candela",
         site: "https://getcandela.app",
         /* Homebrew cask in iamzifei/tap; product.html shows `brew install --cask <brew>`. */
