@@ -504,6 +504,10 @@ const ELSEWHERE = {
     en: "If you are in Sydney there is a free AI meetup on Thursday mornings; day to day I am on X and RED, and deeper conversation happens in the Telegram group (WeChat is in there too).",
   },
   items: [
+    /* Booking page, moved here from withjames.app (which now redirects to it). */
+    { name: { zh: "约 30 分钟 · 一起做事，先聊聊", "zh-Hant": "約 30 分鐘 · 一起做事，先聊聊", en: "Book 30 minutes · talk before we build" },
+      where: { zh: "线上 · 周二、周三下午 · 悉尼时间", "zh-Hant": "線上 · 週二、週三下午 · 雪梨時間", en: "Online · Tue & Wed afternoons · Sydney time" },
+      url: "meet/" },
     { name: { zh: "Vibe Thursday · 悉尼每周四上午的 AI 局", "zh-Hant": "Vibe Thursday · 雪梨每週四上午的 AI 聚會", en: "Vibe Thursday · Sydney, Thursday mornings" },
       where: { zh: "线下 · 免费 · vibethursday.com", "zh-Hant": "線下 · 免費 · vibethursday.com", en: "In person · free · vibethursday.com" },
       url: "https://vibethursday.com" },
