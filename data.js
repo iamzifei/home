@@ -136,12 +136,12 @@ const CATEGORIES = [
         },
       },
       {
-        /* iPhone app, not on GitHub: same convention as Starfold. Own site at visafolio.vercel.app
+        /* iPhone app, not on GitHub: same convention as Starfold. Own site at visafolio.app
            (built from wanderpass/site, deployed to Vercel orris/visafolio), so the card links there.
            Film: real simulator takes in Apple's iPhone Duo bezels (wanderpass/scripts/frame-film.py) —
            the folded cover screen cycling covers, then the phone unfolded to the open booklet and a
            page turning across the spine; holder is fictional (AI portrait); 16:10 on ink. */
-        site: "https://visafolio.vercel.app",
+        site: "https://visafolio.app",
         name: { zh: "护照 Visafolio", "zh-Hant": "護照 Visafolio", en: "Visafolio" },
         kind: { zh: "iPhone 应用", "zh-Hant": "iPhone App", en: "iPhone App" },
         shot: "assets/shot-visafolio.webp",
