@@ -97,6 +97,24 @@ const CATEGORIES = [
         },
       },
       {
+        /* iPhone app; its Mac server is open source at github.com/iamzifei/hanxin. Same card
+           convention as Starfold (no `repo`, links to `site`). Film: the real app on an iPhone Duo
+           (demo data): hold the tally to approve, then answer an agent with one tap. */
+        site: "https://jamesai.dev/hanxin/",
+        name: { zh: "韩信", "zh-Hant": "韓信", en: "Han Xin" },
+        kind: { zh: "iPhone 应用", "zh-Hant": "iPhone App", en: "iPhone App" },
+        shot: "assets/shot-hanxin.webp",
+        motion: true,
+        tagline: {
+          zh: "在 iPhone 上指挥 Mac 上所有的 Claude Code", "zh-Hant": "在 iPhone 上指揮 Mac 上所有的 Claude Code",
+          en: "Run every Claude Code session on your Mac from your iPhone",
+        },
+        desc: {
+          zh: "你只跟韩信说话，它决定接着哪个对话干、还是新开一个，干完回来汇报。谁在干活、谁在等你一眼看清；git push、部署这类操作要按住虎符、过 Face ID 才放行；还能打电话听它汇报。Mac 端开源，TestFlight 免费公测。", "zh-Hant": "你只跟韓信說話，它決定接著哪個對話做、還是新開一個，做完回來回報。誰在做事、誰在等你一眼看清；git push、部署這類操作要按住虎符、過 Face ID 才放行；還能打電話聽它回報。Mac 端開源，TestFlight 免費公測。",
+          en: "You talk only to Han Xin; it picks which conversation continues the work or starts a new one, and reports back. See who's working and who's waiting on you; git push and deploys wait until you hold the tally and pass Face ID; call it for a spoken report. The Mac server is open source; free beta on TestFlight.",
+        },
+      },
+      {
         /* iPhone app, not on GitHub: same convention as Starfold. Own site at popupcards.app, mirrored at /popupcards/ (unfold-card/scripts/publish-to-home.py).
            Film: the real-device clip from popupcards.app (unfold-card/site/media/real-en-1280.mp4,
            a hand opens an iPhone Duo and the card pops up), portrait, centred on a blurred copy

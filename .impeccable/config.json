@@ -110,6 +110,12 @@
         ],
         "createdAt": "2026-11-28T23:13:55.993Z",
         "reason": "Claude: Purr's pages use the warm sunlit tones of the app's own cat videos (wood, window light); deliberate brand palette, matches index.html"
+      },
+      {
+        "rule": "overused-font",
+        "value": "instrument serif",
+        "createdAt": "2026-12-08T14:46:23.186Z",
+        "reason": "Paper & Ink v3 design system (James asked for it for jamesai.dev/hanxin): its signature ink-line uses Instrument Serif italic, DESIGN.md L14/L44"
       }
     ]
   }
