@@ -18,7 +18,7 @@ window.__applyTheme = function (v) {
 };
 (function () { var v = 'system'; try { v = localStorage.getItem('jamesai.press') || 'system'; } catch (e) {} window.__applyTheme(v); })();
 </script>
-<link rel="stylesheet" href="../mac.css?v=2">
+<link rel="stylesheet" href="../mac.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -55,7 +55,7 @@ window.__applyTheme = function (v) {
 
 <div class="wrap"><footer><span id="foot"></span><span><a href="/">jamesai.dev</a></span></footer></div>
 
-<script src="../common.js?v=2"></script>
+<script src="../common.js?v=3"></script>
 <script>
 /* ---------------------------------------------------------------------------
    One person's page. Reads ?h=<github handle>, then loads:
@@ -81,6 +81,13 @@ window.__applyTheme = function (v) {
   function icon(a, cls) {
     return a.icon ? '<img class="' + cls + '" src="../icons/' + a.icon + '.png" alt="" loading="lazy">'
       : '<span class="' + cls + ' tile">' + K.esc((K.t(a.name) || '?').trim().charAt(0).toUpperCase()) + '</span>';
+  }
+
+  /* Small pill linking to the app's Setapp page. It sits above the card's
+     full-size cover link (z-index in mac.css), so it is its own click target. */
+  function setappBadge(a) {
+    var l = K.setapp(CAT, a.setapp);
+    return '<a class="sa-badge" href="' + K.esc(l.href) + '" target="_blank" rel="' + l.rel + '"><i aria-hidden="true"></i>' + K.esc(K.S().setappBadge) + ' ↗</a>';
   }
 
   function chips(el, label, key, opts) {
@@ -149,6 +156,7 @@ window.__applyTheme = function (v) {
         + (a.note ? '<p class="note-q">' + K.esc(a.note) + '</p>' : '')
         + '<p class="desc">' + K.esc(K.t(a.desc)) + '</p>'
         + '<div class="use"><span class="track"><span class="fill" style="width:' + pct + '%"></span></span><span>' + useLine + '</span></div>'
+        + (a.setapp ? setappBadge(a) : '')
         + '<div class="foot"><div class="price">' + K.esc(a.price ? K.t(a.price) : s.unknownPrice) + (priceSmall ? '<small>' + K.esc(priceSmall) + '</small>' : '') + '</div>'
         + (link ? '<span class="go">' + s.site + ' ↗</span>' : '') + '</div>'
         + (link ? '<a class="cover" href="' + K.esc(link) + '" target="_blank" rel="' + (a.ref ? 'sponsored ' : '') + 'noopener" aria-label="' + K.esc(K.t(a.name)) + '"></a>' : '')
@@ -184,7 +192,7 @@ window.__applyTheme = function (v) {
     document.getElementById('join-title').textContent = s.joinTitle;
     document.getElementById('join-sub').textContent = s.joinSub;
     document.getElementById('copy').textContent = s.copy;
-    var anyRef = APPS.some(function (a) { return a.ref; });
+    var anyRef = APPS.some(function (a) { return a.ref || (a.setapp && CAT.setappRef); });
     document.getElementById('foot').textContent = (anyRef ? s.affiliate + ' ' : '') + K.f(s.foot, K.date(CAT.checkedAt));
   }
 
@@ -211,7 +219,7 @@ window.__applyTheme = function (v) {
       var c = K.own(CAT.apps, a.id) || {};
       return {
         id: a.id, name: c.name || a.name, icon: c.icon, cat: c.cat || a.cat || 'other',
-        url: c.url, ref: c.ref, model: c.model, price: c.price, sortPrice: c.sortPrice, desc: c.desc, verified: c.verified,
+        url: c.url, ref: c.ref, setapp: c.setapp, model: c.model, price: c.price, sortPrice: c.sortPrice, desc: c.desc, verified: c.verified,
         uses: a.uses, last: a.last, note: a.note
       };
     });

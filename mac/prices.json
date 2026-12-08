@@ -449,7 +449,8 @@
   "verified": false,
   "sortPrice": 2.42,
   "priceZh": "$29 买断",
-  "ref": "https://go.cleanshot.com/jamesai"
+  "ref": "https://go.cleanshot.com/jamesai",
+  "setapp": "cleanshot"
  },
  {
   "name": "Movist",
@@ -465,7 +466,8 @@
    "en": "Movist Pro"
   },
   "sortPrice": 0.67,
-  "priceZh": "约 $7.99 买断"
+  "priceZh": "约 $7.99 买断",
+  "setapp": "movist-pro"
  },
  {
   "name": "JianYing",

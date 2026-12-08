@@ -41,7 +41,10 @@
       howTitle: '数据从哪来',
       how: 'macOS 会为每个 App 记一个打开次数（kMDItemUseCount）和最近使用时间（kMDItemLastUsedDate），这页原样读出来。一直挂在后台的 App（比如 Claude、菜单栏工具）次数会偏低：它衡量的是「启动」，不是「使用时长」。数据由本人扫描后提交，以诚实为准。',
       notFound: '没找到这个人', notFoundSub: '这个页面可能还没提交，或者链接写错了。', back: '回到大家在用',
-      affiliate: '部分「官网」按钮是联盟链接，通过它购买我们会拿到一点佣金，你付的价格不变。',
+      affiliate: '部分「官网」按钮和 Setapp 链接是联盟链接，通过它购买我们会拿到一点佣金，你付的价格不变。',
+      setappBadge: 'Setapp 会员可用', setappTag: '合作推荐',
+      setappTitle: '一个订阅，300 多款 Mac 应用', setappSub: '这份榜单里有 %s 款也在 Setapp 里。订阅 Setapp 就能直接用，不用一个个单买；先免费试 7 天。',
+      setappGo: '看看 Setapp ↗',
       foot: '价格核对于 %s，以官网为准'
     },
     'zh-Hant': {
@@ -69,7 +72,10 @@
       howTitle: '資料從哪來',
       how: 'macOS 會為每個 App 記錄開啟次數（kMDItemUseCount）和最近使用時間（kMDItemLastUsedDate），這頁原樣讀出來。一直掛在背景的 App（例如 Claude、選單列工具）次數會偏低：它衡量的是「啟動」，不是「使用時長」。資料由本人掃描後提交，以誠實為準。',
       notFound: '找不到這個人', notFoundSub: '這個頁面可能還沒提交，或是連結寫錯了。', back: '回到大家在用',
-      affiliate: '部分「官網」按鈕是聯盟連結，透過它購買我們會拿到一點佣金，你付的價格不變。',
+      affiliate: '部分「官網」按鈕和 Setapp 連結是聯盟連結，透過它購買我們會拿到一點佣金，你付的價格不變。',
+      setappBadge: 'Setapp 會員可用', setappTag: '合作推薦',
+      setappTitle: '一個訂閱，300 多款 Mac 應用', setappSub: '這份榜單裡有 %s 款也在 Setapp 裡。訂閱 Setapp 就能直接用，不用一個個單買；先免費試 7 天。',
+      setappGo: '看看 Setapp ↗',
       foot: '價格核對於 %s，以官網為準'
     },
     en: {
@@ -97,7 +103,10 @@
       howTitle: 'Where the numbers come from',
       how: 'macOS keeps a launch count (kMDItemUseCount) and a last-used date (kMDItemLastUsedDate) for every app; this page reads them as they are. Apps that stay open all day (Claude, menu-bar tools) show low counts: it measures launches, not hours. Each person scans and submits their own data, on their honour.',
       notFound: 'Nobody here yet', notFoundSub: 'This page hasn’t been submitted, or the link is wrong.', back: 'Back to everyone',
-      affiliate: 'Some “Website” buttons are affiliate links: buying through them pays us a small commission at no cost to you.',
+      affiliate: 'Some “Website” buttons and Setapp links are affiliate links: buying through them pays us a small commission at no cost to you.',
+      setappBadge: 'In Setapp', setappTag: 'Partner',
+      setappTitle: 'One subscription, 300+ Mac apps', setappSub: '%s of the apps in this ranking are also in Setapp. Subscribe once and use them all instead of buying each one; try it free for 7 days.',
+      setappGo: 'Explore Setapp ↗',
       foot: 'Prices checked %s; see each official site'
     }
   };
@@ -139,6 +148,16 @@
       return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
         return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
       });
+    },
+    /* Link to Setapp. slug = an app's page (setapp.com/apps/<slug>), or
+       empty for Setapp's home page. When the catalog carries the Impact
+       tracking link (setappRef), go through it with the page as ?u=, and
+       mark the link sponsored; otherwise link to setapp.com directly. */
+    setapp: function (cat, slug) {
+      var page = slug ? 'https://setapp.com/apps/' + encodeURIComponent(slug) : 'https://setapp.com/';
+      var ref = cat && cat.setappRef;
+      if (!ref) return { href: page, rel: 'noopener' };
+      return { href: ref + (ref.indexOf('?') >= 0 ? '&' : '?') + 'u=' + encodeURIComponent(page), rel: 'sponsored noopener' };
     },
     num: function (n) { return Number(n || 0).toLocaleString(M.lang === 'en' ? 'en-US' : 'zh-CN'); },
     date: function (d) {

@@ -1,5 +1,6 @@
 {
  "checkedAt": "2026-11-26",
+ "setappRef": "",
  "apps": {
   "com.openai.codex": {
    "name": {
@@ -689,7 +690,8 @@
     "en": "Screenshots, screen recording and annotation"
    },
    "verified": false,
-   "ref": "https://go.cleanshot.com/jamesai"
+   "ref": "https://go.cleanshot.com/jamesai",
+   "setapp": "cleanshot"
   },
   "app.fif7y.Pelmet": {
    "name": "Dimble",
@@ -788,7 +790,8 @@
     "zh-Hant": "全能影片播放器",
     "en": "Powerful video player for any format"
    },
-   "verified": false
+   "verified": false,
+   "setapp": "movist-pro"
   },
   "com.lemon.lvpro": {
    "name": {

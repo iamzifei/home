@@ -138,8 +138,29 @@ p.sec { color: var(--ink3); font-size: 13.5px; margin-top: 4px; }
   .grid, .people { grid-template-columns: 1fr; gap: 10px; }
   .card { padding: 16px; }
   .rank li { grid-template-columns: 26px 40px 1fr; }
-  .rank .rt { grid-column: 3; text-align: left; }
+  .rank .rt { grid-column: 3; text-align: left; white-space: normal; }
   .rank .rt b { display: inline; margin-right: 8px; }
   .bar nav a:first-child { display: none; }
 }
 @media (prefers-reduced-motion: reduce) { * { transition: none !important; } }
+
+/* Setapp: a badge on apps that are in Setapp, and one partner card on the hub.
+   Setapp's own purple is used only for the small dot, so the badge reads as
+   "Setapp" at a glance while staying inside the site's paper + ink palette. */
+.sa-badge { position: relative; z-index: 2; align-self: flex-start; display: inline-flex; align-items: center; gap: 6px; font-size: 12px; font-weight: 500; line-height: 1.4; color: var(--ink2); border: 1px solid var(--rule); border-radius: 999px; padding: 3px 10px; background: var(--g2); transition: border-color .2s, color .2s; white-space: nowrap; }
+.sa-badge i { width: 7px; height: 7px; border-radius: 50%; background: #7B5CF5; flex: none; }
+.sa-badge:hover { color: var(--ink); border-color: #7B5CF5; }
+.rank .nm .sa-badge { margin-left: 8px; vertical-align: 2px; font-size: 11px; padding: 1px 8px; }
+.sa-card { display: flex; justify-content: space-between; align-items: center; gap: 20px; margin: 20px 0 6px; padding: 22px 24px; border-radius: 14px; border: 1px solid var(--rule); background: linear-gradient(120deg, color-mix(in srgb, #7B5CF5 9%, var(--card)), var(--card) 60%); transition: transform .35s var(--ease), border-color .2s; }
+.sa-card:hover { transform: translateY(-2px); border-color: #7B5CF5; }
+.sa-card .sa-tag { font-size: 12px; letter-spacing: .04em; color: var(--ink3); }
+.sa-card h2 { font: 600 22px/1.3 var(--serif); margin: 6px 0; }
+.sa-card p { color: var(--ink2); font-size: 14px; max-width: 34em; }
+.sa-side { display: flex; flex-direction: column; align-items: flex-end; gap: 12px; flex: none; }
+.sa-icons { display: flex; gap: 6px; }
+.sa-icons .ico { width: 36px; height: 36px; border-radius: 8px; }
+.sa-card:hover .go { background: #7B5CF5; }
+@media (max-width: 560px) {
+  .sa-card { flex-direction: column; align-items: flex-start; padding: 18px; }
+  .sa-side { align-items: flex-start; flex-direction: row-reverse; justify-content: space-between; width: 100%; }
+}

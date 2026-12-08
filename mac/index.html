@@ -26,7 +26,7 @@ window.__applyTheme = function (v) {
 };
 (function () { var v = 'system'; try { v = localStorage.getItem('jamesai.press') || 'system'; } catch (e) {} window.__applyTheme(v); })();
 </script>
-<link rel="stylesheet" href="mac.css?v=2">
+<link rel="stylesheet" href="mac.css?v=3">
 </head>
 <body>
 <div class="wrap">
@@ -60,7 +60,7 @@ window.__applyTheme = function (v) {
 
 <div class="wrap"><footer><span id="foot"></span><span><a href="/">jamesai.dev</a> · <a href="https://x.com/JamesAI">@JamesAI</a></span></footer></div>
 
-<script src="common.js?v=2"></script>
+<script src="common.js?v=3"></script>
 <script>
 /* ---------------------------------------------------------------------------
    The hub. index.json is generated from every mac/u/<handle>.json by
@@ -77,7 +77,7 @@ window.__applyTheme = function (v) {
 
   function app(id, fallbackName) {
     var c = K.own(CAT.apps, id) || {};
-    return { id: id, name: c.name || fallbackName || id, icon: c.icon, cat: c.cat || 'other', url: c.ref || c.url, ref: !!c.ref, price: c.price, desc: c.desc };
+    return { id: id, name: c.name || fallbackName || id, icon: c.icon, cat: c.cat || 'other', url: c.ref || c.url, ref: !!c.ref, setapp: c.setapp, price: c.price, desc: c.desc };
   }
   function icon(a, cls) {
     return a.icon ? '<img class="' + cls + '" src="icons/' + a.icon + '.png" alt="" loading="lazy">'
@@ -102,13 +102,30 @@ window.__applyTheme = function (v) {
     }
   }
 
+  /* The one Setapp card on the hub: how many ranked apps are in Setapp,
+     their icons, and a link to Setapp itself. Hidden when none are. */
+  function setappCard() {
+    var s = K.S();
+    var inSetapp = IDX.apps.map(function (r) { return app(r.id, r.name); }).filter(function (a) { return a.setapp; });
+    if (!inSetapp.length) return '';
+    var l = K.setapp(CAT, '');
+    return '<a class="sa-card" href="' + K.esc(l.href) + '" target="_blank" rel="' + l.rel + '">'
+      + '<div><span class="sa-tag">' + K.esc(s.setappTag) + ' · Setapp</span>'
+      + '<h2>' + K.esc(s.setappTitle) + '</h2>'
+      + '<p>' + K.esc(K.f(s.setappSub, inSetapp.length)) + '</p></div>'
+      + '<div class="sa-side"><div class="sa-icons">' + inSetapp.map(function (a) { return icon(a, 'ico'); }).join('') + '</div>'
+      + '<span class="go">' + K.esc(s.setappGo) + '</span></div></a>';
+  }
+
   function paintApps() {
     var s = K.S();
     var rows = IDX.apps.map(function (r) { var a = app(r.id, r.name); a.people = r.people; a.uses = r.uses; return a; })
       .filter(function (a) { return state.cat === 'all' || a.cat === state.cat; });
-    return '<ol class="rank">' + rows.map(function (a, i) {
+    return setappCard() + '<ol class="rank">' + rows.map(function (a, i) {
+      var sa = a.setapp ? K.setapp(CAT, a.setapp) : null;
       return '<li><span class="n">' + (i + 1) + '</span>' + icon(a, 'ico')
-        + '<div><div class="nm">' + K.esc(K.t(a.name)) + '</div><div class="sm">' + K.esc(s.cats[a.cat] || s.cats.other)
+        + '<div><div class="nm">' + K.esc(K.t(a.name))
+        + (sa ? ' <a class="sa-badge" href="' + K.esc(sa.href) + '" target="_blank" rel="' + sa.rel + '"><i aria-hidden="true"></i>' + K.esc(s.setappBadge) + '</a>' : '') + '</div><div class="sm">' + K.esc(s.cats[a.cat] || s.cats.other)
         + (a.desc ? ' · ' + K.esc(K.t(a.desc)) : '') + '</div></div>'
         + '<div class="rt"><b>' + K.f(s.people, a.people) + '</b>' + K.f(s.totalOpens, K.num(a.uses))
         + (a.price ? ' · ' + K.esc(K.t(a.price)) : '')
@@ -156,7 +173,7 @@ window.__applyTheme = function (v) {
     document.getElementById('join-steps').innerHTML = s.joinSteps.map(function (x) { return '<li>' + K.esc(x) + '</li>'; }).join('');
     document.getElementById('join-note').textContent = s.joinNote;
     document.getElementById('copy').textContent = s.copy;
-    var anyRef = Object.keys(CAT.apps).some(function (k) { return CAT.apps[k].ref; });
+    var anyRef = !!CAT.setappRef || Object.keys(CAT.apps).some(function (k) { return CAT.apps[k].ref; });
     document.getElementById('foot').textContent = (anyRef ? s.affiliate + ' ' : '') + K.f(s.foot, K.date(CAT.checkedAt));
     paintTabs(); paintMain();
   }

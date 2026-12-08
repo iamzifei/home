@@ -20,6 +20,12 @@ Run (commit + push afterwards if catalog.json changed):
 
 Affiliate links: add "ref": "<url>" to an entry in mac/prices.json. Pages use
 it instead of "url", mark the link rel="sponsored", and show a disclosure.
+
+Setapp: add "setapp": "<slug>" to an entry whose app is in Setapp, where the
+slug is the last part of https://setapp.com/apps/<slug> (check the page loads).
+Pages then show a Setapp badge on that app and count it on the hub's Setapp
+card. SETAPP_REF below is the Impact tracking link for the Setapp program;
+while it is empty, badges link straight to setapp.com with no tracking.
 """
 import importlib.util
 import json
@@ -31,6 +37,9 @@ ROOT = Path(__file__).resolve().parent.parent
 PRICES = ROOT / "mac" / "prices.json"
 CATALOG_OUT = ROOT / "mac" / "catalog.json"
 PRICES_CHECKED = "2026-11-26"
+# Impact tracking link for Setapp (Impact > Setapp > Create link). Badges
+# deep-link through it by appending ?u=<setapp.com app page>.
+SETAPP_REF = ""
 
 sys.path.insert(0, str(ROOT / "tools"))
 from hant import to_hant  # noqa: E402  (Simplified -> Traditional, with UI-word fixes)
@@ -165,9 +174,11 @@ def main():
         }
         if p.get("ref"):
             entry["ref"] = p["ref"]
+        if p.get("setapp"):
+            entry["setapp"] = p["setapp"]
         catalog[bid] = entry
         mine_ids.append(bid)
-    CATALOG_OUT.write_text(json.dumps({"checkedAt": PRICES_CHECKED, "apps": catalog}, ensure_ascii=False, indent=1) + "\n")
+    CATALOG_OUT.write_text(json.dumps({"checkedAt": PRICES_CHECKED, "setappRef": SETAPP_REF, "apps": catalog}, ensure_ascii=False, indent=1) + "\n")
 
     # James's profile = his scan, limited to the catalogued apps and public skills.
     scanned = {a["id"]: a for a in scan.scan_apps()}
