@@ -15,6 +15,15 @@
 
   var STR = {
     'zh-Hans': {
+      shareX: '分享到 X', poster: '生成分享海报', copyLink: '复制链接', close: '关闭',
+      posterSave: '保存图片', posterShare: '分享图片', posterMaking: '海报生成中…', posterFail: '生成失败，请刷新后再试。',
+      posterHint: '手机上长按图片也能保存。', posterScan: '扫码看完整清单',
+      posterKicker: 'MY MAC · 真实打开次数', posterHubKicker: 'MAC 软件榜 · 真实打开次数', posterTop: 'TOP {n} · 按打开次数', posterHubTop: 'TOP {n} · 按使用人数和打开次数',
+      posterTitle: '{name} 的 Mac 上', posterTitle2: ['真正在用的 ', '{n}', ' 个 App'],
+      posterHubTitle: '大家真正在用的', posterHubTitle2: ['Mac 软件 ', 'TOP {n}', ''],
+      posterOpens: '次',
+      shareTextP: '{name} 的 Mac 上真正在用的 {n} 个 App，打开次数都来自 macOS 自己的记录。最常开的：{top}',
+      shareTextHub: '大家真正在用的 Mac 软件榜：每条推荐都附 macOS 实测打开次数。排前面的：{top}',
       home: 'jamesai.dev', hubLink: '大家在用', theme: { system: '自动', day: '日间', night: '夜间' },
       cats: { ai: 'AI', dev: '开发', web: '浏览器', chat: '沟通', work: '效率', media: '影音设计', files: '存储传输', mine: '自己做的', other: '其他' },
       freq: { daily: '天天开', week: '本周用过', month: '本月用过', idle: '装着备用' },
@@ -48,6 +57,15 @@
       foot: '价格核对于 %s，以官网为准'
     },
     'zh-Hant': {
+      shareX: '分享到 X', poster: '產生分享海報', copyLink: '複製連結', close: '關閉',
+      posterSave: '儲存圖片', posterShare: '分享圖片', posterMaking: '海報產生中…', posterFail: '產生失敗，請重新整理後再試。',
+      posterHint: '手機上長按圖片也能儲存。', posterScan: '掃碼看完整清單',
+      posterKicker: 'MY MAC · 真實開啟次數', posterHubKicker: 'MAC 軟體榜 · 真實開啟次數', posterTop: 'TOP {n} · 依開啟次數', posterHubTop: 'TOP {n} · 依使用人數與開啟次數',
+      posterTitle: '{name} 的 Mac 上', posterTitle2: ['真正在用的 ', '{n}', ' 個 App'],
+      posterHubTitle: '大家真正在用的', posterHubTitle2: ['Mac 軟體 ', 'TOP {n}', ''],
+      posterOpens: '次',
+      shareTextP: '{name} 的 Mac 上真正在用的 {n} 個 App，開啟次數都來自 macOS 自己的紀錄。最常開的：{top}',
+      shareTextHub: '大家真正在用的 Mac 軟體榜：每條推薦都附 macOS 實測開啟次數。排前面的：{top}',
       home: 'jamesai.dev', hubLink: '大家在用', theme: { system: '自動', day: '日間', night: '夜間' },
       cats: { ai: 'AI', dev: '開發', web: '瀏覽器', chat: '溝通', work: '效率', media: '影音設計', files: '儲存傳輸', mine: '自己做的', other: '其他' },
       freq: { daily: '天天開', week: '本週用過', month: '本月用過', idle: '裝著備用' },
@@ -79,6 +97,15 @@
       foot: '價格核對於 %s，以官網為準'
     },
     en: {
+      shareX: 'Share on X', poster: 'Make a poster', copyLink: 'Copy link', close: 'Close',
+      posterSave: 'Save image', posterShare: 'Share image', posterMaking: 'Drawing your poster…', posterFail: 'Couldn’t draw the poster. Reload and try again.',
+      posterHint: 'On a phone, press and hold the image to save it.', posterScan: 'Scan for the full list',
+      posterKicker: 'MY MAC · REAL LAUNCH COUNTS', posterHubKicker: 'MAC APPS · REAL LAUNCH COUNTS', posterTop: 'TOP {n} · BY LAUNCHES', posterHubTop: 'TOP {n} · BY PEOPLE AND LAUNCHES',
+      posterTitle: 'On {name}’s Mac:', posterTitle2: ['the ', '{n}', ' apps really used'],
+      posterHubTitle: 'The Mac apps', posterHubTitle2: ['people really use, ', 'top {n}', ''],
+      posterOpens: 'opens',
+      shareTextP: 'The {n} Mac apps {name} actually uses, with launch counts straight from macOS. Most opened: {top}',
+      shareTextHub: 'The Mac apps people actually use, every pick backed by real macOS launch counts. Top of the list: {top}',
       home: 'jamesai.dev', hubLink: 'Everyone', theme: { system: 'Auto', day: 'Light', night: 'Dark' },
       cats: { ai: 'AI', dev: 'Developer', web: 'Browsers', chat: 'Communication', work: 'Productivity', media: 'Media & design', files: 'Files & sync', mine: 'Self-made', other: 'Other' },
       freq: { daily: 'Every day', week: 'This week', month: 'This month', idle: 'Installed, idle' },

@@ -39,7 +39,7 @@ button { font: inherit; color: inherit; background: none; border: 0; cursor: poi
 header.hero { padding: 44px 0 26px; }
 .live { display: inline-flex; align-items: center; gap: 8px; font-size: 12px; letter-spacing: .04em; color: var(--ink3); }
 .live i { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); box-shadow: 0 0 0 3px color-mix(in srgb, var(--accent) 22%, transparent); }
-h1 { font: 600 clamp(30px, 5.2vw, 52px)/1.14 var(--serif); letter-spacing: -.01em; margin: 14px 0 12px; }
+h1 { font: 600 clamp(30px, 5.2vw, 52px)/1.14 var(--serif); letter-spacing: -.01em; margin: 14px 0 12px; text-wrap: balance; }
 :lang(zh-Hans) h1, :lang(zh-Hant) h1 { letter-spacing: .02em; }
 .sub { color: var(--ink2); max-width: 38em; font-size: 16px; }
 .stats { display: flex; flex-wrap: wrap; gap: 8px 28px; margin-top: 22px; font-size: 13px; color: var(--ink3); }
@@ -163,4 +163,64 @@ p.sec { color: var(--ink3); font-size: 13.5px; margin-top: 4px; }
 @media (max-width: 560px) {
   .sa-card { flex-direction: column; align-items: flex-start; padding: 18px; }
   .sa-side { align-items: flex-start; flex-direction: row-reverse; justify-content: space-between; width: 100%; }
+}
+
+/* ---------------------------------------------------------------------------
+   Share: the button row under each hero, and the poster sheet (share.js).
+   --------------------------------------------------------------------------- */
+.share { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 24px; }
+.btn { display: inline-flex; align-items: center; justify-content: center; gap: 7px; font-size: 13.5px; font-weight: 500; line-height: 1; padding: 10px 16px; border-radius: 999px; border: 1px solid var(--rule); color: var(--ink); background: var(--card); transition: border-color .2s, background .2s, color .2s, transform .2s var(--ease); white-space: nowrap; }
+.btn:hover { border-color: var(--ink3); }
+.btn:active { transform: scale(.97); }
+.btn.primary { background: var(--ink); border-color: var(--ink); color: var(--g0); }
+.btn.primary:hover { background: var(--accent); border-color: var(--accent); }
+.btn svg { flex: none; }
+
+html.sheet-open { overflow: hidden; }
+.sheet { position: fixed; inset: 0; z-index: 50; display: grid; place-items: center; padding: 24px; background: rgba(10, 14, 30, .62); backdrop-filter: blur(6px); -webkit-backdrop-filter: blur(6px); animation: sheet-fade .25s var(--ease); }
+.sheet-card { position: relative; display: flex; flex-direction: column; gap: 12px; width: min(440px, 100%); max-height: calc(100dvh - 48px); background: var(--g0); border-radius: 20px; padding: 18px; box-shadow: 0 30px 80px -30px rgba(0, 0, 0, .6); animation: sheet-up .35s var(--ease); }
+.sheet-img { flex: 1 1 auto; min-height: 0; display: grid; place-items: center; aspect-ratio: 3 / 4; max-height: 62dvh; background: var(--g1); border-radius: 12px; overflow: hidden; }
+.sheet-img img { display: block; width: 100%; height: 100%; object-fit: contain; -webkit-touch-callout: default; }
+.sheet-wait { font-size: 13.5px; color: var(--ink3); }
+.sheet-hint { font-size: 12.5px; color: var(--ink3); text-align: center; }
+.sheet-act { display: flex; flex-wrap: wrap; gap: 8px; }
+.sheet-act .btn { flex: 1 1 0; }
+.sheet-x { position: absolute; top: -14px; right: -14px; width: 36px; height: 36px; border-radius: 50%; background: var(--g0); color: var(--ink); font-size: 22px; line-height: 1; box-shadow: 0 4px 14px rgba(0, 0, 0, .25); }
+@keyframes sheet-fade { from { opacity: 0; } }
+@keyframes sheet-up { from { opacity: 0; transform: translateY(18px) scale(.98); } }
+
+/* ---------------------------------------------------------------------------
+   Polish: hero numbers read as figures, the avatar gets the accent ring.
+   --------------------------------------------------------------------------- */
+.stats { gap: 12px 0; }
+.stats span { display: flex; flex-direction: column; gap: 6px; padding: 2px 26px 2px 0; margin-right: 26px; border-right: 1px solid var(--rule); }
+.stats span:last-child { border-right: 0; margin-right: 0; }
+.stats b { font-size: clamp(26px, 4vw, 34px); margin: 0; letter-spacing: -.01em; }
+.who img { box-shadow: 0 0 0 2px var(--g0), 0 0 0 4px var(--accent); }
+.who .name { font-size: 17px; }
+
+/* ---------------------------------------------------------------------------
+   Phones: filters scroll away with the page instead of pinning three rows of
+   chips over the content; chip rows bleed to the screen edge; cards tighten.
+   --------------------------------------------------------------------------- */
+@media (max-width: 560px) {
+  .filters { position: static; backdrop-filter: none; -webkit-backdrop-filter: none; background: transparent; padding: 6px 0 10px; }
+  .row { margin: 0 -16px; padding: 3px 16px; scroll-padding: 0 16px; }
+  .stats span { padding-right: 16px; margin-right: 16px; }
+  .stats b { font-size: 26px; }
+  .share { margin-top: 20px; }
+  .share .btn { flex: 1 1 auto; padding: 11px 12px; }
+  .share .btn.primary { flex-basis: 100%; padding: 13px 16px; font-size: 15px; }
+  .card { gap: 10px; padding: 14px; border-radius: 12px; }
+  .card a.cover { border-radius: 12px; }
+  .top { gap: 12px; }
+  .ico { width: 44px; height: 44px; border-radius: 10px; }
+  .desc { font-size: 13px; }
+  .foot { padding-top: 10px; }
+  .notes { grid-template-columns: minmax(0, 1fr); }
+  .note { padding: 18px; }
+  .sheet { padding: 0; place-items: end stretch; }
+  .sheet-card { width: 100%; max-height: 100dvh; border-radius: 20px 20px 0 0; padding: 16px 16px calc(16px + env(safe-area-inset-bottom)); }
+  .sheet-x { top: 10px; right: 10px; }
+  .sheet-img { max-height: 64dvh; }
 }

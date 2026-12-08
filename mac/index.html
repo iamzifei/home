@@ -26,7 +26,7 @@ window.__applyTheme = function (v) {
 };
 (function () { var v = 'system'; try { v = localStorage.getItem('jamesai.press') || 'system'; } catch (e) {} window.__applyTheme(v); })();
 </script>
-<link rel="stylesheet" href="mac.css?v=4">
+<link rel="stylesheet" href="mac.css?v=5">
 </head>
 <body>
 <div class="wrap">
@@ -39,6 +39,7 @@ window.__applyTheme = function (v) {
     <h1 id="title"></h1>
     <p class="sub" id="sub"></p>
     <div class="stats" id="stats"></div>
+    <div id="share"></div>
   </header>
 
   <section class="note join">
@@ -60,7 +61,8 @@ window.__applyTheme = function (v) {
 
 <div class="wrap"><footer><span id="foot"></span><span><a href="/">jamesai.dev</a> · <a href="https://x.com/JamesAI">@JamesAI</a></span></footer></div>
 
-<script src="common.js?v=4"></script>
+<script src="common.js?v=5"></script>
+<script src="share.js?v=5"></script>
 <script>
 /* ---------------------------------------------------------------------------
    The hub. index.json is generated from every mac/u/<handle>.json by
@@ -168,6 +170,7 @@ window.__applyTheme = function (v) {
     var opens = IDX.apps.reduce(function (n, r) { return n + r.uses; }, 0);
     document.getElementById('stats').innerHTML = '<span><b>' + IDX.people.length + '</b>' + s.statPeople + '</span>'
       + '<span><b>' + IDX.apps.length + '</b>' + s.statApps + '</span><span><b>' + K.num(opens) + '</b>' + s.statOpens + '</span>';
+    document.getElementById('share').innerHTML = window.MacShare.bar(s);
     document.getElementById('join-title').textContent = s.joinTitle;
     document.getElementById('join-sub').textContent = s.joinSub;
     document.getElementById('join-steps').innerHTML = s.joinSteps.map(function (x) { return '<li>' + K.esc(x) + '</li>'; }).join('');
@@ -188,6 +191,32 @@ window.__applyTheme = function (v) {
     var btn = this;
     try { navigator.clipboard.writeText(document.getElementById('cmd').textContent); } catch (e) {}
     btn.textContent = K.S().copied; setTimeout(function () { btn.textContent = K.S().copy; }, 1500);
+  });
+
+  /* What the share buttons send: the hub URL in the reader's language, and a
+     poster of the top 8 apps (ranked as on the page: people, then launches). */
+  window.MacShare.wire('', K.S, function () {
+    if (!IDX) return null;
+    var s = K.S(), F = window.MacShare.fill;
+    var top = IDX.apps.slice(0, 8).map(function (r) { var a = app(r.id, r.name); a.people = r.people; a.uses = r.uses; return a; });
+    var max = top.length ? Math.log10(Math.max.apply(null, top.map(function (a) { return a.uses; })) + 1) : 1;
+    var opens = IDX.apps.reduce(function (n, r) { return n + r.uses; }, 0);
+    var url = 'https://jamesai.dev/mac/?lang=' + K.lang;
+    return {
+      url: url, file: 'mac-apps-everyone.png',
+      text: F(s.shareTextHub, { top: window.MacShare.topNames(top.map(function (a) { return K.t(a.name); }), 3, K.lang) }),
+      spec: {
+        kicker: s.posterHubKicker, date: K.f(s.hubLive, IDX.people.length), who: null,
+        title: [s.posterHubTitle, s.posterHubTitle2.map(function (t) { return F(t, { n: top.length }); })],
+        listHead: F(s.posterHubTop, { n: top.length }),
+        rows: top.map(function (a) {
+          return { icon: a.icon, name: K.t(a.name), value: K.num(a.uses), label: s.posterOpens,
+                   pct: Math.round(Math.log10(a.uses + 1) / max * 100) };
+        }),
+        stats: [[String(IDX.people.length), s.statPeople], [String(IDX.apps.length), s.statApps], [K.num(opens), s.statOpens]],
+        url: url, scan: s.posterScan
+      }
+    };
   });
 
   Promise.all([fetch(K.DATA + '/index.json').then(function (r) { return r.json(); }), fetch('catalog.json').then(function (r) { return r.json(); })])

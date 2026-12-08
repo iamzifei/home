@@ -18,7 +18,7 @@ window.__applyTheme = function (v) {
 };
 (function () { var v = 'system'; try { v = localStorage.getItem('jamesai.press') || 'system'; } catch (e) {} window.__applyTheme(v); })();
 </script>
-<link rel="stylesheet" href="../mac.css?v=4">
+<link rel="stylesheet" href="../mac.css?v=5">
 </head>
 <body>
 <div class="wrap">
@@ -55,7 +55,8 @@ window.__applyTheme = function (v) {
 
 <div class="wrap"><footer><span id="foot"></span><span><a href="/">jamesai.dev</a></span></footer></div>
 
-<script src="../common.js?v=4"></script>
+<script src="../common.js?v=5"></script>
+<script src="../share.js?v=5"></script>
 <script>
 /* ---------------------------------------------------------------------------
    One person's page. Reads ?h=<github handle>, then loads:
@@ -113,8 +114,42 @@ window.__applyTheme = function (v) {
       + '<div><div class="name">' + K.esc(name) + '</div><div class="h">@' + K.esc(P.handle)
       + (P.x ? ' · <a href="https://x.com/' + K.esc(P.x) + '" rel="noopener">x.com/' + K.esc(P.x) + '</a>' : '') + '</div></div></div>'
       + '<div class="stats"><span><b>' + APPS.length + '</b>' + s.apps + '</span><span><b>' + K.num(total) + '</b>' + s.launches + '</span>'
-      + '<span><b>' + free + '</b>' + s.freeToUse + '</span></div>';
+      + '<span><b>' + free + '</b>' + s.freeToUse + '</span></div>'
+      + window.MacShare.bar(s);
   }
+
+  /* What the share buttons send: the X text, the page URL (in the reader's
+     language) and the poster spec (top 8 apps by launch count). */
+  function shareData() {
+    if (!P) return null;
+    var s = K.S(), F = window.MacShare.fill, name = K.t(P.name) || P.handle;
+    var top = APPS.filter(function (a) { return a.uses; }).sort(function (a, b) { return b.uses - a.uses; }).slice(0, 8);
+    var max = top.length ? Math.log10(top[0].uses + 1) : 1;
+    var total = APPS.reduce(function (n, a) { return n + (a.uses || 0); }, 0);
+    var free = APPS.filter(function (a) { return a.model && a.model !== 'subscription' && a.model !== 'one-time'; }).length;
+    var url = 'https://jamesai.dev/mac/u/?h=' + encodeURIComponent(P.handle) + '&lang=' + K.lang;
+    var names = top.map(function (a) { return K.t(a.name); });
+    return {
+      url: url,
+      file: 'mac-apps-' + P.handle + '.png',
+      /* @ and # stripped so a profile name can't mention or tag anyone from a visitor's post */
+      text: F(s.shareTextP, { name: name.replace(/[@#]/g, ''), n: APPS.length, top: window.MacShare.topNames(names, 3, K.lang) }),
+      spec: {
+        kicker: s.posterKicker, date: K.f(s.scanned, K.date(P.scannedAt)),
+        who: { name: name, sub: '@' + P.handle + (P.x ? '  ·  x.com/' + P.x : ''),
+               avatar: P.github ? 'https://avatars.githubusercontent.com/' + encodeURIComponent(P.github) + '?s=240' : null },
+        title: [F(s.posterTitle, { name: name }), s.posterTitle2.map(function (t) { return F(t, { n: APPS.length }); })],
+        listHead: F(s.posterTop, { n: top.length }),
+        rows: top.map(function (a) {
+          return { icon: a.icon, name: K.t(a.name), value: K.num(a.uses), label: s.posterOpens,
+                   pct: Math.round(Math.log10(a.uses + 1) / max * 100) };
+        }),
+        stats: [[String(APPS.length), s.apps], [K.num(total), s.launches], [String(free), s.freeToUse]],
+        url: url, scan: s.posterScan
+      }
+    };
+  }
+  window.MacShare.wire('../', K.S, shareData);
 
   function paintFilters() {
     var s = K.S();
