@@ -171,3 +171,9 @@ html[lang^="zh"] .pi-display { font-size: clamp(30px, 7.4vw, 80px); }
 /* Docs / privacy: the body follows the page heading closely, without a rule between them. */
 .pi-section.hx-tight { padding-top: clamp(16px, 3vw, 40px); border-top: 0; }
 .hx-prose [data-l] > section + section { margin-top: clamp(32px, 4vw, 44px); }
+
+/* Readability (impeccable audit 2026-12-09): roomier card text, shorter prose lines, no one-word last lines. */
+.pi-card h3 { line-height: 1.5; }
+.hx-prose { max-width: min(640px, 58ch); }
+.hx-prose p, .hx-prose li, .pi-lede, .pi-card h3, .pi-steps p, .pi-faq details p, .hx-points span, .hx-video figcaption { text-wrap: pretty; }
+.pi-statement p { line-height: 1.3; }
