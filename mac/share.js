@@ -270,7 +270,9 @@
     if (document.querySelector('.sheet')) return;   // one sheet at a time
     var s = opts.s;
     var sheet = el('<div class="sheet" role="dialog" aria-modal="true" aria-label="' + s.poster + '">'
-      + '<div class="sheet-card"><button type="button" class="sheet-x" aria-label="' + s.close + '">×</button>'
+      + '<div class="sheet-card"><button type="button" class="sheet-x" aria-label="' + s.close + '">'
+        // A drawn cross: the "×" glyph sits off-centre because of font metrics.
+        + '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true"><path d="M6 6l12 12M18 6L6 18" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/></svg></button>'
       + '<div class="sheet-img"><span class="sheet-wait">' + s.posterMaking + '</span></div>'
       + '<p class="sheet-hint">' + s.posterHint + '</p>'
       + '<div class="sheet-act"></div></div></div>');
