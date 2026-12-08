@@ -8,7 +8,7 @@ The name comes from the Chinese saying 韩信点兵，多多益善: when the gen
 
 - One conversation runs them all: Han Xin picks the Claude Code conversation to continue, or starts a new session, and runs background tasks (up to 3 at once per Mac).
 - Shows every agent at a glance: working, waiting on you, done ("点兵 N 路").
-- Risky steps (git push, deploys, deleting files) are held until you approve on the phone by holding the tally (虎符) and passing Face ID.
+- Risky steps are held until you approve on the phone by holding the tally (虎符) and passing Face ID: git push, merging pull requests, production deploys (Vercel, Cloudflare, Netlify, Firebase, Fly), publishing packages, sending email or messages, Stripe writes and `rm -rf ~`. One approval lets that one call through once.
 - Answer an agent's multiple-choice question with one tap.
 - Call Han Xin and hear a spoken report.
 - Images, Markdown and PDFs that agents produce open on the phone.
@@ -19,14 +19,14 @@ The name comes from the Chinese saying 韩信点兵，多多益善: when the gen
 ## Setup
 
 1. Install the app from TestFlight: https://testflight.apple.com/join/3cMe7sUc
-2. On your Mac (macOS, with Claude Code installed and signed in), run: `curl -fsSL https://jamesai.dev/hanxin/install.sh | bash`
+2. On your Mac (macOS with Python 3.9+, Claude Code installed and signed in), run: `curl -fsSL https://jamesai.dev/hanxin/install.sh | bash`
 3. Scan the QR code it shows with the app.
 
-Away from home: phone and Mac on the same Wi-Fi, or both on Tailscale. Command line on the Mac: `~/.hanxin/bin/hanxin pair|status|logs|restart|uninstall`. Uninstall: `~/.hanxin/bin/hanxin uninstall`.
+Away from home: phone and Mac on the same Wi-Fi, or both on Tailscale. Command line on the Mac: `~/.hanxin/bin/hanxin pair|status|logs|restart|uninstall`. Settings in `~/.hanxin/config.json` (`language`, `workdir`, `model`, `quiet_hours`, `max_parallel`, `openai_api_key`), then `hanxin restart`. Uninstall: `~/.hanxin/bin/hanxin uninstall` (asks you to type yes; stops the services and deletes `~/.hanxin`).
 
 ## Privacy
 
-No account. The phone talks directly to a server on your own Mac over your local network or Tailscale, protected by a random token. Push notifications pass through a relay that forwards them to Apple and stores nothing. Optional cloud voice uses your own OpenAI key if you add one. Claude Code keeps talking to Anthropic as it always does. The Mac server is open source (MIT): https://github.com/iamzifei/hanxin
+No account. The phone talks directly to a server on your own Mac, which answers only this Mac, private local networks and Tailscale (public internet addresses are refused) and requires a random token. Push notifications pass through a relay that forwards them to Apple and stores nothing. Optional cloud voice uses your own OpenAI key if you add one (`openai_api_key` in `~/.hanxin/config.json`). Claude Code keeps talking to Anthropic as it always does. The Mac server is open source (MIT): https://github.com/iamzifei/hanxin
 
 ## Links
 

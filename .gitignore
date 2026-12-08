@@ -1,7 +1,7 @@
 .DS_Store
 
 # working notes stay local
-docs/
+/docs/
 
 # build inputs, not site output: raw window captures and the desk plate the
 # crops were cut from. 7.7MB of PNG nothing on the site loads.

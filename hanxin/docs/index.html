@@ -1,0 +1,486 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Han Xin docs · Install, pair, Tailscale, safety and FAQ</title>
+<meta name="description" content="How to set up Han Xin: install the iPhone app from TestFlight, run one command on your Mac, scan the QR code. Plus Tailscale for when you are away, how approvals keep risky steps safe, troubleshooting and uninstall.">
+<meta name="author" content="James">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://jamesai.dev/hanxin/docs/">
+<link rel="alternate" hreflang="en" href="https://jamesai.dev/hanxin/docs/?lang=en">
+<link rel="alternate" hreflang="zh-Hans" href="https://jamesai.dev/hanxin/docs/?lang=zh-Hans">
+<link rel="alternate" hreflang="zh-Hant" href="https://jamesai.dev/hanxin/docs/?lang=zh-Hant">
+<link rel="alternate" hreflang="x-default" href="https://jamesai.dev/hanxin/docs/">
+<link rel="icon" type="image/png" href="/hanxin/assets/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/hanxin/assets/apple-touch-icon.png">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="Han Xin">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Han Xin docs · Install, pair, Tailscale, safety and FAQ">
+<meta property="og:description" content="How to set up Han Xin: install the iPhone app from TestFlight, run one command on your Mac, scan the QR code. Plus Tailscale for when you are away, how approvals keep risky steps safe, troubleshooting and uninstall.">
+<meta property="og:url" content="https://jamesai.dev/hanxin/docs/">
+<meta property="og:image" content="https://jamesai.dev/hanxin/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@JamesAI">
+<meta name="twitter:title" content="Han Xin docs · Install, pair, Tailscale, safety and FAQ">
+<meta name="twitter:description" content="How to set up Han Xin: install the iPhone app from TestFlight, run one command on your Mac, scan the QR code. Plus Tailscale for when you are away, how approvals keep risky steps safe, troubleshooting and uninstall.">
+<meta name="twitter:image" content="https://jamesai.dev/hanxin/assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/hanxin/tokens.css">
+<link rel="stylesheet" href="/hanxin/paper-ink.css">
+<link rel="stylesheet" href="/hanxin/site.css">
+<script src="/hanxin/lang.js"></script>
+<script src="/hanxin/site.js" defer></script>
+<script type="application/json" id="hx-meta">
+{
+  "url": "https://jamesai.dev/hanxin/docs/",
+  "en": {
+    "title": "Han Xin docs · Install, pair, Tailscale, safety and FAQ",
+    "desc": "How to set up Han Xin: install the iPhone app from TestFlight, run one command on your Mac, scan the QR code. Plus Tailscale for when you are away, how approvals keep risky steps safe, troubleshooting and uninstall."
+  },
+  "zh-Hans": {
+    "title": "韩信使用文档 · 安装、配对、出门在外、安全与常见问题",
+    "desc": "韩信怎么装：TestFlight 装 App，Mac 上跑一行命令，扫码配对。还有出门在外用 Tailscale 连回家、高风险操作怎么拦、连不上怎么办，以及怎么卸载。"
+  },
+  "zh-Hant": {
+    "title": "韓信說明文件 · 安裝、配對、出門在外、安全與常見問題",
+    "desc": "韓信怎麼裝：TestFlight 裝 App，Mac 上跑一行指令，掃碼配對。還有出門在外用 Tailscale 連回家、高風險操作怎麼攔、連不上怎麼辦，以及怎麼解除安裝。"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "HowTo",
+      "name": "Set up Han Xin",
+      "description": "Connect the Han Xin iPhone app to the Claude Code sessions on your Mac.",
+      "tool": [{ "@type": "HowToTool", "name": "A Mac with Claude Code installed and signed in" }, { "@type": "HowToTool", "name": "An iPhone or iPad" }],
+      "step": [
+        { "@type": "HowToStep", "name": "Install the app", "text": "Install Han Xin from TestFlight: https://testflight.apple.com/join/3cMe7sUc" },
+        { "@type": "HowToStep", "name": "Run the installer on your Mac", "text": "In Terminal, run: curl -fsSL https://jamesai.dev/hanxin/install.sh | bash" },
+        { "@type": "HowToStep", "name": "Scan the QR code", "text": "Scan the QR code the installer shows with the Han Xin app." }
+      ]
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Do I need a Claude subscription?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Han Xin drives the Claude Code on your Mac, so you need Claude Code installed and signed in with your own account and plan." } },
+        { "@type": "Question", "name": "Does my code leave my Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Not because of Han Xin. The phone talks straight to your Mac over your network or Tailscale. Claude Code keeps talking to Anthropic the way it always does." } },
+        { "@type": "Question", "name": "Does it work on iPad and iPhone Duo?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. On an iPad or an unfolded iPhone Duo the chat and the agent list sit side by side." } },
+        { "@type": "Question", "name": "Can I try it without a Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Demo mode fills the app with sample agents and tasks. It needs no server and sends nothing." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pi-skip" href="#main"><span data-l="en">Skip to content</span><span data-l="zh-Hans">跳到正文</span><span data-l="zh-Hant">跳到正文</span></a>
+
+<header class="pi-nav pi-wrap">
+  <div class="pi-nav-in">
+    <a class="hx-logo" href="/hanxin/"><img src="/hanxin/assets/icon.png" alt="" width="26" height="26"><span data-l="en">Han Xin</span><span data-l="zh-Hans">韩信</span><span data-l="zh-Hant">韓信</span></a>
+    <nav class="pi-nav-links" aria-label="Main">
+      <a href="/hanxin/"><span data-l="en">Home</span><span data-l="zh-Hans">首页</span><span data-l="zh-Hant">首頁</span></a>
+      <a href="/hanxin/docs/" aria-current="page"><span data-l="en">Docs</span><span data-l="zh-Hans">文档</span><span data-l="zh-Hant">說明文件</span></a>
+      <a href="/hanxin/privacy/"><span data-l="en">Privacy</span><span data-l="zh-Hans">隐私</span><span data-l="zh-Hant">隱私</span></a>
+    </nav>
+    <div class="pi-nav-end">
+      <div class="hx-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh-Hans" lang="zh-Hans" title="简体中文" aria-label="简体中文" aria-pressed="false">简</button>
+        <button type="button" data-lang="zh-Hant" lang="zh-Hant" title="繁體中文" aria-label="繁體中文" aria-pressed="false">繁</button>
+      </div>
+      <button class="pi-icon-btn" type="button" data-theme-toggle aria-label="Light or dark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg></button>
+      <a class="pi-btn pi-btn--ink pi-btn--sm hx-nav-cta" href="https://testflight.apple.com/join/3cMe7sUc"><span data-l="en">Get the beta</span><span data-l="zh-Hans">加入公测</span><span data-l="zh-Hant">加入公測</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="pi-wrap">
+<div class="pi-frame">
+  <section class="pi-section" style="padding-top:clamp(40px,6vw,80px)">
+    <div class="pi-inner">
+      <div class="hx-page-head">
+        <span class="pi-eyebrow"><b>Docs</b><span data-l="en">Han Xin</span><span data-l="zh-Hans">韩信</span><span data-l="zh-Hant">韓信</span></span>
+        <h1 class="pi-heading">
+          <span data-l="en">Set it up once.<br><span class="pi-ink">Here's everything else.</span></span>
+          <span data-l="zh-Hans">装一次就好。<br><span class="pi-ink">其余的都在这页。</span></span>
+          <span data-l="zh-Hant">裝一次就好。<br><span class="pi-ink">其餘的都在這頁。</span></span>
+        </h1>
+      </div>
+    </div>
+  </section>
+
+  <section class="pi-section hx-tight">
+    <div class="pi-inner hx-doc">
+      <nav class="hx-toc" aria-label="Contents">
+        <a href="#install"><b>01</b><span data-l="en">Install</span><span data-l="zh-Hans">安装</span><span data-l="zh-Hant">安裝</span></a>
+        <a href="#pair"><b>02</b><span data-l="en">Pair</span><span data-l="zh-Hans">配对</span><span data-l="zh-Hant">配對</span></a>
+        <a href="#away"><b>03</b><span data-l="en">Away from home</span><span data-l="zh-Hans">出门在外</span><span data-l="zh-Hant">出門在外</span></a>
+        <a href="#safety"><b>04</b><span data-l="en">Safety &amp; privacy</span><span data-l="zh-Hans">安全与隐私</span><span data-l="zh-Hant">安全與隱私</span></a>
+        <a href="#faq"><b>05</b><span data-l="en">FAQ &amp; fixes</span><span data-l="zh-Hans">常见问题</span><span data-l="zh-Hant">常見問題</span></a>
+        <a href="#uninstall"><b>06</b><span data-l="en">Commands, settings &amp; uninstall</span><span data-l="zh-Hans">命令、设置与卸载</span><span data-l="zh-Hant">指令、設定與解除安裝</span></a>
+      </nav>
+
+      <div class="hx-prose">
+
+        <!-- 01 INSTALL -->
+        <section id="install">
+          <span class="pi-eyebrow"><b>01</b><span data-l="en">Install</span><span data-l="zh-Hans">安装</span><span data-l="zh-Hant">安裝</span></span>
+          <div data-l="en">
+            <h2>Install</h2>
+            <p>You need:</p>
+            <ul>
+              <li><b>An iPhone or iPad</b> (iPhone Duo works too).</li>
+              <li><b>A Mac</b> with <b>Claude Code installed and signed in</b>. If typing <code>claude</code> in Terminal starts a session, you're set.</li>
+              <li><b>Python 3.9 or newer.</b> The one in Apple's command line tools is enough; the installer tells you if it's missing.</li>
+            </ul>
+            <ol>
+              <li><b>Install the app.</b> On your iPhone or iPad, open <a href="https://testflight.apple.com/join/3cMe7sUc">the TestFlight link</a> and tap Install.</li>
+              <li><b>Run the installer on your Mac.</b> Open Terminal, paste this and press Return:
+                <div class="hx-cmd"><code>curl -fsSL https://jamesai.dev/hanxin/install.sh | bash</code><button class="hx-copy" type="button" data-copy="curl -fsSL https://jamesai.dev/hanxin/install.sh | bash"><span class="c-idle">Copy</span><span class="c-done">Copied</span></button></div>
+                It checks your Mac first (macOS, Python, Claude Code installed and signed in) and tells you in one plain sentence if something is missing. Then it downloads the latest release from GitHub and starts two small background services: the server and a worker for background tasks. Both start again when you log in.</li>
+              <li><b>Scan the QR code</b> it shows. See <a href="#pair">Pair</a>.</li>
+            </ol>
+            <p>Everything goes into <code>~/.hanxin</code> in your home folder, plus two launchd entries in <code>~/Library/LaunchAgents</code>. Nothing is installed system-wide. To update later, run the same command again; your settings, conversation and tasks are kept.</p>
+          </div>
+          <div data-l="zh-Hans">
+            <h2>安装</h2>
+            <p>需要准备：</p>
+            <ul>
+              <li><b>一台 iPhone 或 iPad</b>（iPhone Duo 也行）。</li>
+              <li><b>一台 Mac</b>，已经<b>装好并登录了 Claude Code</b>。在「终端」里敲 <code>claude</code> 能开始对话，就说明没问题。</li>
+              <li><b>Python 3.9 或更新。</b>苹果命令行工具里自带的就够用；没有的话安装程序会告诉你。</li>
+            </ul>
+            <ol>
+              <li><b>装 App。</b>在 iPhone 或 iPad 上打开 <a href="https://testflight.apple.com/join/3cMe7sUc">TestFlight 链接</a>，点安装。</li>
+              <li><b>在 Mac 上跑安装命令。</b>打开「终端」，粘贴下面这行，回车：
+                <div class="hx-cmd"><code>curl -fsSL https://jamesai.dev/hanxin/install.sh | bash</code><button class="hx-copy" type="button" data-copy="curl -fsSL https://jamesai.dev/hanxin/install.sh | bash"><span class="c-idle">复制</span><span class="c-done">已复制</span></button></div>
+                它会先检查你的 Mac（macOS、Python、Claude Code 装没装、登没登录），缺什么用一句话告诉你。然后从 GitHub 下载最新版本，启动两个后台服务：一个服务器，一个跑后台任务的 worker，登录 Mac 后会自己启动。</li>
+              <li><b>扫屏幕上的二维码。</b>见<a href="#pair">配对</a>。</li>
+            </ol>
+            <p>所有东西都装在你个人目录的 <code>~/.hanxin</code> 里，另外在 <code>~/Library/LaunchAgents</code> 放两个开机启动项，不动系统目录。以后要更新，再跑一遍同一行命令就行，设置、对话和任务都会保留。</p>
+          </div>
+          <div data-l="zh-Hant">
+            <h2>安裝</h2>
+            <p>需要準備：</p>
+            <ul>
+              <li><b>一台 iPhone 或 iPad</b>（iPhone Duo 也可以）。</li>
+              <li><b>一台 Mac</b>，已經<b>裝好並登入了 Claude Code</b>。在「終端機」裡輸入 <code>claude</code> 能開始對話，就表示沒問題。</li>
+              <li><b>Python 3.9 或更新。</b>Apple 命令列工具裡內建的就夠用；沒有的話安裝程式會告訴你。</li>
+            </ul>
+            <ol>
+              <li><b>裝 App。</b>在 iPhone 或 iPad 上打開 <a href="https://testflight.apple.com/join/3cMe7sUc">TestFlight 連結</a>，點安裝。</li>
+              <li><b>在 Mac 上跑安裝指令。</b>打開「終端機」，貼上下面這行，按 Return：
+                <div class="hx-cmd"><code>curl -fsSL https://jamesai.dev/hanxin/install.sh | bash</code><button class="hx-copy" type="button" data-copy="curl -fsSL https://jamesai.dev/hanxin/install.sh | bash"><span class="c-idle">複製</span><span class="c-done">已複製</span></button></div>
+                它會先檢查你的 Mac（macOS、Python、Claude Code 裝沒裝、登沒登入），缺什麼用一句話告訴你。然後從 GitHub 下載最新版本，啟動兩個背景服務：一個伺服器，一個跑背景任務的 worker，登入 Mac 後會自己啟動。</li>
+              <li><b>掃螢幕上的 QR 碼。</b>見<a href="#pair">配對</a>。</li>
+            </ol>
+            <p>所有東西都裝在你個人目錄的 <code>~/.hanxin</code> 裡，另外在 <code>~/Library/LaunchAgents</code> 放兩個開機啟動項，不動系統目錄。以後要更新，再跑一遍同一行指令就行，設定、對話和任務都會保留。</p>
+          </div>
+        </section>
+
+        <!-- 02 PAIR -->
+        <section id="pair">
+          <span class="pi-eyebrow"><b>02</b><span data-l="en">Pair</span><span data-l="zh-Hans">配对</span><span data-l="zh-Hant">配對</span></span>
+          <div data-l="en">
+            <h2>Pair your phone</h2>
+            <ol>
+              <li>When the installer finishes, it opens a page with a QR code in your browser. Terminal shows the same pairing link as text.</li>
+              <li>Open Han Xin on your phone and scan it.</li>
+              <li>That's it. The home screen fills with your Mac's conversations and tasks.</li>
+            </ol>
+            <p>Need the code again, for a new phone or a new address? Run:</p>
+            <div class="hx-cmd"><code>~/.hanxin/bin/hanxin pair</code><button class="hx-copy" type="button" data-copy="~/.hanxin/bin/hanxin pair"><span class="c-idle">Copy</span><span class="c-done">Copied</span></button></div>
+            <p>The code holds your Mac's address and a random token. Anyone who scans it can control Claude Code on that Mac, so close the page after pairing and don't share a screenshot of it.</p>
+          </div>
+          <div data-l="zh-Hans">
+            <h2>手机配对</h2>
+            <ol>
+              <li>安装结束时，浏览器会打开一个带二维码的页面，终端里也会打出同一个配对链接。</li>
+              <li>在手机上打开韩信，扫它。</li>
+              <li>好了。首页会出现你这台 Mac 上的对话和任务。</li>
+            </ol>
+            <p>换了手机、或者 Mac 地址变了，要重新拿码，运行：</p>
+            <div class="hx-cmd"><code>~/.hanxin/bin/hanxin pair</code><button class="hx-copy" type="button" data-copy="~/.hanxin/bin/hanxin pair"><span class="c-idle">复制</span><span class="c-done">已复制</span></button></div>
+            <p>这个码里有你 Mac 的地址和一个随机令牌。谁扫了它，谁就能指挥这台 Mac 上的 Claude Code，所以配对完把页面关掉，别截图发出去。</p>
+          </div>
+          <div data-l="zh-Hant">
+            <h2>手機配對</h2>
+            <ol>
+              <li>安裝結束時，瀏覽器會打開一個帶 QR 碼的頁面，終端機裡也會印出同一個配對連結。</li>
+              <li>在手機上打開韓信，掃它。</li>
+              <li>好了。首頁會出現你這台 Mac 上的對話和任務。</li>
+            </ol>
+            <p>換了手機、或者 Mac 位址變了，要重新拿碼，執行：</p>
+            <div class="hx-cmd"><code>~/.hanxin/bin/hanxin pair</code><button class="hx-copy" type="button" data-copy="~/.hanxin/bin/hanxin pair"><span class="c-idle">複製</span><span class="c-done">已複製</span></button></div>
+            <p>這個碼裡有你 Mac 的位址和一個隨機權杖。誰掃了它，誰就能指揮這台 Mac 上的 Claude Code，所以配對完把頁面關掉，別截圖傳出去。</p>
+          </div>
+        </section>
+
+        <!-- 03 AWAY -->
+        <section id="away">
+          <span class="pi-eyebrow"><b>03</b><span data-l="en">Away from home</span><span data-l="zh-Hans">出门在外</span><span data-l="zh-Hant">出門在外</span></span>
+          <div data-l="en">
+            <h2>Away from home</h2>
+            <p>Your phone talks to your Mac directly, so it has to be able to reach it. Two ways:</p>
+            <ul>
+              <li><b>Same Wi-Fi.</b> Works out of the box at home or in the office.</li>
+              <li><b>Tailscale, from anywhere.</b> <a href="https://tailscale.com/download">Tailscale</a> is a free private network between your own devices.</li>
+            </ul>
+            <h3>Set up Tailscale</h3>
+            <ol>
+              <li>Install Tailscale on the Mac and on the phone, and sign in to the same account on both.</li>
+              <li>On the Mac, run <code>~/.hanxin/bin/hanxin pair</code>. When Tailscale is running, the code uses your Mac's Tailscale address (it starts with 100.); otherwise it uses the local-network address and says so.</li>
+              <li>Scan the new code. From now on it works on Wi-Fi, 5G, anywhere, as long as Tailscale is on.</li>
+            </ol>
+            <div class="hx-callout"><b>Keep the Mac awake.</b> A sleeping Mac can't answer. In System Settings, under Battery or Energy, let it stay awake when plugged in.</div>
+          </div>
+          <div data-l="zh-Hans">
+            <h2>出门在外</h2>
+            <p>手机是直接连你的 Mac 的，所以得连得到它。两种办法：</p>
+            <ul>
+              <li><b>同一个 Wi-Fi。</b>在家、在办公室，装完就能用。</li>
+              <li><b>Tailscale，在哪都行。</b><a href="https://tailscale.com/download">Tailscale</a> 是一个免费的私人网络，只连你自己的设备。</li>
+            </ul>
+            <h3>设置 Tailscale</h3>
+            <ol>
+              <li>Mac 和手机都装 Tailscale，登录同一个账号。</li>
+              <li>在 Mac 上运行 <code>~/.hanxin/bin/hanxin pair</code>。Tailscale 开着的时候，二维码里用的是 Mac 的 Tailscale 地址（100. 开头）；没开就用局域网地址，并会提示你。</li>
+              <li>扫新的码。以后只要 Tailscale 开着，Wi-Fi、5G、在哪都能连。</li>
+            </ol>
+            <div class="hx-callout"><b>别让 Mac 睡着。</b>睡着的 Mac 接不了活。在「系统设置」的「电池」或「节能」里，让它插着电时保持唤醒。</div>
+          </div>
+          <div data-l="zh-Hant">
+            <h2>出門在外</h2>
+            <p>手機是直接連你的 Mac 的，所以得連得到它。兩種辦法：</p>
+            <ul>
+              <li><b>同一個 Wi-Fi。</b>在家、在辦公室，裝完就能用。</li>
+              <li><b>Tailscale，在哪都行。</b><a href="https://tailscale.com/download">Tailscale</a> 是一個免費的私人網路，只連你自己的裝置。</li>
+            </ul>
+            <h3>設定 Tailscale</h3>
+            <ol>
+              <li>Mac 和手機都裝 Tailscale，登入同一個帳號。</li>
+              <li>在 Mac 上執行 <code>~/.hanxin/bin/hanxin pair</code>。Tailscale 開著的時候，QR 碼裡用的是 Mac 的 Tailscale 位址（100. 開頭）；沒開就用區域網路位址，並會提示你。</li>
+              <li>掃新的碼。以後只要 Tailscale 開著，Wi-Fi、5G、在哪都能連。</li>
+            </ol>
+            <div class="hx-callout"><b>別讓 Mac 睡著。</b>睡著的 Mac 接不了工作。在「系統設定」的「電池」或「能源」裡，讓它插著電時保持喚醒。</div>
+          </div>
+        </section>
+
+        <!-- 04 SAFETY -->
+        <section id="safety">
+          <span class="pi-eyebrow"><b>04</b><span data-l="en">Safety &amp; privacy</span><span data-l="zh-Hans">安全与隐私</span><span data-l="zh-Hant">安全與隱私</span></span>
+          <div data-l="en">
+            <h2>Safety &amp; privacy</h2>
+            <ul>
+              <li><b>A random token guards your Mac.</b> It's made on your Mac at install time and kept in <code>~/.hanxin/config.json</code>, readable only by you, and in the app. Every request must carry it. To change it, delete the <code>token</code> line, run the installer again and pair again.</li>
+              <li><b>Only your own network.</b> The server answers only this Mac, private local networks and Tailscale; requests from public internet addresses are refused. Don't forward its port (8790) on your router. On your local network the traffic is plain HTTP, so on Wi-Fi you don't trust, use Tailscale, which is encrypted.</li>
+              <li><b>Risky steps stop and wait.</b> A guard checks every command Claude Code runs. <code>git push</code>, merging pull requests, production deploys, publishing packages, sending email or messages, Stripe changes and <code>rm -rf ~</code> are held until you approve them on your phone: hold the tally (虎符), then pass Face ID. An approval lets that one call through once, and is never taken from voice or a lock-screen reply. The guard is a speed bump, not a sandbox: only use it with a Claude Code you'd trust at the keyboard.</li>
+              <li><b>Your code stays put.</b> Han Xin doesn't upload your files anywhere. Claude Code keeps talking to Anthropic the way it always does.</li>
+              <li><b>Notifications pass through a relay</b> that forwards them to Apple and stores nothing.</li>
+              <li><b>Cloud voice is optional.</b> Put your own OpenAI key in <code>~/.hanxin/config.json</code> as <code>"openai_api_key"</code>, then run <code>hanxin restart</code>, and spoken replies use OpenAI's voice. Without it, your phone's built-in voice reads them.</li>
+            </ul>
+            <p>Full details in the <a href="/hanxin/privacy/">privacy policy</a>. The Mac side is open source: <a href="https://github.com/iamzifei/hanxin">github.com/iamzifei/hanxin</a>.</p>
+          </div>
+          <div data-l="zh-Hans">
+            <h2>安全与隐私</h2>
+            <ul>
+              <li><b>随机令牌守门。</b>令牌在安装时由你的 Mac 生成，存在 <code>~/.hanxin/config.json</code>（只有你能读）和 App 里。每个请求都得带上它。想换令牌：删掉 <code>token</code> 那一行，重跑安装命令，再配对一次。</li>
+              <li><b>只认你自己的网络。</b>服务只应答这台 Mac、局域网和 Tailscale，来自公网地址的请求一律拒绝。别在路由器上转发它的端口（8790）。局域网里走的是明文 HTTP，在不放心的 Wi-Fi 上请用加密的 Tailscale。</li>
+              <li><b>高风险操作会停下来等你。</b>Claude Code 执行的每条命令都要过一道关卡。<code>git push</code>、合并 PR、生产环境部署、发布软件包、发邮件或消息、Stripe 写操作、<code>rm -rf ~</code> 都会被拦住，等你在手机上批准：按住虎符，再过 Face ID。一次批准只放行那一条命令一次；语音和锁屏回复都不能批准。这道关卡是减速带，不是沙盒：只接你放心让它坐在键盘前的 Claude Code。</li>
+              <li><b>代码不挪窝。</b>韩信不会把你的文件传到任何地方。Claude Code 本来怎么跟 Anthropic 通信，现在还是怎么通信。</li>
+              <li><b>推送经过一个中转站</b>，它只负责转给苹果，什么都不存。</li>
+              <li><b>云端语音是可选的。</b>在 <code>~/.hanxin/config.json</code> 里填上 <code>"openai_api_key"</code>（你自己的 OpenAI key），再运行 <code>hanxin restart</code>，朗读就用 OpenAI 的声音；不填，就用手机自带的声音。</li>
+            </ul>
+            <p>详细说明见<a href="/hanxin/privacy/">隐私政策</a>。Mac 端开源：<a href="https://github.com/iamzifei/hanxin">github.com/iamzifei/hanxin</a>。</p>
+          </div>
+          <div data-l="zh-Hant">
+            <h2>安全與隱私</h2>
+            <ul>
+              <li><b>隨機權杖守門。</b>權杖在安裝時由你的 Mac 產生，存在 <code>~/.hanxin/config.json</code>（只有你能讀）和 App 裡。每個請求都得帶上它。想換權杖：刪掉 <code>token</code> 那一行，重跑安裝指令，再配對一次。</li>
+              <li><b>只認你自己的網路。</b>服務只回應這台 Mac、區域網路和 Tailscale，來自公網位址的請求一律拒絕。別在路由器上轉發它的連接埠（8790）。區域網路裡走的是明文 HTTP，在不放心的 Wi-Fi 上請用加密的 Tailscale。</li>
+              <li><b>高風險操作會停下來等你。</b>Claude Code 執行的每條指令都要過一道關卡。<code>git push</code>、合併 PR、正式環境部署、發布套件、寄信或傳訊息、Stripe 寫入操作、<code>rm -rf ~</code> 都會被攔住，等你在手機上批准：按住虎符，再過 Face ID。一次批准只放行那一條指令一次；語音和鎖定畫面回覆都不能批准。這道關卡是減速帶，不是沙盒：只接你放心讓它坐在鍵盤前的 Claude Code。</li>
+              <li><b>程式碼不搬家。</b>韓信不會把你的檔案傳到任何地方。Claude Code 本來怎麼跟 Anthropic 通訊，現在還是怎麼通訊。</li>
+              <li><b>推播經過一個中繼站</b>，它只負責轉給 Apple，什麼都不存。</li>
+              <li><b>雲端語音是選用的。</b>在 <code>~/.hanxin/config.json</code> 裡填上 <code>"openai_api_key"</code>（你自己的 OpenAI 金鑰），再執行 <code>hanxin restart</code>，朗讀就用 OpenAI 的聲音；不填，就用手機內建的聲音。</li>
+            </ul>
+            <p>詳細說明見<a href="/hanxin/privacy/">隱私權政策</a>。Mac 端開源：<a href="https://github.com/iamzifei/hanxin">github.com/iamzifei/hanxin</a>。</p>
+          </div>
+        </section>
+
+        <!-- 05 FAQ -->
+        <section id="faq">
+          <span class="pi-eyebrow"><b>05</b><span data-l="en">FAQ &amp; fixes</span><span data-l="zh-Hans">常见问题</span><span data-l="zh-Hant">常見問題</span></span>
+          <div data-l="en">
+            <h2>Questions &amp; fixes</h2>
+            <div class="pi-faq">
+              <details><summary>Do I need a Claude subscription?</summary><p>Yes. Han Xin drives the Claude Code on your Mac, so you need Claude Code installed and signed in with your own account and plan. Han Xin doesn't come with one.</p></details>
+              <details><summary>Does my code leave my Mac?</summary><p>Not because of Han Xin. The phone talks straight to your Mac. Claude Code keeps talking to Anthropic the way it always does.</p></details>
+              <details><summary>Does it work on iPad and iPhone Duo?</summary><p>Yes. On an iPad or an unfolded Duo, the chat sits on the left and the agent list on the right.</p></details>
+              <details><summary>Can I try it without a Mac?</summary><p>Yes. Open the app and choose the demo. Demo mode is filled with sample agents and tasks, needs no server and sends nothing.</p></details>
+              <details><summary>The app can't connect to my Mac.</summary><p>Check, in order: the Mac is awake; phone and Mac are on the same Wi-Fi, or Tailscale is on for both; <code>~/.hanxin/bin/hanxin status</code> says it's running. If macOS asks whether “python3” may accept incoming network connections, choose Allow. Still stuck? Run <code>~/.hanxin/bin/hanxin restart</code>, then scan a fresh code from <code>hanxin pair</code>.</p></details>
+              <details><summary>The QR code won't scan, or scans but doesn't connect.</summary><p>Make the browser window bigger. The page is saved at <code>~/.hanxin/pair.html</code> if you closed it. If it scans but won't connect, your Mac's address has probably changed (new Wi-Fi, Tailscale turned on). Run <code>~/.hanxin/bin/hanxin pair</code> and scan again.</p></details>
+              <details><summary>The installer says Python 3 is missing.</summary><p>Run <code>xcode-select --install</code>, wait for it to finish, then run the installer again. It installs Apple's command line tools, which include Python 3.</p></details>
+              <details><summary>The installer says Claude Code isn't installed or signed in.</summary><p>Not installed: install it from <a href="https://claude.com/claude-code">claude.com/claude-code</a>. Not signed in: run <code>claude</code> in Terminal once and sign in. Then run the installer again. If replies never arrive later, check the same thing.</p></details>
+              <details><summary>macOS asks for access to Documents or Desktop.</summary><p>That's Claude Code reading files there for you. Allow it if you want it to work in those folders.</p></details>
+              <details><summary>Something else.</summary><p><code>~/.hanxin/bin/hanxin logs</code> shows what the server is doing (<code>--worker</code> for background tasks). Email <a href="mailto:support@jamesai.dev">support@jamesai.dev</a> with the last few lines.</p></details>
+            </div>
+          </div>
+          <div data-l="zh-Hans">
+            <h2>常见问题</h2>
+            <div class="pi-faq">
+              <details><summary>要不要 Claude 订阅？</summary><p>要。韩信指挥的是你 Mac 上的 Claude Code，所以要先装好 Claude Code，用你自己的账号和套餐登录。韩信本身不附带。</p></details>
+              <details><summary>我的代码会离开 Mac 吗？</summary><p>韩信不会把它送去任何地方，手机是直连你 Mac 的。Claude Code 本来怎么跟 Anthropic 通信，现在还是怎么通信。</p></details>
+              <details><summary>iPad 和 iPhone Duo 能用吗？</summary><p>能。iPad 上或者 Duo 展开时，左边是对话，右边是点兵。</p></details>
+              <details><summary>没有 Mac 能先试试吗？</summary><p>能。打开 App 选「先看演示」。演示模式里是现成的示例 AI 和任务，不用服务器，也不往外发任何东西。</p></details>
+              <details><summary>App 连不上我的 Mac。</summary><p>按顺序查：Mac 醒着；手机和 Mac 在同一个 Wi-Fi，或者两边都开着 Tailscale；<code>~/.hanxin/bin/hanxin status</code> 显示在运行。如果 macOS 问是否允许「python3」接受传入的网络连接，选「允许」。还不行就运行 <code>~/.hanxin/bin/hanxin restart</code>，再用 <code>hanxin pair</code> 拿个新码扫。</p></details>
+              <details><summary>二维码扫不出来，或者扫了连不上。</summary><p>把浏览器窗口放大。页面关了的话，它存在 <code>~/.hanxin/pair.html</code>。扫了却连不上，多半是 Mac 的地址变了（换了 Wi-Fi、开了 Tailscale）。运行 <code>~/.hanxin/bin/hanxin pair</code> 重新扫。</p></details>
+              <details><summary>安装时说缺 Python 3。</summary><p>运行 <code>xcode-select --install</code>，等它装完，再跑一次安装命令。它装的是苹果的命令行工具，里面带 Python 3。</p></details>
+              <details><summary>安装时说 Claude Code 没装或没登录。</summary><p>没装：去 <a href="https://claude.com/claude-code">claude.com/claude-code</a> 装上。没登录：在终端里运行一次 <code>claude</code> 并登录。然后再跑一次安装命令。以后要是一直收不到回复，也先查这个。</p></details>
+              <details><summary>macOS 弹窗要访问「文稿」或「桌面」。</summary><p>那是 Claude Code 在替你读那里的文件。想让它在这些文件夹里干活，就允许。</p></details>
+              <details><summary>别的问题。</summary><p><code>~/.hanxin/bin/hanxin logs</code> 能看到服务在干什么（加 <code>--worker</code> 看后台任务）。把最后几行发到 <a href="mailto:support@jamesai.dev">support@jamesai.dev</a>。</p></details>
+            </div>
+          </div>
+          <div data-l="zh-Hant">
+            <h2>常見問題</h2>
+            <div class="pi-faq">
+              <details><summary>需要 Claude 訂閱嗎？</summary><p>要。韓信指揮的是你 Mac 上的 Claude Code，所以要先裝好 Claude Code，用你自己的帳號和方案登入。韓信本身不附帶。</p></details>
+              <details><summary>我的程式碼會離開 Mac 嗎？</summary><p>韓信不會把它送去任何地方，手機是直連你 Mac 的。Claude Code 本來怎麼跟 Anthropic 通訊，現在還是怎麼通訊。</p></details>
+              <details><summary>iPad 和 iPhone Duo 能用嗎？</summary><p>能。iPad 上或者 Duo 展開時，左邊是對話，右邊是點兵。</p></details>
+              <details><summary>沒有 Mac 能先試試嗎？</summary><p>能。打開 App 選示範。示範模式裡是現成的範例 AI 和任務，不用伺服器，也不往外傳任何東西。</p></details>
+              <details><summary>App 連不上我的 Mac。</summary><p>依序檢查：Mac 醒著；手機和 Mac 在同一個 Wi-Fi，或者兩邊都開著 Tailscale；<code>~/.hanxin/bin/hanxin status</code> 顯示在執行。如果 macOS 問是否允許「python3」接受傳入的網路連線，選「允許」。還不行就執行 <code>~/.hanxin/bin/hanxin restart</code>，再用 <code>hanxin pair</code> 拿個新碼掃。</p></details>
+              <details><summary>QR 碼掃不出來，或者掃了連不上。</summary><p>把瀏覽器視窗放大。頁面關了的話，它存在 <code>~/.hanxin/pair.html</code>。掃了卻連不上，多半是 Mac 的位址變了（換了 Wi-Fi、開了 Tailscale）。執行 <code>~/.hanxin/bin/hanxin pair</code> 重新掃。</p></details>
+              <details><summary>安裝時說缺 Python 3。</summary><p>執行 <code>xcode-select --install</code>，等它裝完，再跑一次安裝指令。它裝的是 Apple 的命令列工具，裡面附 Python 3。</p></details>
+              <details><summary>安裝時說 Claude Code 沒裝或沒登入。</summary><p>沒裝：去 <a href="https://claude.com/claude-code">claude.com/claude-code</a> 裝上。沒登入：在終端機裡執行一次 <code>claude</code> 並登入。然後再跑一次安裝指令。以後要是一直收不到回覆，也先查這個。</p></details>
+              <details><summary>macOS 跳出視窗要存取「文件」或「桌面」。</summary><p>那是 Claude Code 在替你讀那裡的檔案。想讓它在這些資料夾裡工作，就允許。</p></details>
+              <details><summary>其他問題。</summary><p><code>~/.hanxin/bin/hanxin logs</code> 能看到服務在做什麼（加 <code>--worker</code> 看背景任務）。把最後幾行寄到 <a href="mailto:support@jamesai.dev">support@jamesai.dev</a>。</p></details>
+            </div>
+          </div>
+        </section>
+
+        <!-- 06 COMMANDS & UNINSTALL -->
+        <section id="uninstall">
+          <span class="pi-eyebrow"><b>06</b><span data-l="en">Commands, settings &amp; uninstall</span><span data-l="zh-Hans">命令、设置与卸载</span><span data-l="zh-Hant">指令、設定與解除安裝</span></span>
+          <div data-l="en">
+            <h2>Commands, settings &amp; uninstall</h2>
+            <p>The installer puts one command on your Mac, at <code>~/.hanxin/bin/hanxin</code>:</p>
+            <table class="hx-table">
+              <tr><th>Command</th><th>What it does</th></tr>
+              <tr><td><code>hanxin pair</code></td><td>Shows the pairing QR code again</td></tr>
+              <tr><td><code>hanxin status</code></td><td>Is it running, which address, how many tasks, whether notifications are on</td></tr>
+              <tr><td><code>hanxin logs</code></td><td>The last lines of the server log; <code>-f</code> to follow, <code>--worker</code> for background tasks</td></tr>
+              <tr><td><code>hanxin restart</code></td><td>Restarts the server and the worker</td></tr>
+              <tr><td><code>hanxin uninstall</code></td><td>Removes Han Xin from this Mac</td></tr>
+            </table>
+            <h3>Settings</h3>
+            <p>Settings live in <code>~/.hanxin/config.json</code>. Edit it, then run <code>hanxin restart</code>.</p>
+            <table class="hx-table">
+              <tr><th>Key</th><th>What it does</th></tr>
+              <tr><td><code>language</code></td><td><code>en</code>, <code>zh-Hans</code> or <code>zh-Hant</code>: the language of the server's own messages and notifications. Set from your Mac's language at install.</td></tr>
+              <tr><td><code>workdir</code></td><td>The folder the main conversation runs in. Default: your home folder.</td></tr>
+              <tr><td><code>model</code></td><td>The Claude model. Empty means whatever Claude Code is set to.</td></tr>
+              <tr><td><code>quiet_hours</code></td><td>Only urgent notifications in this window. Default 22:00 to 08:30.</td></tr>
+              <tr><td><code>max_parallel</code></td><td>Background tasks running at once. Default 3.</td></tr>
+              <tr><td><code>openai_api_key</code></td><td>Optional. Your own OpenAI key, for cloud voice.</td></tr>
+            </table>
+            <h3>Uninstall</h3>
+            <ol>
+              <li>On the Mac, run this and type <code>yes</code> when asked:
+                <div class="hx-cmd"><code>~/.hanxin/bin/hanxin uninstall</code><button class="hx-copy" type="button" data-copy="~/.hanxin/bin/hanxin uninstall"><span class="c-idle">Copy</span><span class="c-done">Copied</span></button></div>
+                It stops both services, removes them from launchd and deletes <code>~/.hanxin</code> (conversation, tasks, token). Claude Code and your projects are not touched.</li>
+              <li>In the app, remove the server in Settings, or delete the app.</li>
+            </ol>
+          </div>
+          <div data-l="zh-Hans">
+            <h2>命令、设置与卸载</h2>
+            <p>安装后 Mac 上会多一个命令，位置是 <code>~/.hanxin/bin/hanxin</code>：</p>
+            <table class="hx-table">
+              <tr><th>命令</th><th>作用</th></tr>
+              <tr><td><code>hanxin pair</code></td><td>重新显示配对二维码</td></tr>
+              <tr><td><code>hanxin status</code></td><td>在不在跑、地址是什么、有几个任务、推送开没开</td></tr>
+              <tr><td><code>hanxin logs</code></td><td>服务日志的最后几行；<code>-f</code> 持续跟踪，<code>--worker</code> 看后台任务</td></tr>
+              <tr><td><code>hanxin restart</code></td><td>重启服务器和 worker</td></tr>
+              <tr><td><code>hanxin uninstall</code></td><td>从这台 Mac 上卸载韩信</td></tr>
+            </table>
+            <h3>设置</h3>
+            <p>设置在 <code>~/.hanxin/config.json</code> 里，改完运行 <code>hanxin restart</code>。</p>
+            <table class="hx-table">
+              <tr><th>键</th><th>作用</th></tr>
+              <tr><td><code>language</code></td><td><code>en</code>、<code>zh-Hans</code> 或 <code>zh-Hant</code>：服务器自己发的消息和通知用哪种语言。安装时按 Mac 的语言自动设好。</td></tr>
+              <tr><td><code>workdir</code></td><td>主对话在哪个文件夹里跑。默认是你的个人目录。</td></tr>
+              <tr><td><code>model</code></td><td>用哪个 Claude 模型。留空就跟 Claude Code 的设置走。</td></tr>
+              <tr><td><code>quiet_hours</code></td><td>这段时间只推紧急通知。默认 22:00 到 08:30。</td></tr>
+              <tr><td><code>max_parallel</code></td><td>同时跑几个后台任务。默认 3。</td></tr>
+              <tr><td><code>openai_api_key</code></td><td>可选。你自己的 OpenAI key，用于云端语音。</td></tr>
+            </table>
+            <h3>卸载</h3>
+            <ol>
+              <li>在 Mac 上运行下面这行，问你时输入 <code>yes</code>：
+                <div class="hx-cmd"><code>~/.hanxin/bin/hanxin uninstall</code><button class="hx-copy" type="button" data-copy="~/.hanxin/bin/hanxin uninstall"><span class="c-idle">复制</span><span class="c-done">已复制</span></button></div>
+                它会停掉两个服务、从 launchd 里移除，并删除 <code>~/.hanxin</code>（对话、任务、令牌）。Claude Code 和你的项目一概不动。</li>
+              <li>在 App 的设置里移除这台服务器，或者直接删掉 App。</li>
+            </ol>
+          </div>
+          <div data-l="zh-Hant">
+            <h2>指令、設定與解除安裝</h2>
+            <p>安裝後 Mac 上會多一個指令，位置是 <code>~/.hanxin/bin/hanxin</code>：</p>
+            <table class="hx-table">
+              <tr><th>指令</th><th>作用</th></tr>
+              <tr><td><code>hanxin pair</code></td><td>重新顯示配對 QR 碼</td></tr>
+              <tr><td><code>hanxin status</code></td><td>在不在跑、位址是什麼、有幾個任務、推播開沒開</td></tr>
+              <tr><td><code>hanxin logs</code></td><td>服務記錄檔的最後幾行；<code>-f</code> 持續追蹤，<code>--worker</code> 看背景任務</td></tr>
+              <tr><td><code>hanxin restart</code></td><td>重新啟動伺服器和 worker</td></tr>
+              <tr><td><code>hanxin uninstall</code></td><td>從這台 Mac 上移除韓信</td></tr>
+            </table>
+            <h3>設定</h3>
+            <p>設定在 <code>~/.hanxin/config.json</code> 裡，改完執行 <code>hanxin restart</code>。</p>
+            <table class="hx-table">
+              <tr><th>鍵</th><th>作用</th></tr>
+              <tr><td><code>language</code></td><td><code>en</code>、<code>zh-Hans</code> 或 <code>zh-Hant</code>：伺服器自己發的訊息和通知用哪種語言。安裝時依 Mac 的語言自動設好。</td></tr>
+              <tr><td><code>workdir</code></td><td>主對話在哪個資料夾裡跑。預設是你的個人目錄。</td></tr>
+              <tr><td><code>model</code></td><td>用哪個 Claude 模型。留空就跟 Claude Code 的設定走。</td></tr>
+              <tr><td><code>quiet_hours</code></td><td>這段時間只推播緊急通知。預設 22:00 到 08:30。</td></tr>
+              <tr><td><code>max_parallel</code></td><td>同時跑幾個背景任務。預設 3。</td></tr>
+              <tr><td><code>openai_api_key</code></td><td>選用。你自己的 OpenAI 金鑰，用於雲端語音。</td></tr>
+            </table>
+            <h3>解除安裝</h3>
+            <ol>
+              <li>在 Mac 上執行下面這行，問你時輸入 <code>yes</code>：
+                <div class="hx-cmd"><code>~/.hanxin/bin/hanxin uninstall</code><button class="hx-copy" type="button" data-copy="~/.hanxin/bin/hanxin uninstall"><span class="c-idle">複製</span><span class="c-done">已複製</span></button></div>
+                它會停掉兩個服務、從 launchd 裡移除，並刪除 <code>~/.hanxin</code>（對話、任務、權杖）。Claude Code 和你的專案一概不動。</li>
+              <li>在 App 的設定裡移除這台伺服器，或者直接刪掉 App。</li>
+            </ol>
+          </div>
+        </section>
+
+      </div>
+    </div>
+  </section>
+</div>
+</main>
+
+<footer class="pi-footer">
+  <div class="pi-footer-in">
+    <div class="pi-footer-grid">
+      <div><div class="hx-logo"><img src="/hanxin/assets/icon.png" alt="" width="26" height="26" loading="lazy"><span data-l="en">Han Xin</span><span data-l="zh-Hans">韩信</span><span data-l="zh-Hant">韓信</span></div><p style="margin-top:10px;font-size:13px;color:var(--on-footer-soft);max-width:28ch"><span data-l="en">Your Claude Code sessions, commanded from your iPhone.</span><span data-l="zh-Hans">在 iPhone 上指挥你的 Claude Code。</span><span data-l="zh-Hant">在 iPhone 上指揮你的 Claude Code。</span></p></div>
+      <div><h4><span data-l="en">Get it</span><span data-l="zh-Hans">获取</span><span data-l="zh-Hant">取得</span></h4><ul><li><a href="https://testflight.apple.com/join/3cMe7sUc">TestFlight</a></li><li><a href="https://github.com/iamzifei/hanxin">GitHub</a></li></ul></div>
+      <div><h4><span data-l="en">Help</span><span data-l="zh-Hans">帮助</span><span data-l="zh-Hant">說明</span></h4><ul><li><a href="/hanxin/docs/"><span data-l="en">Docs</span><span data-l="zh-Hans">文档</span><span data-l="zh-Hant">說明文件</span></a></li><li><a href="mailto:support@jamesai.dev">support@jamesai.dev</a></li></ul></div>
+      <div><h4><span data-l="en">Legal</span><span data-l="zh-Hans">条款</span><span data-l="zh-Hant">條款</span></h4><ul><li><a href="/hanxin/privacy/"><span data-l="en">Privacy</span><span data-l="zh-Hans">隐私政策</span><span data-l="zh-Hant">隱私權政策</span></a></li></ul></div>
+      <div><h4><span data-l="en">More</span><span data-l="zh-Hans">更多</span><span data-l="zh-Hant">更多</span></h4><ul><li><a href="/"><span data-l="en">More apps by James</span><span data-l="zh-Hans">James 的其他作品</span><span data-l="zh-Hant">James 的其他作品</span></a></li></ul></div>
+    </div>
+    <div class="pi-footer-base"><span>© <span data-year>2026</span> James</span><span><span data-l="en">Claude and Claude Code are trademarks of Anthropic. Han Xin is an independent app.</span><span data-l="zh-Hans">Claude 和 Claude Code 是 Anthropic 的商标。韩信是独立开发的 App。</span><span data-l="zh-Hant">Claude 和 Claude Code 是 Anthropic 的商標。韓信是獨立開發的 App。</span></span></div>
+  </div>
+</footer>
+</body>
+</html>

@@ -116,7 +116,7 @@
               <li>files the agents send back to you (images, Markdown, PDFs) and photos you send from the phone;</li>
               <li>the pairing token, settings and logs.</li>
             </ul>
-            <p>It listens only on your local network and Tailscale, and every request must carry the pairing token.</p>
+            <p>It answers only this Mac, your local network and Tailscale, and refuses requests from public internet addresses. Every request must carry the pairing token, which is kept in <code>~/.hanxin/config.json</code>, readable only by you.</p>
           </section>
           <section>
             <h2>What stays on your phone</h2>
@@ -143,7 +143,7 @@
           </section>
           <section>
             <h2>Cloud voice (optional)</h2>
-            <p>By default, spoken replies are read by your phone's built-in voice. If you add your own OpenAI API key on your Mac, the text of spoken replies is sent from your Mac to OpenAI to make the audio, under your OpenAI account and OpenAI's terms. Remove the key and this stops.</p>
+            <p>By default, spoken replies are read by your phone's built-in voice. If you add your own OpenAI API key on your Mac (<code>openai_api_key</code> in <code>~/.hanxin/config.json</code>), the text of spoken replies is sent from your Mac to OpenAI to make the audio, under your OpenAI account and OpenAI's terms. Remove the key and this stops.</p>
           </section>
           <section>
             <h2>Demo mode</h2>
@@ -155,7 +155,7 @@
           </section>
           <section>
             <h2>Deleting your data</h2>
-            <p>On your Mac, run <code>~/.hanxin/bin/hanxin uninstall</code>; it removes <code>~/.hanxin</code> and everything in it. On your phone, delete the app. There is nothing held by us to delete.</p>
+            <p>On your Mac, run <code>~/.hanxin/bin/hanxin uninstall</code>; it stops the two background services, removes them from launchd and deletes <code>~/.hanxin</code> and everything in it. On your phone, delete the app. There is nothing held by us to delete.</p>
           </section>
           <section>
             <h2>Children</h2>
@@ -184,7 +184,7 @@
               <li>AI 发回给你的文件（图片、Markdown、PDF），以及你从手机发过去的照片；</li>
               <li>配对令牌、设置和日志。</li>
             </ul>
-            <p>它只在局域网和 Tailscale 上监听，每个请求都必须带配对令牌。</p>
+            <p>它只应答这台 Mac、局域网和 Tailscale，来自公网地址的请求一律拒绝。每个请求都必须带配对令牌，令牌存在 <code>~/.hanxin/config.json</code>，只有你能读。</p>
           </section>
           <section>
             <h2>留在你手机上的</h2>
@@ -211,7 +211,7 @@
           </section>
           <section>
             <h2>云端语音（可选）</h2>
-            <p>默认情况下，朗读用的是手机自带的声音。如果你在 Mac 上填了自己的 OpenAI API key，朗读的文字会从你的 Mac 发给 OpenAI 生成语音，走你自己的 OpenAI 账号和条款。删掉 key 就不再发送。</p>
+            <p>默认情况下，朗读用的是手机自带的声音。如果你在 Mac 上填了自己的 OpenAI API key（<code>~/.hanxin/config.json</code> 里的 <code>openai_api_key</code>），朗读的文字会从你的 Mac 发给 OpenAI 生成语音，走你自己的 OpenAI 账号和条款。删掉 key 就不再发送。</p>
           </section>
           <section>
             <h2>演示模式</h2>
@@ -223,7 +223,7 @@
           </section>
           <section>
             <h2>删除数据</h2>
-            <p>在 Mac 上运行 <code>~/.hanxin/bin/hanxin uninstall</code>，会删掉 <code>~/.hanxin</code> 和里面的所有内容。在手机上删掉 App。我们这边没有存你的任何东西，所以也没有要删的。</p>
+            <p>在 Mac 上运行 <code>~/.hanxin/bin/hanxin uninstall</code>，会停掉两个后台服务、从 launchd 里移除，并删掉 <code>~/.hanxin</code> 和里面的所有内容。在手机上删掉 App。我们这边没有存你的任何东西，所以也没有要删的。</p>
           </section>
           <section>
             <h2>儿童</h2>
@@ -252,7 +252,7 @@
               <li>AI 傳回給你的檔案（圖片、Markdown、PDF），以及你從手機傳過去的照片；</li>
               <li>配對權杖、設定和記錄檔。</li>
             </ul>
-            <p>它只在區域網路和 Tailscale 上監聽，每個請求都必須帶配對權杖。</p>
+            <p>它只回應這台 Mac、區域網路和 Tailscale，來自公網位址的請求一律拒絕。每個請求都必須帶配對權杖，權杖存在 <code>~/.hanxin/config.json</code>，只有你能讀。</p>
           </section>
           <section>
             <h2>留在你手機上的</h2>
@@ -279,7 +279,7 @@
           </section>
           <section>
             <h2>雲端語音（選用）</h2>
-            <p>預設情況下，朗讀用的是手機內建的聲音。如果你在 Mac 上填了自己的 OpenAI API 金鑰，朗讀的文字會從你的 Mac 傳給 OpenAI 產生語音，走你自己的 OpenAI 帳號和條款。刪掉金鑰就不再傳送。</p>
+            <p>預設情況下，朗讀用的是手機內建的聲音。如果你在 Mac 上填了自己的 OpenAI API 金鑰（<code>~/.hanxin/config.json</code> 裡的 <code>openai_api_key</code>），朗讀的文字會從你的 Mac 傳給 OpenAI 產生語音，走你自己的 OpenAI 帳號和條款。刪掉金鑰就不再傳送。</p>
           </section>
           <section>
             <h2>示範模式</h2>
@@ -291,7 +291,7 @@
           </section>
           <section>
             <h2>刪除資料</h2>
-            <p>在 Mac 上執行 <code>~/.hanxin/bin/hanxin uninstall</code>，會刪掉 <code>~/.hanxin</code> 和裡面的所有內容。在手機上刪掉 App。我們這邊沒有存你的任何東西，所以也沒有要刪的。</p>
+            <p>在 Mac 上執行 <code>~/.hanxin/bin/hanxin uninstall</code>，會停掉兩個背景服務、從 launchd 裡移除，並刪掉 <code>~/.hanxin</code> 和裡面的所有內容。在手機上刪掉 App。我們這邊沒有存你的任何東西，所以也沒有要刪的。</p>
           </section>
           <section>
             <h2>兒童</h2>
