@@ -39,7 +39,7 @@ CATALOG_OUT = ROOT / "mac" / "catalog.json"
 PRICES_CHECKED = "2026-11-26"
 # Impact tracking link for Setapp (Impact > Setapp > Create link). Badges
 # deep-link through it by appending ?u=<setapp.com app page>.
-SETAPP_REF = ""
+SETAPP_REF = "https://setapp.sjv.io/YV75be"
 
 sys.path.insert(0, str(ROOT / "tools"))
 from hant import to_hant  # noqa: E402  (Simplified -> Traditional, with UI-word fixes)
