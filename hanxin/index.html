@@ -1,0 +1,348 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Han Xin · Run every Claude Code session on your Mac from your iPhone</title>
+<meta name="description" content="Han Xin is an iPhone app that commands the Claude Code sessions on your Macs. You talk to one; it picks the conversation, dispatches the work, waits for your approval on risky steps and reports back. Free beta on TestFlight.">
+<meta name="author" content="James">
+<meta name="color-scheme" content="light dark">
+<meta name="theme-color" content="#f5f4f1" media="(prefers-color-scheme: light)">
+<meta name="theme-color" content="#121211" media="(prefers-color-scheme: dark)">
+<link rel="canonical" href="https://jamesai.dev/hanxin/">
+<!-- Languages are switched with ?lang= (lang.js); x-default lets the browser pick. -->
+<link rel="alternate" hreflang="en" href="https://jamesai.dev/hanxin/?lang=en">
+<link rel="alternate" hreflang="zh-Hans" href="https://jamesai.dev/hanxin/?lang=zh-Hans">
+<link rel="alternate" hreflang="zh-Hant" href="https://jamesai.dev/hanxin/?lang=zh-Hant">
+<link rel="alternate" hreflang="x-default" href="https://jamesai.dev/hanxin/">
+<link rel="icon" type="image/png" href="/hanxin/assets/icon.png">
+<link rel="apple-touch-icon" sizes="180x180" href="/hanxin/assets/apple-touch-icon.png">
+<meta property="og:type" content="website">
+<meta property="og:site_name" content="Han Xin">
+<meta property="og:locale" content="en_US">
+<meta property="og:title" content="Han Xin · Run every Claude Code session on your Mac from your iPhone">
+<meta property="og:description" content="Han Xin is an iPhone app that commands the Claude Code sessions on your Macs. You talk to one; it picks the conversation, dispatches the work, waits for your approval on risky steps and reports back. Free beta on TestFlight.">
+<meta property="og:url" content="https://jamesai.dev/hanxin/">
+<meta property="og:image" content="https://jamesai.dev/hanxin/assets/og.jpg">
+<meta property="og:image:width" content="1200">
+<meta property="og:image:height" content="630">
+<meta property="og:image:alt" content="Han Xin on an unfolded iPhone Duo: the chat on the left, the list of agents on the right">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="twitter:creator" content="@JamesAI">
+<meta name="twitter:title" content="Han Xin · Run every Claude Code session on your Mac from your iPhone">
+<meta name="twitter:description" content="Han Xin is an iPhone app that commands the Claude Code sessions on your Macs. You talk to one; it picks the conversation, dispatches the work, waits for your approval on risky steps and reports back. Free beta on TestFlight.">
+<meta name="twitter:image" content="https://jamesai.dev/hanxin/assets/og.jpg">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&family=Geist+Mono:wght@400;500&family=Instrument+Serif:ital@0;1&display=swap">
+<link rel="stylesheet" href="/hanxin/tokens.css">
+<link rel="stylesheet" href="/hanxin/paper-ink.css">
+<link rel="stylesheet" href="/hanxin/site.css">
+<script src="/hanxin/lang.js"></script>
+<script src="/hanxin/site.js" defer></script>
+<script type="application/json" id="hx-meta">
+{
+  "url": "https://jamesai.dev/hanxin/",
+  "en": {
+    "title": "Han Xin · Run every Claude Code session on your Mac from your iPhone",
+    "desc": "Han Xin is an iPhone app that commands the Claude Code sessions on your Macs. You talk to one; it picks the conversation, dispatches the work, waits for your approval on risky steps and reports back. Free beta on TestFlight."
+  },
+  "zh-Hans": {
+    "title": "韩信 · 用 iPhone 指挥 Mac 上所有的 Claude Code",
+    "desc": "韩信是一个 iPhone App，替你指挥 Mac 上的 Claude Code。你只跟它说话，它决定接着哪个对话干、派谁去干，高风险操作等你批准，干完回来汇报。TestFlight 免费公测。"
+  },
+  "zh-Hant": {
+    "title": "韓信 · 用 iPhone 指揮 Mac 上所有的 Claude Code",
+    "desc": "韓信是一個 iPhone App，替你指揮 Mac 上的 Claude Code。你只跟它說話，它決定接著哪個對話做、派誰去做，高風險操作等你批准，做完回來回報。TestFlight 免費公測。"
+  }
+}
+</script>
+<script type="application/ld+json">
+{
+  "@context": "https://schema.org",
+  "@graph": [
+    {
+      "@type": "SoftwareApplication",
+      "@id": "https://jamesai.dev/hanxin/#app",
+      "name": "Han Xin",
+      "alternateName": ["韩信", "韓信"],
+      "description": "iPhone and iPad app that commands the Claude Code sessions on your Macs: one conversation decides which session continues the work or starts a new one, dispatches background tasks, holds risky steps for approval with Face ID, and reports back by voice or text.",
+      "url": "https://jamesai.dev/hanxin/",
+      "image": "https://jamesai.dev/hanxin/assets/og.jpg",
+      "applicationCategory": "DeveloperApplication",
+      "operatingSystem": "iOS, iPadOS",
+      "installUrl": "https://testflight.apple.com/join/3cMe7sUc",
+      "offers": { "@type": "Offer", "price": "0", "priceCurrency": "USD" },
+      "isAccessibleForFree": true,
+      "inLanguage": ["en", "zh-Hans", "zh-Hant"],
+      "author": { "@type": "Person", "name": "James", "url": "https://jamesai.dev/" },
+      "video": {
+        "@type": "VideoObject",
+        "name": "Han Xin demo on iPhone Duo",
+        "description": "Approving a risky step with the tally and Face ID, answering an agent's question with one tap, dispatching a task, and calling Han Xin for a spoken report. Recorded with demo data.",
+        "thumbnailUrl": "https://jamesai.dev/hanxin/assets/poster.webp",
+        "contentUrl": "https://jamesai.dev/hanxin/assets/demo.mp4",
+        "uploadDate": "2026-12-09",
+        "duration": "PT1M2S"
+      }
+    },
+    {
+      "@type": "FAQPage",
+      "mainEntity": [
+        { "@type": "Question", "name": "Do I need a Claude subscription?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. Han Xin drives the Claude Code that is already on your Mac, so you need Claude Code installed and signed in with your own account." } },
+        { "@type": "Question", "name": "Does my code leave my Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Not because of Han Xin. The phone talks straight to your Mac over your Wi-Fi or Tailscale. Claude Code keeps talking to Anthropic the way it always does." } },
+        { "@type": "Question", "name": "Can I try it without a Mac?", "acceptedAnswer": { "@type": "Answer", "text": "Yes. The app has a demo mode with sample agents and tasks. It needs no server and sends nothing anywhere." } },
+        { "@type": "Question", "name": "Which devices does it run on?", "acceptedAnswer": { "@type": "Answer", "text": "iPhone, iPhone Duo and iPad. On iPhone Duo and iPad the chat and the agent list sit side by side." } }
+      ]
+    }
+  ]
+}
+</script>
+</head>
+<body>
+<a class="pi-skip" href="#main"><span data-l="en">Skip to content</span><span data-l="zh-Hans">跳到正文</span><span data-l="zh-Hant">跳到正文</span></a>
+
+<header class="pi-nav pi-wrap">
+  <div class="pi-nav-in">
+    <a class="hx-logo" href="/hanxin/"><img src="/hanxin/assets/icon.png" alt="" width="26" height="26"><span data-l="en">Han Xin</span><span data-l="zh-Hans">韩信</span><span data-l="zh-Hant">韓信</span></a>
+    <nav class="pi-nav-links" aria-label="Main">
+      <a href="#setup"><span data-l="en">Set up</span><span data-l="zh-Hans">上手</span><span data-l="zh-Hant">上手</span></a>
+      <a href="#features"><span data-l="en">Features</span><span data-l="zh-Hans">功能</span><span data-l="zh-Hant">功能</span></a>
+      <a href="#faq"><span data-l="en">FAQ</span><span data-l="zh-Hans">常见问题</span><span data-l="zh-Hant">常見問題</span></a>
+      <a href="/hanxin/docs/"><span data-l="en">Docs</span><span data-l="zh-Hans">文档</span><span data-l="zh-Hant">說明文件</span></a>
+    </nav>
+    <div class="pi-nav-end">
+      <div class="hx-lang" role="group" aria-label="Language">
+        <button type="button" data-lang="en" lang="en" aria-pressed="true">EN</button>
+        <button type="button" data-lang="zh-Hans" lang="zh-Hans" title="简体中文" aria-label="简体中文" aria-pressed="false">简</button>
+        <button type="button" data-lang="zh-Hant" lang="zh-Hant" title="繁體中文" aria-label="繁體中文" aria-pressed="false">繁</button>
+      </div>
+      <button class="pi-icon-btn" type="button" data-theme-toggle aria-label="Light or dark"><svg width="16" height="16" viewBox="0 0 16 16" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" aria-hidden="true"><path d="M13.5 9.5A5.5 5.5 0 0 1 6.5 2.5a5.5 5.5 0 1 0 7 7z"/></svg></button>
+      <a class="pi-btn pi-btn--ink pi-btn--sm hx-nav-cta" href="https://testflight.apple.com/join/3cMe7sUc"><span data-l="en">Get the beta</span><span data-l="zh-Hans">加入公测</span><span data-l="zh-Hant">加入公測</span></a>
+    </div>
+  </div>
+</header>
+
+<main id="main" class="pi-wrap">
+<div class="pi-frame">
+
+  <!-- HERO: claim, one line of how, the beta button; the real demo video on the right -->
+  <section class="pi-section" style="padding-top:clamp(40px,6vw,80px)">
+    <div class="pi-inner hx-hero">
+      <div class="pi-hero">
+        <span class="pi-badge pi-rise"><b>Beta</b><span data-l="en">Free on TestFlight</span><span data-l="zh-Hans">TestFlight 免费公测</span><span data-l="zh-Hant">TestFlight 免費公測</span></span>
+        <h1 class="pi-display">
+          <span data-l="en"><span class="pi-write">A dozen Claude Codes.</span><span class="pi-write pi-ink" style="--i:1">You talk to one.</span></span>
+          <span data-l="zh-Hans"><span class="pi-write">十几个 Claude Code，</span><span class="pi-write pi-ink" style="--i:1">你只跟韩信说话。</span></span>
+          <span data-l="zh-Hant"><span class="pi-write">十幾個 Claude Code，</span><span class="pi-write pi-ink" style="--i:1">你只跟韓信說話。</span></span>
+        </h1>
+        <p class="pi-lede pi-rise" style="--i:3">
+          <span data-l="en">An iPhone app that runs the Claude Code sessions on your Macs. Say what you want. It picks the right conversation or starts a new one, and <b>reports back when it's done.</b></span>
+          <span data-l="zh-Hans">一个 iPhone App，替你指挥 Mac 上的 Claude Code。你说要做什么，它决定接着哪个对话干，还是新开一个，<b>干完回来汇报。</b></span>
+          <span data-l="zh-Hant">一個 iPhone App，替你指揮 Mac 上的 Claude Code。你說要做什麼，它決定接著哪個對話做，還是新開一個，<b>做完回來回報。</b></span>
+        </p>
+        <div class="pi-row pi-rise" style="--i:4">
+          <a class="pi-btn pi-btn--ink pi-btn--lg pi-btn--shine" href="https://testflight.apple.com/join/3cMe7sUc">
+            <svg viewBox="0 0 16 16" fill="currentColor" aria-hidden="true"><path d="M11.2 8.4c0-1.6 1.3-2.3 1.3-2.4-.7-1-1.8-1.2-2.2-1.2-.9-.1-1.8.6-2.3.6-.5 0-1.2-.5-2-.5-1 0-2 .6-2.5 1.5-1.1 1.9-.3 4.6.8 6.1.5.7 1.1 1.6 1.9 1.5.8 0 1-.5 2-.5.9 0 1.2.5 2 .5.8 0 1.3-.8 1.8-1.5.6-.8.8-1.6.8-1.6s-1.6-.6-1.6-2.5zM9.7 3.6c.4-.5.7-1.2.6-1.9-.6 0-1.3.4-1.8.9-.4.4-.7 1.1-.6 1.8.7.1 1.4-.3 1.8-.8z"/></svg>
+            <span data-l="en">Join the beta</span><span data-l="zh-Hans">加入 TestFlight 公测</span><span data-l="zh-Hant">加入 TestFlight 公測</span>
+          </a>
+          <a class="pi-btn pi-btn--line pi-btn--lg" href="#setup"><span data-l="en">Connect your Mac</span><span data-l="zh-Hans">接上你的 Mac</span><span data-l="zh-Hant">接上你的 Mac</span></a>
+        </div>
+        <p class="pi-proof pi-rise" style="--i:5">
+          <span><span data-l="en">iPhone, iPhone Duo, iPad</span><span data-l="zh-Hans">iPhone、iPhone Duo、iPad</span><span data-l="zh-Hant">iPhone、iPhone Duo、iPad</span></span>
+          <span><span data-l="en">No account</span><span data-l="zh-Hans">不用注册</span><span data-l="zh-Hant">不用註冊</span></span>
+          <span><span data-l="en">Mac server is open source</span><span data-l="zh-Hans">Mac 端开源</span><span data-l="zh-Hant">Mac 端開源</span></span>
+        </p>
+      </div>
+      <figure class="hx-video pi-rise" style="--i:6">
+        <video src="/hanxin/assets/demo.mp4" poster="/hanxin/assets/poster.webp" width="720" height="900" autoplay muted loop playsinline controls preload="metadata" aria-label="Han Xin demo on iPhone Duo, with English and Chinese captions"></video>
+        <figcaption><span data-l="en">One minute on an iPhone Duo. Demo data; tap for sound.</span><span data-l="zh-Hans">iPhone Duo 实录一分钟，用的是演示数据。点开有声音。</span><span data-l="zh-Hant">iPhone Duo 實錄一分鐘，用的是示範資料。點開有聲音。</span></figcaption>
+      </figure>
+    </div>
+  </section>
+
+  <!-- 01 SETUP: three steps -->
+  <section class="pi-section" id="setup">
+    <div class="pi-inner">
+      <div class="pi-head pi-head--split">
+        <span class="pi-eyebrow"><b>01</b><span data-l="en">Set up</span><span data-l="zh-Hans">三步上手</span><span data-l="zh-Hant">三步上手</span></span>
+        <h2 class="pi-heading pi-reveal">
+          <span data-l="en">Three steps.<br><span class="pi-ink">Then just talk.</span></span>
+          <span data-l="zh-Hans">装好三样东西，<br><span class="pi-ink">剩下的动嘴就行。</span></span>
+          <span data-l="zh-Hant">裝好三樣東西，<br><span class="pi-ink">剩下的動嘴就行。</span></span>
+        </h2>
+        <p class="pi-lede pi-reveal">
+          <span data-l="en">You need a Mac with Claude Code installed and signed in. Want a look first? Open the app and try the demo; it needs no Mac.</span>
+          <span data-l="zh-Hans">需要一台装好并登录了 Claude Code 的 Mac。想先看看？打开 App 点演示，不用接电脑。</span>
+          <span data-l="zh-Hant">需要一台裝好並登入了 Claude Code 的 Mac。想先看看？打開 App 點示範，不用接電腦。</span>
+        </p>
+      </div>
+      <ol class="pi-steps">
+        <li class="pi-reveal">
+          <h3><span data-l="en">Install the app</span><span data-l="zh-Hans">装 App</span><span data-l="zh-Hant">裝 App</span></h3>
+          <p><span data-l="en">On your iPhone or iPad, from TestFlight.</span><span data-l="zh-Hans">在 iPhone 或 iPad 上，从 TestFlight 安装。</span><span data-l="zh-Hant">在 iPhone 或 iPad 上，從 TestFlight 安裝。</span></p>
+          <a class="pi-btn pi-btn--line" href="https://testflight.apple.com/join/3cMe7sUc"><span data-l="en">Open TestFlight</span><span data-l="zh-Hans">打开 TestFlight</span><span data-l="zh-Hant">打開 TestFlight</span></a>
+        </li>
+        <li class="pi-reveal">
+          <h3><span data-l="en">Run one line on your Mac</span><span data-l="zh-Hans">在 Mac 上跑一行命令</span><span data-l="zh-Hant">在 Mac 上跑一行指令</span></h3>
+          <p><span data-l="en">Paste it into Terminal.</span><span data-l="zh-Hans">粘贴到「终端」里回车。</span><span data-l="zh-Hant">貼到「終端機」裡按 Return。</span></p>
+          <div class="hx-cmd">
+            <code>curl -fsSL https://jamesai.dev/hanxin/install.sh | bash</code>
+            <button class="hx-copy" type="button" data-copy="curl -fsSL https://jamesai.dev/hanxin/install.sh | bash"><span class="c-idle"><span data-l="en">Copy</span><span data-l="zh-Hans">复制</span><span data-l="zh-Hant">複製</span></span><span class="c-done"><span data-l="en">Copied</span><span data-l="zh-Hans">已复制</span><span data-l="zh-Hant">已複製</span></span></button>
+          </div>
+        </li>
+        <li class="pi-reveal">
+          <h3><span data-l="en">Scan the code</span><span data-l="zh-Hans">扫码配对</span><span data-l="zh-Hant">掃碼配對</span></h3>
+          <p><span data-l="en">The installer shows a QR code. Scan it with the app and you're in.</span><span data-l="zh-Hans">装完会弹出一个二维码，用 App 扫一下就连上了。</span><span data-l="zh-Hant">裝完會跳出一個 QR 碼，用 App 掃一下就連上了。</span></p>
+          <p class="pi-fine"><span data-l="en">Out of the house? Use Tailscale. <a href="/hanxin/docs/#away">How</a></span><span data-l="zh-Hans">出门在外？用 Tailscale。<a href="/hanxin/docs/#away">怎么设</a></span><span data-l="zh-Hant">出門在外？用 Tailscale。<a href="/hanxin/docs/#away">怎麼設</a></span></p>
+        </li>
+      </ol>
+    </div>
+  </section>
+
+  <!-- 02 FEATURES: six short cards, each with a small HTML picture of the thing -->
+  <section class="pi-section" id="features">
+    <div class="pi-inner">
+      <div class="pi-head pi-head--split">
+        <span class="pi-eyebrow"><b>02</b><span data-l="en">What it does</span><span data-l="zh-Hans">能做什么</span><span data-l="zh-Hant">能做什麼</span></span>
+        <h2 class="pi-heading pi-reveal">
+          <span data-l="en">You give the orders.<br><span class="pi-ink">It counts the troops.</span></span>
+          <span data-l="zh-Hans">你只管下令，<br><span class="pi-ink">点兵的事交给韩信。</span></span>
+          <span data-l="zh-Hant">你只管下令，<br><span class="pi-ink">點兵的事交給韓信。</span></span>
+        </h2>
+        <p class="pi-lede pi-reveal">
+          <span data-l="en">No more juggling terminal windows, or forgetting which one was doing what.</span>
+          <span data-l="zh-Hans">不用再开一堆终端窗口，也不用记哪个窗口在干哪件事。</span>
+          <span data-l="zh-Hant">不用再開一堆終端機視窗，也不用記哪個視窗在做哪件事。</span>
+        </p>
+      </div>
+      <div class="pi-bento hx-bento">
+        <article class="pi-card pi-reveal">
+          <h3><span data-l="en"><b>One chat runs them all.</b> It continues the right conversation or opens a new one. Up to 3 background tasks per Mac.</span><span data-l="zh-Hans"><b>一个对话管所有。</b>该接着哪个对话、要不要新开，它来定。每台 Mac 同时最多跑 3 个后台任务。</span><span data-l="zh-Hant"><b>一個對話管所有。</b>該接著哪個對話、要不要新開，它來決定。每台 Mac 同時最多跑 3 個背景任務。</span></h3>
+          <div class="hx-card-visual hx-dots" aria-hidden="true"><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i><i class="on"></i></div>
+        </article>
+        <article class="pi-card pi-reveal">
+          <h3><span data-l="en"><b>See who's doing what.</b> Working, waiting on you, done. All on one screen.</span><span data-l="zh-Hans"><b>点兵 N 路，一眼看清。</b>谁在干活、谁在等你、谁办完了。</span><span data-l="zh-Hant"><b>點兵 N 路，一眼看清。</b>誰在做事、誰在等你、誰辦完了。</span></h3>
+          <div class="hx-card-visual hx-state" aria-hidden="true">
+            <span><span data-l="en">Working</span><span data-l="zh-Hans">在办</span><span data-l="zh-Hant">在辦</span></span>
+            <span class="s-wait"><span data-l="en">Waiting on you</span><span data-l="zh-Hans">等你定</span><span data-l="zh-Hant">等你定</span></span>
+            <span class="s-done"><span data-l="en">Done</span><span data-l="zh-Hans">办完了</span><span data-l="zh-Hant">辦完了</span></span>
+          </div>
+        </article>
+        <article class="pi-card pi-reveal">
+          <h3><span data-l="en"><b>Risky steps wait for you.</b> git push, deploys and deletes stop until you hold the tally and pass Face ID.</span><span data-l="zh-Hans"><b>高风险操作，你点头才放行。</b>git push、部署、删文件会先停住，按住虎符、过 Face ID 才继续。</span><span data-l="zh-Hant"><b>高風險操作，你點頭才放行。</b>git push、部署、刪檔案會先停住，按住虎符、過 Face ID 才繼續。</span></h3>
+          <div class="hx-card-visual" aria-hidden="true"><span class="hx-hold"><span data-l="en">Hold to approve</span><span data-l="zh-Hans">批准（按住确认）</span><span data-l="zh-Hant">批准（按住確認）</span></span></div>
+        </article>
+        <article class="pi-card pi-reveal">
+          <h3><span data-l="en"><b>Answer with one tap.</b> When an agent asks you to pick, the choices are right there.</span><span data-l="zh-Hans"><b>点一下就回了。</b>AI 问你选哪个，选项直接摆在卡片上。</span><span data-l="zh-Hant"><b>點一下就回了。</b>AI 問你選哪個，選項直接擺在卡片上。</span></h3>
+          <div class="hx-card-visual hx-choices" aria-hidden="true"><span><span data-l="en">Short version</span><span data-l="zh-Hans">简洁版</span><span data-l="zh-Hant">簡潔版</span></span><span><span data-l="en">Story version</span><span data-l="zh-Hans">故事版</span><span data-l="zh-Hant">故事版</span></span></div>
+        </article>
+        <article class="pi-card pi-reveal">
+          <h3><span data-l="en"><b>Call it.</b> Ask out loud what needs you today and hear the answer read back.</span><span data-l="zh-Hans"><b>打个电话问它。</b>「今天还有什么要我定的？」它念给你听。</span><span data-l="zh-Hant"><b>打個電話問它。</b>「今天還有什麼要我決定的？」它唸給你聽。</span></h3>
+          <div class="hx-card-visual hx-dots" aria-hidden="true"><i></i><i class="on"></i><i></i><i></i><i></i><i></i><i></i><i></i><i></i></div>
+        </article>
+        <article class="pi-card pi-reveal">
+          <h3><span data-l="en"><b>Results on your phone.</b> Images, Markdown and PDFs open right in the app. A notification when something waits on you, plus a lock-screen widget and Live Activity.</span><span data-l="zh-Hans"><b>结果直接在手机上看。</b>图片、Markdown、PDF 都能打开。有事等你时推送通知，锁屏小组件和实时活动也有。</span><span data-l="zh-Hant"><b>結果直接在手機上看。</b>圖片、Markdown、PDF 都能打開。有事等你時推播通知，鎖定畫面小工具和即時動態也有。</span></h3>
+        </article>
+      </div>
+    </div>
+  </section>
+
+  <!-- STATEMENT: where the name comes from -->
+  <section class="pi-section">
+    <div class="pi-inner">
+      <div class="pi-statement" style="max-width:22em">
+        <p class="pi-reveal"><span data-l="en">Han Xin was a general who, asked how many troops he could lead, said <span class="pi-mark">the more, the better.</span></span><span data-l="zh-Hans">名字来自<span class="pi-mark">「韩信点兵，多多益善」</span>。</span><span data-l="zh-Hant">名字來自<span class="pi-mark">「韓信點兵，多多益善」</span>。</span></p>
+        <p class="pi-reveal"><span data-l="en">Run as many agents as you like. You still only talk to one.</span><span data-l="zh-Hans">手下的 AI 再多，你也只用跟一个人说话。</span><span data-l="zh-Hant">手下的 AI 再多，你也只要跟一個人說話。</span></p>
+      </div>
+    </div>
+  </section>
+
+  <!-- 03 PRIVACY: four plain facts -->
+  <section class="pi-section" id="privacy">
+    <div class="pi-inner">
+      <div class="pi-head pi-head--split">
+        <span class="pi-eyebrow"><b>03</b><span data-l="en">Privacy</span><span data-l="zh-Hans">隐私</span><span data-l="zh-Hant">隱私</span></span>
+        <h2 class="pi-heading pi-reveal">
+          <span data-l="en">Your Mac does the work.<br><span class="pi-ink">Your phone holds the reins.</span></span>
+          <span data-l="zh-Hans">活在你的 Mac 上干，<br><span class="pi-ink">缰绳在你手机上。</span></span>
+          <span data-l="zh-Hant">事在你的 Mac 上做，<br><span class="pi-ink">韁繩在你手機上。</span></span>
+        </h2>
+        <p class="pi-lede pi-reveal"><a href="/hanxin/privacy/"><span data-l="en">Read the privacy policy</span><span data-l="zh-Hans">看隐私政策</span><span data-l="zh-Hant">看隱私權政策</span></a></p>
+      </div>
+      <ul class="hx-points">
+        <li class="pi-reveal"><b><span data-l="en">No account</span><span data-l="zh-Hans">不用注册</span><span data-l="zh-Hant">不用註冊</span></b><span><span data-l="en">Pair by scanning a code. Nothing to sign up for.</span><span data-l="zh-Hans">扫码配对，没有账号这回事。</span><span data-l="zh-Hant">掃碼配對，沒有帳號這回事。</span></span></li>
+        <li class="pi-reveal"><b><span data-l="en">Phone to Mac, directly</span><span data-l="zh-Hans">手机直连 Mac</span><span data-l="zh-Hant">手機直連 Mac</span></b><span><span data-l="en">Over your Wi-Fi or Tailscale, with a random token. No server in between.</span><span data-l="zh-Hans">走你家 Wi-Fi 或 Tailscale，带随机令牌，中间没有别的服务器。</span><span data-l="zh-Hant">走你家 Wi-Fi 或 Tailscale，帶隨機權杖，中間沒有別的伺服器。</span></span></li>
+        <li class="pi-reveal"><b><span data-l="en">Notifications aren't kept</span><span data-l="zh-Hans">推送不留底</span><span data-l="zh-Hant">推播不留底</span></b><span><span data-l="en">A small relay passes them to Apple and stores nothing.</span><span data-l="zh-Hans">一个小中转站把通知转给苹果，内容一概不存。</span><span data-l="zh-Hant">一個小中繼站把通知轉給 Apple，內容一概不存。</span></span></li>
+        <li class="pi-reveal"><b><span data-l="en">Open source on the Mac</span><span data-l="zh-Hans">Mac 端开源</span><span data-l="zh-Hant">Mac 端開源</span></b><span><span data-l="en">Read every line on <a href="https://github.com/iamzifei/hanxin">GitHub</a> (MIT).</span><span data-l="zh-Hans">代码都在 <a href="https://github.com/iamzifei/hanxin">GitHub</a> 上，MIT 协议。</span><span data-l="zh-Hant">程式碼都在 <a href="https://github.com/iamzifei/hanxin">GitHub</a> 上，MIT 授權。</span></span></li>
+      </ul>
+    </div>
+  </section>
+
+  <!-- 04 FAQ: four questions; the rest live in the docs -->
+  <section class="pi-section" id="faq">
+    <div class="pi-inner pi-faq-layout">
+      <div class="pi-head" style="margin:0">
+        <span class="pi-eyebrow"><b>04</b><span data-l="en">Questions</span><span data-l="zh-Hans">常见问题</span><span data-l="zh-Hant">常見問題</span></span>
+        <h2 class="pi-heading">
+          <span data-l="en">Before you<br><span class="pi-ink">install it.</span></span>
+          <span data-l="zh-Hans">装之前，<br><span class="pi-ink">先看这几条。</span></span>
+          <span data-l="zh-Hant">裝之前，<br><span class="pi-ink">先看這幾條。</span></span>
+        </h2>
+        <p class="pi-soft"><a href="/hanxin/docs/#faq"><span data-l="en">More in the docs</span><span data-l="zh-Hans">文档里还有更多</span><span data-l="zh-Hant">說明文件裡還有更多</span></a></p>
+      </div>
+      <div class="pi-faq">
+        <details>
+          <summary><span data-l="en">Do I need a Claude subscription?</span><span data-l="zh-Hans">要不要 Claude 订阅？</span><span data-l="zh-Hant">需要 Claude 訂閱嗎？</span></summary>
+          <p><span data-l="en">Yes. Han Xin drives the Claude Code already on your Mac, so you need Claude Code installed and signed in with your own account.</span><span data-l="zh-Hans">要。韩信指挥的是你 Mac 上自己的 Claude Code，所以得先装好 Claude Code，用你自己的账号登录。</span><span data-l="zh-Hant">要。韓信指揮的是你 Mac 上自己的 Claude Code，所以得先裝好 Claude Code，用你自己的帳號登入。</span></p>
+        </details>
+        <details>
+          <summary><span data-l="en">Does my code leave my Mac?</span><span data-l="zh-Hans">我的代码会离开 Mac 吗？</span><span data-l="zh-Hant">我的程式碼會離開 Mac 嗎？</span></summary>
+          <p><span data-l="en">Not because of Han Xin. The phone talks straight to your Mac. Claude Code keeps talking to Anthropic the way it always does.</span><span data-l="zh-Hans">韩信不会把它送去任何地方，手机是直连你的 Mac 的。Claude Code 本来怎么跟 Anthropic 通信，现在还是怎么通信。</span><span data-l="zh-Hant">韓信不會把它送去任何地方，手機是直連你的 Mac 的。Claude Code 本來怎麼跟 Anthropic 通訊，現在還是怎麼通訊。</span></p>
+        </details>
+        <details>
+          <summary><span data-l="en">Can I try it without a Mac?</span><span data-l="zh-Hans">没有 Mac 能先试试吗？</span><span data-l="zh-Hant">沒有 Mac 能先試試嗎？</span></summary>
+          <p><span data-l="en">Yes. Demo mode fills the app with sample agents and tasks. It needs no server and sends nothing anywhere.</span><span data-l="zh-Hans">能。演示模式里有现成的 AI 和任务可以点，不用服务器，也不往外发任何东西。</span><span data-l="zh-Hant">能。示範模式裡有現成的 AI 和任務可以點，不用伺服器，也不往外傳任何東西。</span></p>
+        </details>
+        <details>
+          <summary><span data-l="en">iPad? iPhone Duo?</span><span data-l="zh-Hans">iPad 和 iPhone Duo 能用吗？</span><span data-l="zh-Hant">iPad 和 iPhone Duo 能用嗎？</span></summary>
+          <p><span data-l="en">Both. Unfold a Duo, or use an iPad, and the chat and the agent list sit side by side.</span><span data-l="zh-Hans">都能。Duo 展开或者用 iPad，左边对话、右边点兵，并排显示。</span><span data-l="zh-Hant">都能。Duo 展開或者用 iPad，左邊對話、右邊點兵，並排顯示。</span></p>
+        </details>
+      </div>
+    </div>
+  </section>
+
+  <!-- CLOSE -->
+  <section class="pi-section">
+    <div class="pi-close">
+      <h2 class="pi-display pi-reveal">
+        <span data-l="en">Let it lead the troops.<br><span class="pi-ink">You make the calls.</span></span>
+        <span data-l="zh-Hans">兵交给韩信点，<br><span class="pi-ink">主意还是你拿。</span></span>
+        <span data-l="zh-Hant">兵交給韓信點，<br><span class="pi-ink">主意還是你拿。</span></span>
+      </h2>
+      <div class="pi-row" style="justify-content:center">
+        <a class="pi-btn pi-btn--ink pi-btn--lg" href="https://testflight.apple.com/join/3cMe7sUc"><span data-l="en">Join the beta</span><span data-l="zh-Hans">加入公测</span><span data-l="zh-Hant">加入公測</span></a>
+        <a class="pi-btn pi-btn--line pi-btn--lg" href="/hanxin/docs/"><span data-l="en">Read the docs</span><span data-l="zh-Hans">看文档</span><span data-l="zh-Hant">看說明文件</span></a>
+      </div>
+      <p class="pi-fine"><span data-l="en">iPhone · iPhone Duo · iPad · Mac with Claude Code</span><span data-l="zh-Hans">iPhone · iPhone Duo · iPad · 装了 Claude Code 的 Mac</span><span data-l="zh-Hant">iPhone · iPhone Duo · iPad · 裝了 Claude Code 的 Mac</span></p>
+    </div>
+  </section>
+
+</div>
+</main>
+
+<footer class="pi-footer">
+  <div class="pi-footer-in">
+    <div class="pi-footer-sign"><p><span data-l="en">The more, the better</span><span data-l="zh-Hans">多多益善</span><span data-l="zh-Hant">多多益善</span><i aria-hidden="true"></i></p><a class="pi-btn pi-btn--line pi-btn--lg" style="color:var(--on-footer);box-shadow:inset 0 0 0 1px color-mix(in oklab,var(--on-footer) 22%,transparent)" href="https://testflight.apple.com/join/3cMe7sUc"><span data-l="en">Join the beta</span><span data-l="zh-Hans">加入公测</span><span data-l="zh-Hant">加入公測</span></a></div>
+    <div class="pi-footer-grid">
+      <div><div class="hx-logo"><img src="/hanxin/assets/icon.png" alt="" width="26" height="26" loading="lazy"><span data-l="en">Han Xin</span><span data-l="zh-Hans">韩信</span><span data-l="zh-Hant">韓信</span></div><p style="margin-top:10px;font-size:13px;color:var(--on-footer-soft);max-width:28ch"><span data-l="en">Your Claude Code sessions, commanded from your iPhone.</span><span data-l="zh-Hans">在 iPhone 上指挥你的 Claude Code。</span><span data-l="zh-Hant">在 iPhone 上指揮你的 Claude Code。</span></p></div>
+      <div><h4><span data-l="en">Get it</span><span data-l="zh-Hans">获取</span><span data-l="zh-Hant">取得</span></h4><ul><li><a href="https://testflight.apple.com/join/3cMe7sUc">TestFlight</a></li><li><a href="https://github.com/iamzifei/hanxin">GitHub</a></li></ul></div>
+      <div><h4><span data-l="en">Help</span><span data-l="zh-Hans">帮助</span><span data-l="zh-Hant">說明</span></h4><ul><li><a href="/hanxin/docs/"><span data-l="en">Docs</span><span data-l="zh-Hans">文档</span><span data-l="zh-Hant">說明文件</span></a></li><li><a href="/hanxin/docs/#faq"><span data-l="en">FAQ</span><span data-l="zh-Hans">常见问题</span><span data-l="zh-Hant">常見問題</span></a></li><li><a href="mailto:support@jamesai.dev">support@jamesai.dev</a></li></ul></div>
+      <div><h4><span data-l="en">Legal</span><span data-l="zh-Hans">条款</span><span data-l="zh-Hant">條款</span></h4><ul><li><a href="/hanxin/privacy/"><span data-l="en">Privacy</span><span data-l="zh-Hans">隐私政策</span><span data-l="zh-Hant">隱私權政策</span></a></li></ul></div>
+      <div><h4><span data-l="en">More</span><span data-l="zh-Hans">更多</span><span data-l="zh-Hant">更多</span></h4><ul><li><a href="/"><span data-l="en">More apps by James</span><span data-l="zh-Hans">James 的其他作品</span><span data-l="zh-Hant">James 的其他作品</span></a></li></ul></div>
+    </div>
+    <div class="pi-footer-base"><span>© <span data-year>2026</span> James</span><span><span data-l="en">Claude and Claude Code are trademarks of Anthropic. Han Xin is an independent app.</span><span data-l="zh-Hans">Claude 和 Claude Code 是 Anthropic 的商标。韩信是独立开发的 App。</span><span data-l="zh-Hant">Claude 和 Claude Code 是 Anthropic 的商標。韓信是獨立開發的 App。</span></span></div>
+  </div>
+</footer>
+</body>
+</html>

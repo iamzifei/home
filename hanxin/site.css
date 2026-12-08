@@ -1,0 +1,173 @@
+/*
+ * Han Xin site: additions on top of Paper & Ink v3 (tokens.css + paper-ink.css, copied unchanged).
+ * Only what the design system does not already have: three languages, the demo video,
+ * the install command, the docs layout and Chinese typography.
+ */
+
+/* ---- Fonts: Geist (sans), Instrument Serif (ink line), Geist Mono. Chinese falls to PingFang. ---- */
+:root { --font-sans: Geist, -apple-system, "SF Pro Text", "PingFang SC", system-ui, sans-serif; }
+html[lang="zh-Hans"] { --font-sans: Geist, -apple-system, "PingFang SC", "Hiragino Sans GB", "Microsoft YaHei", system-ui, sans-serif; }
+html[lang="zh-Hant"] { --font-sans: Geist, -apple-system, "PingFang TC", "Heiti TC", "Microsoft JhengHei", system-ui, sans-serif; }
+
+/* ---- Languages: every string exists three times; show the one matching <html lang>. ---- */
+html[lang="en"] [data-l]:not([data-l="en"]),
+html[lang="zh-Hans"] [data-l]:not([data-l="zh-Hans"]),
+html[lang="zh-Hant"] [data-l]:not([data-l="zh-Hant"]) { display: none !important; }
+
+/* Chinese: no negative tracking on big type, a little more leading, and the ink line is
+   set upright in a Song face (synthetic italics on Chinese look broken). */
+html[lang^="zh"] .pi-display { letter-spacing: -.01em; line-height: 1.18; }
+html[lang^="zh"] .pi-heading,
+html[lang^="zh"] .pi-title { letter-spacing: -.01em; line-height: 1.22; }
+html[lang^="zh"] .pi-ink { font-style: normal; font-weight: 500; font-size: 1em; letter-spacing: .01em; }
+html[lang="zh-Hans"] .pi-ink { font-family: "Instrument Serif", "Songti SC", "STSong", serif; }
+html[lang="zh-Hant"] .pi-ink { font-family: "Instrument Serif", "Songti TC", "Songti SC", serif; }
+html[lang^="zh"] body { line-height: 1.7; letter-spacing: 0; }
+html[lang^="zh"] .pi-lede { line-height: 1.7; letter-spacing: 0; }
+html[lang^="zh"] .pi-steps h3, html[lang^="zh"] .pi-card h3 { letter-spacing: 0; }
+
+/* ---- Logo: the app icon (3x3 formation, one lit) + wordmark ---- */
+.hx-logo { display: inline-flex; align-items: center; gap: 9px; font: 600 16px/1 var(--font-sans); letter-spacing: -.02em; }
+.hx-logo img { width: 26px; height: 26px; border-radius: 7px; }
+
+/* ---- Language switcher ---- */
+.hx-lang { display: inline-flex; padding: 2px; border-radius: 9px; background: var(--sheet); }
+.hx-lang button {
+  min-width: 34px; height: 28px; padding: 0 8px; border: 0; border-radius: 7px; background: transparent;
+  color: var(--ink-soft); font: 500 12px/1 var(--font-sans); cursor: pointer;
+}
+.hx-lang button[aria-pressed="true"] { background: var(--card); color: var(--ink); box-shadow: var(--shadow-ring); }
+.hx-lang button:hover { color: var(--ink); }
+@media (max-width: 420px) {
+  .pi-nav-in { gap: 10px; }
+  .hx-lang button { min-width: 30px; padding: 0 6px; }
+  .hx-nav-cta { display: none; }
+}
+
+/* ---- Hero: text left, portrait demo video right; stacked on phones ---- */
+.hx-hero { display: grid; grid-template-columns: minmax(0, 1.15fr) minmax(0, .85fr); gap: clamp(32px, 5vw, 72px); align-items: center; }
+.hx-hero .pi-hero { max-width: none; }
+@media (max-width: 860px) { .hx-hero { grid-template-columns: minmax(0, 1fr); } }
+
+.hx-video { position: relative; margin: 0; justify-self: center; width: 100%; max-width: 420px; }
+.hx-video video {
+  display: block; width: 100%; height: auto; aspect-ratio: 4 / 5; object-fit: cover;
+  border-radius: var(--radius-lg); background: var(--sheet); box-shadow: var(--shadow-device);
+}
+.hx-video figcaption { margin-top: 12px; font-size: 13px; color: var(--ink-soft); text-align: center; }
+
+/* ---- Terminal command with a copy button ---- */
+.hx-cmd {
+  display: flex; align-items: center; gap: 10px; max-width: 100%;
+  padding: 8px 8px 8px 14px; border-radius: var(--radius-sm);
+  background: var(--footer); color: var(--on-footer);
+}
+.hx-cmd code {
+  flex: 1 1 auto; min-width: 0; overflow-x: auto; white-space: nowrap;
+  font: 400 13px/1.6 var(--font-mono); scrollbar-width: none;
+}
+.hx-cmd code::-webkit-scrollbar { display: none; }
+.hx-cmd code::before { content: "$ "; color: var(--on-footer-soft); }
+.hx-copy {
+  flex: none; height: 32px; padding: 0 12px; border: 0; border-radius: 7px; cursor: pointer;
+  background: color-mix(in oklab, var(--on-footer) 14%, transparent); color: var(--on-footer);
+  font: 500 13px/1 var(--font-sans);
+}
+.hx-copy:hover { background: color-mix(in oklab, var(--on-footer) 22%, transparent); }
+.hx-copy .c-done, .hx-copy.is-done .c-idle { display: none; }
+.hx-copy.is-done .c-done { display: inline; }
+
+/* Inline code in prose */
+.hx-prose code, .pi-steps code, .pi-faq code, .pi-card code {
+  font: 400 .88em/1 var(--font-mono); padding: .15em .4em; border-radius: 5px; background: var(--sheet);
+  overflow-wrap: anywhere;
+}
+
+/* ---- Steps on the landing page: the 3rd column can hold a button ---- */
+.pi-steps .pi-btn { justify-self: start; }
+
+/* ---- Feature cards: small HTML visuals (no images) ---- */
+.hx-dots { display: grid; grid-template-columns: repeat(3, 14px); gap: 10px; }
+.hx-dots i { width: 14px; height: 14px; border-radius: 50%; background: var(--ink-faint); }
+.hx-dots i.on { background: var(--accent); }
+.hx-dots i.done { background: var(--chip-green); }
+.hx-state { display: grid; gap: 6px; font-size: 13px; color: var(--ink-soft); }
+.hx-state span { display: inline-flex; align-items: center; gap: 8px; }
+.hx-state span::before { content: ""; width: 8px; height: 8px; border-radius: 50%; background: var(--ink-faint); }
+.hx-state .s-wait::before { background: var(--accent); }
+.hx-state .s-done::before { background: var(--chip-green); }
+.hx-hold {
+  display: inline-flex; align-items: center; gap: 8px; height: 40px; padding: 0 16px; border-radius: 999px;
+  background: #f5c84c; color: #2a2208; font-weight: 500; font-size: 14px;
+}
+.hx-choices { display: flex; flex-wrap: wrap; gap: 8px; }
+.hx-choices > span { padding: 8px 12px; border-radius: 999px; background: var(--card); box-shadow: var(--shadow-ring); font-size: 13px; }
+.hx-choices > span:first-child { background: var(--ink); color: var(--on-ink); box-shadow: none; }
+.pi-card h3 { font-size: 18px; line-height: 1.35; font-weight: 400; color: var(--ink-soft); letter-spacing: -.012em; }
+.pi-card h3 b { font-weight: 500; color: var(--ink); }
+.hx-card-visual { margin-top: auto; }
+@media (min-width: 601px) { .hx-bento .pi-card { min-height: 280px; } }
+
+/* ---- Privacy strip on the landing page ---- */
+.hx-points { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px 40px; list-style: none; padding: 0; margin: 0; }
+.hx-points li { display: grid; gap: 6px; }
+.hx-points b { font-weight: 500; font-size: 17px; }
+.hx-points span { color: var(--ink-soft); }
+@media (max-width: 700px) { .hx-points { grid-template-columns: minmax(0, 1fr); } }
+
+/* ---- Docs and privacy: left contents, right prose ---- */
+.hx-doc { display: grid; grid-template-columns: 220px minmax(0, 1fr); gap: clamp(32px, 5vw, 72px); align-items: start; }
+.hx-toc { position: sticky; top: calc(76px + env(safe-area-inset-top, 0px)); display: grid; gap: 2px; font-size: 14px; }
+.hx-toc a { display: block; padding: 6px 10px; border-radius: 7px; color: var(--ink-soft); }
+.hx-toc a:hover { background: var(--sheet); color: var(--ink); }
+.hx-toc b { font: 500 12px/1 var(--font-mono); color: var(--accent-strong); margin-right: 8px; }
+@media (max-width: 860px) {
+  .hx-doc { grid-template-columns: minmax(0, 1fr); }
+  .hx-toc { position: static; grid-template-columns: repeat(2, minmax(0, 1fr)); padding: 12px; border-radius: var(--radius-md); background: var(--sheet); }
+}
+
+.hx-prose { max-width: 680px; font-size: 16px; line-height: 1.65; }
+html[lang^="zh"] .hx-prose { line-height: 1.8; }
+.hx-prose > section { scroll-margin-top: 80px; }
+.hx-prose > section + section { margin-top: clamp(56px, 7vw, 88px); padding-top: clamp(40px, 5vw, 56px); border-top: 1px solid var(--hairline); }
+.hx-prose h2 { margin: 14px 0 16px; font-size: clamp(26px, 3vw, 34px); line-height: 1.15; font-weight: 500; letter-spacing: -.03em; }
+html[lang^="zh"] .hx-prose h2 { letter-spacing: 0; line-height: 1.3; }
+.hx-prose h3 { margin: 28px 0 8px; font-size: 18px; font-weight: 500; letter-spacing: -.015em; }
+.hx-prose p, .hx-prose ul, .hx-prose ol { margin: 0 0 14px; color: var(--ink-soft); }
+.hx-prose p b, .hx-prose li b { color: var(--ink); font-weight: 500; }
+.hx-prose ul, .hx-prose ol { padding-left: 1.3em; }
+.hx-prose li { margin-bottom: 8px; }
+.hx-prose li::marker { color: var(--ink-muted); }
+.hx-prose a:not(.pi-btn) { color: var(--ink); text-decoration: underline; text-decoration-color: var(--accent); text-underline-offset: 3px; text-decoration-thickness: 1.5px; }
+.hx-prose .hx-cmd { margin: 8px 0 18px; }
+.hx-prose .pi-faq { margin-top: 8px; }
+.hx-prose .pi-faq details p { max-width: none; }
+.hx-callout { margin: 18px 0; padding: 16px 18px; border-radius: var(--radius-md); background: var(--sheet); color: var(--ink-soft); }
+.hx-callout b { color: var(--ink); font-weight: 500; }
+.hx-table { width: 100%; border-collapse: collapse; margin: 8px 0 18px; font-size: 15px; }
+.hx-table th, .hx-table td { text-align: left; padding: 10px 8px; border-bottom: 1px solid var(--hairline); vertical-align: top; }
+.hx-table th { font-weight: 500; color: var(--ink); }
+.hx-table td { color: var(--ink-soft); }
+.hx-table td:first-child { white-space: nowrap; }
+.hx-table code { font-size: .85em; }
+
+.hx-page-head { display: grid; gap: 16px; max-width: 760px; }
+
+/* Footer: stack the sign-off on phones */
+@media (max-width: 600px) { .pi-footer-sign { flex-direction: column; align-items: flex-start; gap: 20px; } }
+
+/* The two lines of a display heading always stack, with or without motion. */
+.pi-display .pi-write { display: block; }
+/* Grid items default to min-width:auto; let the command box shrink and scroll instead of widening the page. */
+.pi-steps > li, .hx-cmd { min-width: 0; }
+/* The command box keeps its own dark look even inside steps/prose (which style inline code). */
+.hx-cmd code { background: none !important; padding: 0 !important; border-radius: 0 !important; color: inherit; font: 400 13px/1.6 var(--font-mono) !important; overflow-wrap: normal; }
+/* Language spans nested inside dotted list items must not draw a second dot. */
+.pi-proof span span::before, .hx-state span span::before { content: none; display: none; }
+.pi-proof span span, .hx-state span span { display: inline; }
+
+/* Chinese display headings: smaller on phones so a line never breaks inside a word (韩 / 信). */
+html[lang^="zh"] .pi-display { font-size: clamp(30px, 7.4vw, 80px); }
+/* Docs / privacy: the body follows the page heading closely, without a rule between them. */
+.pi-section.hx-tight { padding-top: clamp(16px, 3vw, 40px); border-top: 0; }
+.hx-prose [data-l] > section + section { margin-top: clamp(32px, 4vw, 44px); }
