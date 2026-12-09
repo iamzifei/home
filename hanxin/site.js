@@ -101,5 +101,69 @@
     });
   }
 
+  // Feature showcase: each clip/screenshot exists once per language
+  // (assets/showcase/<name>-<lang>.mp4|webp). Clips load only when scrolled near, play only while
+  // visible, and with reduced motion show the still poster instead of playing.
+  var still = matchMedia('(prefers-reduced-motion: reduce)').matches;
+  var clips = Array.prototype.slice.call(document.querySelectorAll('video[data-clip]'));
+  function showcaseSrc(lang) {
+    var base = '/hanxin/assets/showcase/';
+    clips.forEach(function (v) {
+      var name = v.getAttribute('data-clip') + '-' + lang;
+      v.poster = base + name + '.webp';
+      if (v.dataset.loaded) { v.src = base + name + '.mp4'; if (v.dataset.visible && !still) v.play().catch(function () {}); }
+      v.dataset.lang = lang;
+    });
+    document.querySelectorAll('img[data-shot]').forEach(function (img) {
+      // data-langs lists the languages a shot exists in (e.g. "en zh-Hans"); otherwise fall back:
+      // zh-Hant reads zh-Hans, anything else reads en.
+      var have = (img.getAttribute('data-langs') || 'en zh-Hans zh-Hant').split(' ');
+      var l = have.indexOf(lang) >= 0 ? lang : (lang === 'zh-Hant' && have.indexOf('zh-Hans') >= 0 ? 'zh-Hans' : 'en');
+      img.src = base + img.getAttribute('data-shot') + '-' + l + '.webp';
+    });
+  }
+  showcaseSrc(root.getAttribute('lang'));
+  new MutationObserver(function () { showcaseSrc(root.getAttribute('lang')); })
+    .observe(root, { attributes: true, attributeFilter: ['lang'] });
+  if ('IntersectionObserver' in window) {
+    var io = new IntersectionObserver(function (entries) {
+      entries.forEach(function (e) {
+        var v = e.target;
+        if (e.isIntersecting) {
+          v.dataset.visible = '1';
+          if (!v.dataset.loaded && !still) { v.dataset.loaded = '1'; v.src = '/hanxin/assets/showcase/' + v.getAttribute('data-clip') + '-' + v.dataset.lang + '.mp4'; }
+          if (!still) v.play().catch(function () {});
+        } else {
+          delete v.dataset.visible;
+          v.pause();
+        }
+      });
+    }, { rootMargin: '200px 0px' });
+    clips.forEach(function (v) { io.observe(v); });
+  }
+
+  // Docs terminal: type the install command, then reveal the installer's lines one by one,
+  // the first time it scrolls into view. Reduced motion: everything is shown at once.
+  document.querySelectorAll('.hx-term').forEach(function (term) {
+    if (still || !('IntersectionObserver' in window)) return;
+    var cmd = term.querySelector('.t-cmd');
+    var lines = term.querySelectorAll('.t-line');
+    var text = cmd.getAttribute('data-type');
+    term.classList.add('is-armed');
+    cmd.textContent = '';
+    cmd.classList.add('t-caret');
+    var seen = new IntersectionObserver(function (entries) {
+      if (!entries[0].isIntersecting) return;
+      seen.disconnect();
+      var i = 0;
+      (function type() {
+        if (i <= text.length) { cmd.textContent = text.slice(0, i++); return setTimeout(type, 28); }
+        cmd.classList.remove('t-caret');
+        lines.forEach(function (l, n) { setTimeout(function () { l.classList.add('is-on'); }, 450 + n * 380); });
+      })();
+    }, { threshold: 0.4 });
+    seen.observe(term);
+  });
+
   document.querySelectorAll('[data-year]').forEach(function (n) { n.textContent = new Date().getFullYear(); });
 })();
