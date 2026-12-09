@@ -235,3 +235,6 @@ html[lang^="zh"] .pi-display { font-size: clamp(30px, 7.4vw, 80px); }
   .hx-use { grid-template-columns: minmax(0, 1fr); }
   .hx-phone--sm { justify-self: center; width: min(70%, 240px); }
 }
+
+/* A phone frame holding a playable demo with a caption under it (index row 08). */
+.hx-phone--video figcaption { margin: 12px 4px 2px; font-size: 13px; line-height: 1.45; color: #cfcfcf; text-align: center; }

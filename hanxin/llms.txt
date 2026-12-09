@@ -33,6 +33,7 @@ Away from home: phone and Mac on the same Wi-Fi, or both on Tailscale. Command l
 - Open anything in full: tap a window for the whole conversation (scroll up for older parts), including every step it ran (commands, files read or changed) and errors; tap a team-board card for its description, checklist, comments and history.
 - Background task (#12): long work handed to a separate Claude Code in that project's folder; up to 3 at once; each notifies you.
 - Approve: push, deploy, publish, send messages/email, payment writes and deleting the home folder are blocked until you tap Approve and pass Face ID (one action, once).
+- Team collaboration demo video (72 s, demo data): https://jamesai.dev/hanxin/assets/team-demo.mp4
 - Collab (合作): team decisions and what each teammate is working on (tap a person for their cards). Needs Han Xin's full server; demo mode shows it with Orbit's own demo project.
 - Team board (optional, open-source server v0.2+): connect Orbit (https://orbitboard.app) in Settings → Team board with a key from orbitboard.app/settings/agents. Long-press a message → Post to team: Han Xin comments on your card in your name, only when you ask. It reads the project brief before answering about the team. `~/.hanxin/bin/hanxin team status|disconnect`.
 - Chat commands: /new, /tasks, /plan <task> then /go, /model sonnet, #12 <reply>, /help.
