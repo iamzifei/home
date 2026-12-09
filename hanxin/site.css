@@ -188,7 +188,7 @@ html[lang^="zh"] .pi-display { font-size: clamp(30px, 7.4vw, 80px); }
 .hx-show-text p { font-size: 17px; line-height: 1.55; color: var(--ink-soft); text-wrap: pretty; }
 /* The phone: a dark bezel around the clip, sized so a whole screen fits a laptop viewport. */
 .hx-phone { margin: 0; justify-self: center; width: min(100%, 300px); padding: 10px; border-radius: 48px; background: #111; box-shadow: var(--shadow-device); }
-.hx-phone video { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1304; border-radius: 38px; background: var(--sheet); object-fit: cover; }
+.hx-phone video, .hx-phone img { display: block; width: 100%; height: auto; aspect-ratio: 600 / 1304; border-radius: 38px; background: var(--sheet); object-fit: cover; }
 .hx-show-wide { grid-template-columns: minmax(0, .8fr) minmax(0, 1.2fr); }
 .hx-wide-shots { display: grid; grid-template-columns: 1.4fr 1fr; gap: 16px; align-items: end; }
 .hx-tablet { margin: 0; padding: 8px; border-radius: 28px; background: #111; box-shadow: var(--shadow-device); }
@@ -229,7 +229,7 @@ html[lang^="zh"] .pi-display { font-size: clamp(30px, 7.4vw, 80px); }
 .hx-use--lead { grid-template-columns: minmax(0, 1fr); justify-items: center; border: 0; padding: 8px 0 20px; }
 .hx-use--lead > div:empty { display: none; }
 .hx-phone--sm { width: 200px; padding: 7px; border-radius: 34px; justify-self: end; }
-.hx-phone--sm video { border-radius: 28px; }
+.hx-phone--sm video, .hx-phone--sm img { border-radius: 28px; }
 .hx-use--lead .hx-phone--sm { width: 240px; justify-self: center; }
 @media (max-width: 600px) {
   .hx-use { grid-template-columns: minmax(0, 1fr); }
