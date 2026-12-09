@@ -110,8 +110,8 @@ const CATEGORIES = [
           en: "Run every Claude Code session on your Mac from your iPhone",
         },
         desc: {
-          zh: "你只跟韩信说话，它决定接着哪个对话干、还是新开一个，干完回来汇报。谁在干活、谁在等你一眼看清；git push、部署这类操作要按住虎符、过 Face ID 才放行；还能打电话听它汇报。Mac 端开源，TestFlight 免费公测。", "zh-Hant": "你只跟韓信說話，它決定接著哪個對話做、還是新開一個，做完回來回報。誰在做事、誰在等你一眼看清；git push、部署這類操作要按住虎符、過 Face ID 才放行；還能打電話聽它回報。Mac 端開源，TestFlight 免費公測。",
-          en: "You talk only to Han Xin; it picks which conversation continues the work or starts a new one, and reports back. See who's working and who's waiting on you; git push and deploys wait until you hold the tally and pass Face ID; call it for a spoken report. The Mac server is open source; free beta on TestFlight.",
+          zh: "你只跟韩信说话，长活它派给后台的 Claude Code，干完回来汇报。谁在干活、谁在等你一眼看清；git push、部署这类操作要按住虎符、过 Face ID 才放行；还能打电话听它汇报。Mac 端开源，TestFlight 免费公测。", "zh-Hant": "你只跟韓信說話，長任務它派給背景的 Claude Code，做完回來回報。誰在做事、誰在等你一眼看清；git push、部署這類操作要按住虎符、過 Face ID 才放行；還能打電話聽它回報。Mac 端開源，TestFlight 免費公測。",
+          en: "You talk only to Han Xin; it hands long jobs to background Claude Codes and reports back. See who's working and who's waiting on you; git push and deploys wait until you hold the tally and pass Face ID; call it for a spoken report. The Mac server is open source; free beta on TestFlight.",
         },
       },
       {

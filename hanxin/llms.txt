@@ -28,10 +28,10 @@ Away from home: phone and Mac on the same Wi-Fi, or both on Tailscale. Command l
 
 - Roll call (点兵): the home screen. Every Claude Code window open on your Mac and every background task is one dot.
 - Waiting on you (候令): blocked risky steps and questions from background tasks; answer buttons on the card.
-- In progress (出征), Done today (凯旋, failures shown), Standing by (待命: your own idle windows).
-- Your windows (麾下): read-only view of the Claude Code windows you opened yourself.
+- In progress (出征), Done today (凯旋, failures shown too), Standing by (待命: your own idle windows).
+- Your own idle windows are listed under Standing by; open-source server: read-only.
 - Background task (#12): long work handed to a separate Claude Code in that project's folder; up to 3 at once; each notifies you.
-- Approve: push, deploy, publish, send messages/email, payment writes and deleting the home folder are blocked until you tap Approve (one action, once).
+- Approve: push, deploy, publish, send messages/email, payment writes and deleting the home folder are blocked until you hold Approve and pass Face ID (one action, once).
 - Collab (合作): team decisions from a collaboration board; not in the open-source server yet (visible in demo mode).
 - Chat commands: /new, /tasks, /plan <task> then /go, /model sonnet, #12 <reply>, /help.
 - Full guide: https://jamesai.dev/hanxin/docs/#use
