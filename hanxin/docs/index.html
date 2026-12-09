@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Han Xin docs · Install, pair, Tailscale, safety and FAQ</title>
+<title>Han Xin docs · Install, pair, everyday use, safety and FAQ</title>
 <meta name="description" content="How to set up Han Xin: install the iPhone app from TestFlight, run one command on your Mac, scan the QR code. Plus Tailscale for when you are away, how approvals keep risky steps safe, troubleshooting and uninstall.">
 <meta name="author" content="James">
 <meta name="color-scheme" content="light dark">
@@ -19,7 +19,7 @@
 <meta property="og:type" content="article">
 <meta property="og:site_name" content="Han Xin">
 <meta property="og:locale" content="en_US">
-<meta property="og:title" content="Han Xin docs · Install, pair, Tailscale, safety and FAQ">
+<meta property="og:title" content="Han Xin docs · Install, pair, everyday use, safety and FAQ">
 <meta property="og:description" content="How to set up Han Xin: install the iPhone app from TestFlight, run one command on your Mac, scan the QR code. Plus Tailscale for when you are away, how approvals keep risky steps safe, troubleshooting and uninstall.">
 <meta property="og:url" content="https://jamesai.dev/hanxin/docs/">
 <meta property="og:image" content="https://jamesai.dev/hanxin/assets/og.jpg">
@@ -27,7 +27,7 @@
 <meta property="og:image:height" content="630">
 <meta name="twitter:card" content="summary_large_image">
 <meta name="twitter:creator" content="@JamesAI">
-<meta name="twitter:title" content="Han Xin docs · Install, pair, Tailscale, safety and FAQ">
+<meta name="twitter:title" content="Han Xin docs · Install, pair, everyday use, safety and FAQ">
 <meta name="twitter:description" content="How to set up Han Xin: install the iPhone app from TestFlight, run one command on your Mac, scan the QR code. Plus Tailscale for when you are away, how approvals keep risky steps safe, troubleshooting and uninstall.">
 <meta name="twitter:image" content="https://jamesai.dev/hanxin/assets/og.jpg">
 <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -42,16 +42,16 @@
 {
   "url": "https://jamesai.dev/hanxin/docs/",
   "en": {
-    "title": "Han Xin docs · Install, pair, Tailscale, safety and FAQ",
+    "title": "Han Xin docs · Install, pair, everyday use, safety and FAQ",
     "desc": "How to set up Han Xin: install the iPhone app from TestFlight, run one command on your Mac, scan the QR code. Plus Tailscale for when you are away, how approvals keep risky steps safe, troubleshooting and uninstall."
   },
   "zh-Hans": {
-    "title": "韩信使用文档 · 安装、配对、出门在外、安全与常见问题",
-    "desc": "韩信怎么装：TestFlight 装 App，Mac 上跑一行命令，扫码配对。还有出门在外用 Tailscale 连回家、高风险操作怎么拦、连不上怎么办，以及怎么卸载。"
+    "title": "韩信使用文档 · 安装、配对、怎么用、安全与常见问题",
+    "desc": "韩信怎么装、怎么用：TestFlight 装 App，Mac 上跑一行命令，扫码配对；点兵、候令、出征、凯旋、后台任务、批准这些词是什么意思。还有出门在外用 Tailscale 连回家、高风险操作怎么拦、连不上怎么办，以及怎么卸载。"
   },
   "zh-Hant": {
-    "title": "韓信說明文件 · 安裝、配對、出門在外、安全與常見問題",
-    "desc": "韓信怎麼裝：TestFlight 裝 App，Mac 上跑一行指令，掃碼配對。還有出門在外用 Tailscale 連回家、高風險操作怎麼攔、連不上怎麼辦，以及怎麼解除安裝。"
+    "title": "韓信說明文件 · 安裝、配對、怎麼用、安全與常見問題",
+    "desc": "韓信怎麼裝、怎麼用：TestFlight 裝 App，Mac 上跑一行指令，掃碼配對；點兵、候令、出征、凱旋、背景任務、批准這些詞是什麼意思。還有出門在外用 Tailscale 連回家、高風險操作怎麼攔、連不上怎麼辦，以及怎麼解除安裝。"
   }
 }
 </script>
@@ -126,10 +126,11 @@
       <nav class="hx-toc" aria-label="Contents">
         <a href="#install"><b>01</b><span data-l="en">Install</span><span data-l="zh-Hans">安装</span><span data-l="zh-Hant">安裝</span></a>
         <a href="#pair"><b>02</b><span data-l="en">Pair</span><span data-l="zh-Hans">配对</span><span data-l="zh-Hant">配對</span></a>
-        <a href="#away"><b>03</b><span data-l="en">Away from home</span><span data-l="zh-Hans">出门在外</span><span data-l="zh-Hant">出門在外</span></a>
-        <a href="#safety"><b>04</b><span data-l="en">Safety &amp; privacy</span><span data-l="zh-Hans">安全与隐私</span><span data-l="zh-Hant">安全與隱私</span></a>
-        <a href="#faq"><b>05</b><span data-l="en">FAQ &amp; fixes</span><span data-l="zh-Hans">常见问题</span><span data-l="zh-Hant">常見問題</span></a>
-        <a href="#uninstall"><b>06</b><span data-l="en">Commands, settings &amp; uninstall</span><span data-l="zh-Hans">命令、设置与卸载</span><span data-l="zh-Hant">指令、設定與解除安裝</span></a>
+        <a href="#use"><b>03</b><span data-l="en">Using it</span><span data-l="zh-Hans">怎么用</span><span data-l="zh-Hant">怎麼用</span></a>
+        <a href="#away"><b>04</b><span data-l="en">Away from home</span><span data-l="zh-Hans">出门在外</span><span data-l="zh-Hant">出門在外</span></a>
+        <a href="#safety"><b>05</b><span data-l="en">Safety &amp; privacy</span><span data-l="zh-Hans">安全与隐私</span><span data-l="zh-Hant">安全與隱私</span></a>
+        <a href="#faq"><b>06</b><span data-l="en">FAQ &amp; fixes</span><span data-l="zh-Hans">常见问题</span><span data-l="zh-Hant">常見問題</span></a>
+        <a href="#uninstall"><b>07</b><span data-l="en">Commands, settings &amp; uninstall</span><span data-l="zh-Hans">命令、设置与卸载</span><span data-l="zh-Hant">指令、設定與解除安裝</span></a>
       </nav>
 
       <div class="hx-prose">
@@ -228,9 +229,107 @@
           </div>
         </section>
 
-        <!-- 03 AWAY -->
+        <!-- 03 USE -->
+        <section id="use">
+          <span class="pi-eyebrow"><b>03</b><span data-l="en">Using it</span><span data-l="zh-Hans">怎么用</span><span data-l="zh-Hant">怎麼用</span></span>
+          <div data-l="en">
+            <h2>Using Han Xin</h2>
+            <p>Han Xin is the Claude Code on your Mac, in your pocket. You talk to it from the phone; it works on the Mac and reports back. The app borrows a few words from the general it is named after. Here is what each one means.</p>
+            <h3>The words in the app</h3>
+            <table class="hx-table">
+              <tr><th>Word</th><th>What it is</th></tr>
+              <tr><td>Han Xin</td><td>The AI you chat with. It is Claude Code running on your Mac, in the folder set as <code>workdir</code>. One ongoing conversation; <code>/new</code> starts a fresh one.</td></tr>
+              <tr><td>Roll call (点兵)</td><td>The home screen. Every Claude Code window open on your Mac and every background task is one dot. "9 on duty" means nine are at their post.</td></tr>
+              <tr><td>Waiting on you (候令)</td><td>Things that need your answer: a risky step that was blocked, or a background task asking a question. The answer buttons are on the card.</td></tr>
+              <tr><td>In progress (出征)</td><td>Background tasks working now, and windows that are busy.</td></tr>
+              <tr><td>Done today (凯旋)</td><td>What finished today. Failures are listed too, marked as failed, never hidden.</td></tr>
+              <tr><td>Standing by (待命)</td><td>Claude Code windows you opened yourself that are idle right now. Folded by default.</td></tr>
+              <tr><td>Your windows (麾下)</td><td>Tap any window to see what it is doing and its last few turns. The open-source server shows them read-only: Han Xin does not type into your windows.</td></tr>
+              <tr><td>Background task</td><td>Anything that takes more than a few minutes. Han Xin hands it to a separate Claude Code in that project's folder, numbered like <b>#12</b>. Up to 3 run at once, and each one notifies you when it finishes, gets stuck or needs a choice.</td></tr>
+              <tr><td>Notifications (军报)</td><td>Every notification in one list: done, needs you, for your information.</td></tr>
+              <tr><td>Approve</td><td>Pushing code, deploying, publishing, sending messages or email, payment writes and deleting your home folder are blocked first. Tap Approve to let that one action through. Voice and lock-screen replies can't approve.</td></tr>
+              <tr><td>Collab (合作)</td><td>Decisions waiting on you from team projects and partners. It needs a connected collaboration board, which the open-source server doesn't include yet. Demo mode shows what it looks like.</td></tr>
+            </table>
+            <h3>Everyday use</h3>
+            <ul>
+              <li><b>Ask or hand something over.</b> Type or tap the mic in Chat: "Why are the tests failing in the shop repo?"</li>
+              <li><b>Send a long job to the background.</b> "In the background, compress all the images in the blog." Han Xin replies "dispatched #12"; tap the number to follow it. You can keep chatting meanwhile.</li>
+              <li><b>Reply to a background task.</b> Answer inside the task, or send <code>#12 add one more test</code> in Chat.</li>
+              <li><b>Decide.</b> Tap an option on a Waiting card. When Han Xin lists choices as 1. 2., they become buttons.</li>
+              <li><b>Call.</b> Tap the phone at the top of Chat and just talk; answers are read aloud. Pick the male voice (Han Xin) or female voice (Lady Han Xin) in Settings. Natural cloud voices need your own <code>openai_api_key</code> in the server settings; without it the phone's built-in voice is used.</li>
+              <li><b>Send a photo.</b> The + next to the message box: a screenshot or the camera. Han Xin looks at it.</li>
+              <li><b>Lock screen and Dynamic Island.</b> Reply to a notification right from the lock screen. The widget shows how many are on duty and how many wait on you.</li>
+              <li><b>Commands in Chat:</b> <code>/new</code> fresh conversation · <code>/tasks</code> background tasks · <code>/plan &lt;task&gt;</code> plan only, then <code>/go</code> · <code>/model sonnet</code> switch model · <code>/help</code> the full list.</li>
+            </ul>
+            <p>No Mac yet? Turn on <b>Demo mode</b> in Settings to try every screen with sample data. Nothing is sent anywhere.</p>
+          </div>
+          <div data-l="zh-Hans">
+            <h2>怎么用</h2>
+            <p>韩信就是你 Mac 上的 Claude Code，装进了口袋：你在手机上跟它说，它在 Mac 上干活，再回报给你。App 里借了几个韩信带兵的说法，意思如下。</p>
+            <h3>App 里的几个词</h3>
+            <table class="hx-table">
+              <tr><th>词</th><th>是什么</th></tr>
+              <tr><td>韩信</td><td>你对话的那个 AI。它就是你 Mac 上的 Claude Code，在设置里 <code>workdir</code> 那个文件夹里跑。一直是同一段对话，发 <code>/new</code> 重新开始。</td></tr>
+              <tr><td>点兵</td><td>首页。你 Mac 上每个开着的 Claude Code 窗口、每个后台任务，都是一个点。「点兵 9 路」= 9 个在岗。</td></tr>
+              <tr><td>候令</td><td>等你定的事：被拦下的高风险操作，或后台任务问你的问题。答案按钮就在卡片上。</td></tr>
+              <tr><td>出征</td><td>正在办的后台任务，和正在忙的窗口。</td></tr>
+              <tr><td>凯旋</td><td>今天办完的。失败的也列出来，标「受挫」，不藏。</td></tr>
+              <tr><td>待命</td><td>你自己开的、现在空闲的 Claude Code 窗口，默认折叠。</td></tr>
+              <tr><td>麾下</td><td>点任何一个窗口，能看它在干什么、最近几轮说了什么。开源版只能看：韩信不会往你的窗口里打字。</td></tr>
+              <tr><td>后台任务</td><td>要几分钟以上的事，韩信会交给一个单独的 Claude Code，在那个项目文件夹里做，编号如 <b>#12</b>。最多同时 3 个，做完、卡住、要你选时各自通知你。</td></tr>
+              <tr><td>军报（通知）</td><td>所有通知一个列表：办完了、要你处理、知会一声。</td></tr>
+              <tr><td>批准</td><td>推代码、上线、发布、发消息发邮件、付款写操作、删个人目录，都会先被拦下。点「批准」只放行那一条。语音和锁屏回复不能批准。</td></tr>
+              <tr><td>合作</td><td>团队项目和合作方那边等你拍板的事。需要接入协作看板，开源版暂时没有；演示模式里能看到样子。</td></tr>
+            </table>
+            <h3>日常怎么用</h3>
+            <ul>
+              <li><b>问事、交代事。</b>在「对话」里打字或按麦克风说：「看看 shop 仓库的测试为什么挂了」。</li>
+              <li><b>派个长活。</b>「在后台把 blog 的图片都压缩一下」，韩信回「派了 #12」，点编号看进度。不用等，接着聊别的。</li>
+              <li><b>回后台任务。</b>在任务里回一句，或在对话里发 <code>#12 再加一个测试</code>。</li>
+              <li><b>拍板。</b>在「候令」卡片上点选项。韩信列出 1. 2. 选项时，也会变成按钮。</li>
+              <li><b>打电话。</b>点对话顶部的电话，直接说，答案读给你听。设置里选男声「韩信」或女声「韩信娘」。真人感的云端声音要在服务器设置里填你自己的 <code>openai_api_key</code>，没填就用手机自带的声音。</li>
+              <li><b>发照片。</b>输入框旁边的 +：截图或拍照，韩信会看图。</li>
+              <li><b>锁屏和灵动岛。</b>在锁屏通知上直接回一句。小组件显示几路在岗、几件等你。</li>
+              <li><b>对话里的命令：</b><code>/new</code> 新对话 · <code>/tasks</code> 后台任务 · <code>/plan 任务</code> 只出计划，回 <code>/go</code> 再做 · <code>/model sonnet</code> 换模型 · <code>/help</code> 全部命令。</li>
+            </ul>
+            <p>还没有 Mac？在设置里打开<b>演示模式</b>，用示例数据把每个页面都试一遍，什么都不会发出去。</p>
+          </div>
+          <div data-l="zh-Hant">
+            <h2>怎麼用</h2>
+            <p>韓信就是你 Mac 上的 Claude Code，裝進了口袋：你在手機上跟它說，它在 Mac 上做事，再回報給你。App 裡借了幾個韓信帶兵的說法，意思如下。</p>
+            <h3>App 裡的幾個詞</h3>
+            <table class="hx-table">
+              <tr><th>詞</th><th>是什麼</th></tr>
+              <tr><td>韓信</td><td>你對話的那個 AI。它就是你 Mac 上的 Claude Code，在設定裡 <code>workdir</code> 那個資料夾裡跑。一直是同一段對話，傳 <code>/new</code> 重新開始。</td></tr>
+              <tr><td>點兵</td><td>首頁。你 Mac 上每個開著的 Claude Code 視窗、每個背景任務，都是一個點。「點兵 9 路」= 9 個在崗。</td></tr>
+              <tr><td>候令</td><td>等你決定的事：被攔下的高風險操作，或背景任務問你的問題。答案按鈕就在卡片上。</td></tr>
+              <tr><td>出征</td><td>正在進行的背景任務，和正在忙的視窗。</td></tr>
+              <tr><td>凱旋</td><td>今天完成的。失敗的也列出來，標「受挫」，不藏。</td></tr>
+              <tr><td>待命</td><td>你自己開的、現在閒置的 Claude Code 視窗，預設收合。</td></tr>
+              <tr><td>麾下</td><td>點任何一個視窗，能看它在做什麼、最近幾輪說了什麼。開源版只能看：韓信不會往你的視窗裡打字。</td></tr>
+              <tr><td>背景任務</td><td>要幾分鐘以上的事，韓信會交給一個獨立的 Claude Code，在那個專案資料夾裡做，編號如 <b>#12</b>。最多同時 3 個，完成、卡住、要你選時各自通知你。</td></tr>
+              <tr><td>軍報（通知）</td><td>所有通知一個列表：完成了、要你處理、知會一聲。</td></tr>
+              <tr><td>批准</td><td>推程式碼、上線、發布、傳訊息寄郵件、付款寫入操作、刪個人目錄，都會先被攔下。點「批准」只放行那一條。語音和鎖定畫面回覆不能批准。</td></tr>
+              <tr><td>合作</td><td>團隊專案和合作方那邊等你拍板的事。需要接上協作看板，開源版暫時沒有；示範模式裡能看到樣子。</td></tr>
+            </table>
+            <h3>日常怎麼用</h3>
+            <ul>
+              <li><b>問事、交代事。</b>在「對話」裡打字或按麥克風說：「看看 shop 倉庫的測試為什麼掛了」。</li>
+              <li><b>派個長任務。</b>「在背景把 blog 的圖片都壓縮一下」，韓信回「派了 #12」，點編號看進度。不用等，繼續聊別的。</li>
+              <li><b>回背景任務。</b>在任務裡回一句，或在對話裡傳 <code>#12 再加一個測試</code>。</li>
+              <li><b>拍板。</b>在「候令」卡片上點選項。韓信列出 1. 2. 選項時，也會變成按鈕。</li>
+              <li><b>打電話。</b>點對話頂部的電話，直接說，答案唸給你聽。設定裡選男聲「韓信」或女聲「韓信娘」。真人感的雲端聲音要在伺服器設定裡填你自己的 <code>openai_api_key</code>，沒填就用手機內建的聲音。</li>
+              <li><b>傳照片。</b>輸入框旁邊的 +：截圖或拍照，韓信會看圖。</li>
+              <li><b>鎖定畫面和動態島。</b>在鎖定畫面的通知上直接回一句。小工具顯示幾路在崗、幾件等你。</li>
+              <li><b>對話裡的指令：</b><code>/new</code> 新對話 · <code>/tasks</code> 背景任務 · <code>/plan 任務</code> 只出計畫，回 <code>/go</code> 再做 · <code>/model sonnet</code> 換模型 · <code>/help</code> 全部指令。</li>
+            </ul>
+            <p>還沒有 Mac？在設定裡打開<b>示範模式</b>，用範例資料把每個頁面都試一遍，什麼都不會傳出去。</p>
+          </div>
+        </section>
+
+        <!-- 04 AWAY -->
         <section id="away">
-          <span class="pi-eyebrow"><b>03</b><span data-l="en">Away from home</span><span data-l="zh-Hans">出门在外</span><span data-l="zh-Hant">出門在外</span></span>
+          <span class="pi-eyebrow"><b>04</b><span data-l="en">Away from home</span><span data-l="zh-Hans">出门在外</span><span data-l="zh-Hant">出門在外</span></span>
           <div data-l="en">
             <h2>Away from home</h2>
             <p>Your phone talks to your Mac directly, so it has to be able to reach it. Two ways:</p>
@@ -280,7 +379,7 @@
 
         <!-- 04 SAFETY -->
         <section id="safety">
-          <span class="pi-eyebrow"><b>04</b><span data-l="en">Safety &amp; privacy</span><span data-l="zh-Hans">安全与隐私</span><span data-l="zh-Hant">安全與隱私</span></span>
+          <span class="pi-eyebrow"><b>05</b><span data-l="en">Safety &amp; privacy</span><span data-l="zh-Hans">安全与隐私</span><span data-l="zh-Hant">安全與隱私</span></span>
           <div data-l="en">
             <h2>Safety &amp; privacy</h2>
             <ul>
@@ -321,7 +420,7 @@
 
         <!-- 05 FAQ -->
         <section id="faq">
-          <span class="pi-eyebrow"><b>05</b><span data-l="en">FAQ &amp; fixes</span><span data-l="zh-Hans">常见问题</span><span data-l="zh-Hant">常見問題</span></span>
+          <span class="pi-eyebrow"><b>06</b><span data-l="en">FAQ &amp; fixes</span><span data-l="zh-Hans">常见问题</span><span data-l="zh-Hant">常見問題</span></span>
           <div data-l="en">
             <h2>Questions &amp; fixes</h2>
             <div class="pi-faq">
@@ -371,7 +470,7 @@
 
         <!-- 06 COMMANDS & UNINSTALL -->
         <section id="uninstall">
-          <span class="pi-eyebrow"><b>06</b><span data-l="en">Commands, settings &amp; uninstall</span><span data-l="zh-Hans">命令、设置与卸载</span><span data-l="zh-Hant">指令、設定與解除安裝</span></span>
+          <span class="pi-eyebrow"><b>07</b><span data-l="en">Commands, settings &amp; uninstall</span><span data-l="zh-Hans">命令、设置与卸载</span><span data-l="zh-Hant">指令、設定與解除安裝</span></span>
           <div data-l="en">
             <h2>Commands, settings &amp; uninstall</h2>
             <p>The installer puts one command on your Mac, at <code>~/.hanxin/bin/hanxin</code>:</p>

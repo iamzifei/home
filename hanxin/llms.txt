@@ -24,6 +24,18 @@ The name comes from the Chinese saying 韩信点兵，多多益善: when the gen
 
 Away from home: phone and Mac on the same Wi-Fi, or both on Tailscale. Command line on the Mac: `~/.hanxin/bin/hanxin pair|status|logs|restart|uninstall`. Settings in `~/.hanxin/config.json` (`language`, `workdir`, `model`, `quiet_hours`, `max_parallel`, `openai_api_key`), then `hanxin restart`. Uninstall: `~/.hanxin/bin/hanxin uninstall` (asks you to type yes; stops the services and deletes `~/.hanxin`).
 
+## Words in the app
+
+- Roll call (点兵): the home screen. Every Claude Code window open on your Mac and every background task is one dot.
+- Waiting on you (候令): blocked risky steps and questions from background tasks; answer buttons on the card.
+- In progress (出征), Done today (凯旋, failures shown), Standing by (待命: your own idle windows).
+- Your windows (麾下): read-only view of the Claude Code windows you opened yourself.
+- Background task (#12): long work handed to a separate Claude Code in that project's folder; up to 3 at once; each notifies you.
+- Approve: push, deploy, publish, send messages/email, payment writes and deleting the home folder are blocked until you tap Approve (one action, once).
+- Collab (合作): team decisions from a collaboration board; not in the open-source server yet (visible in demo mode).
+- Chat commands: /new, /tasks, /plan <task> then /go, /model sonnet, #12 <reply>, /help.
+- Full guide: https://jamesai.dev/hanxin/docs/#use
+
 ## Privacy
 
 No account. The phone talks directly to a server on your own Mac, which answers only this Mac, private local networks and Tailscale (public internet addresses are refused) and requires a random token. Push notifications pass through a relay that forwards them to Apple and stores nothing. Optional cloud voice uses your own OpenAI key if you add one (`openai_api_key` in `~/.hanxin/config.json`). Claude Code keeps talking to Anthropic as it always does. The Mac server is open source (MIT): https://github.com/iamzifei/hanxin
