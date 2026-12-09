@@ -8,7 +8,7 @@ The name comes from the Chinese saying 韩信点兵，多多益善: when the gen
 
 - One conversation runs them all: Han Xin picks the Claude Code conversation to continue, or starts a new session, and runs background tasks (up to 3 at once per Mac).
 - Shows every agent at a glance: working, waiting on you, done ("点兵 N 路").
-- Risky steps are held until you approve on the phone by holding the tally (虎符) and passing Face ID: git push, merging pull requests, production deploys (Vercel, Cloudflare, Netlify, Firebase, Fly), publishing packages, sending email or messages, Stripe writes and `rm -rf ~`. One approval lets that one call through once.
+- Risky steps are held until you approve on the phone by tapping the tally (虎符) and passing Face ID: git push, merging pull requests, production deploys (Vercel, Cloudflare, Netlify, Firebase, Fly), publishing packages, sending email or messages, Stripe writes and `rm -rf ~`. One approval lets that one call through once.
 - Answer an agent's multiple-choice question with one tap.
 - Call Han Xin and hear a spoken report.
 - Images, Markdown and PDFs that agents produce open on the phone.
@@ -31,7 +31,7 @@ Away from home: phone and Mac on the same Wi-Fi, or both on Tailscale. Command l
 - In progress (出征), Done today (凯旋, failures shown too), Standing by (待命: your own idle windows).
 - Your own idle windows are listed under Standing by; open-source server: read-only.
 - Background task (#12): long work handed to a separate Claude Code in that project's folder; up to 3 at once; each notifies you.
-- Approve: push, deploy, publish, send messages/email, payment writes and deleting the home folder are blocked until you hold Approve and pass Face ID (one action, once).
+- Approve: push, deploy, publish, send messages/email, payment writes and deleting the home folder are blocked until you tap Approve and pass Face ID (one action, once).
 - Collab (合作): team decisions from a collaboration board; not in the open-source server yet (visible in demo mode).
 - Chat commands: /new, /tasks, /plan <task> then /go, /model sonnet, #12 <reply>, /help.
 - Full guide: https://jamesai.dev/hanxin/docs/#use
