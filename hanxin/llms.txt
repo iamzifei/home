@@ -35,7 +35,7 @@ Away from home: phone and Mac on the same Wi-Fi, or both on Tailscale. Command l
 - Approve: push, deploy, publish, send messages/email, payment writes and deleting the home folder are blocked until you tap Approve and pass Face ID (one action, once).
 - Team collaboration demo video (72 s, demo data): https://jamesai.dev/hanxin/assets/team-demo.mp4
 - Collab (合作): team decisions and what each teammate is working on (tap a person for their cards). Needs Han Xin's full server; demo mode shows it with Orbit's own demo project.
-- Team board (optional, open-source server v0.2+): connect Orbit (https://orbitboard.app) in Settings → Team board with a key from orbitboard.app/settings/agents. Long-press a message → Post to team: Han Xin comments on your card in your name, only when you ask. It reads the project brief before answering about the team. `~/.hanxin/bin/hanxin team status|disconnect`.
+- Team board (optional, open-source server v0.2+): connect Orbit (https://orbitboard.app) in Settings → Team board with a key from orbitboard.app/settings/agents. Long-press a message → Post to team: Han Xin comments on your card in your name, only when you ask. It reads the project brief before answering about the team. v0.3+: hand work to a teammate ("give the filter to Ann by Friday") — Han Xin drafts the Orbit card, you tap Create in the app, the teammate is notified, you're told when it's done. No Orbit account: sign up at orbitboard.app with an email code (free). `~/.hanxin/bin/hanxin team status|disconnect`.
 - Chat commands: /new, /tasks, /plan <task> then /go, /model sonnet, #12 <reply>, /help.
 - Full guide: https://jamesai.dev/hanxin/docs/#use
 
